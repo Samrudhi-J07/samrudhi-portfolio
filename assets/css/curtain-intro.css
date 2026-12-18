@@ -225,11 +225,13 @@ body.is-intro-locked {
   position: relative;
   z-index: 4;
   width: min(920px, 90vw);
+  max-height: calc(100vh - 76px);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 12px;
+  justify-content: center;
+  padding: clamp(44px, 6.8vh, 66px) 12px clamp(20px, 3.4vh, 36px);
   pointer-events: none;
 }
 
@@ -238,7 +240,7 @@ body.is-intro-locked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: -34px;
+  margin-bottom: clamp(-14px, -1.6vh, -6px);
   z-index: 2;
   perspective: 900px;
   opacity: 0;
@@ -327,7 +329,7 @@ body.is-intro-locked {
 
 .intro-visual-frame {
   position: relative;
-  width: clamp(172px, 19.5vw, 244px);
+  width: clamp(132px, min(15.5vw, 21vh), 216px);
   aspect-ratio: 4 / 4.6;
   z-index: 2;
   overflow: hidden;
@@ -413,7 +415,7 @@ body.is-intro-locked {
 .intro-headline {
   position: relative;
   z-index: 3;
-  margin: 0 0 20px;
+  margin: 0 0 clamp(12px, 2vh, 20px);
   text-transform: uppercase;
   line-height: 0.94;
 }
@@ -427,7 +429,7 @@ body.is-intro-locked {
 .intro-head-white {
   display: block;
   font-family: var(--ot-display, "Syne", sans-serif);
-  font-size: clamp(2.5rem, 6.6vw, 5.5rem);
+  font-size: clamp(2.15rem, min(6vw, 7.6vh), 5.1rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: rgba(245, 255, 255, 0.96);
@@ -451,7 +453,7 @@ body.is-intro-locked {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(2.7rem, 7vw, 5.9rem);
+  font-size: clamp(2.35rem, min(6.4vw, 8.2vh), 5.5rem);
   letter-spacing: 0.06em;
   color: #4bfff1;
   text-shadow: 0 0 28px rgba(0, 229, 212, 0.42), 0 8px 28px rgba(0, 0, 0, 0.72);
@@ -517,10 +519,10 @@ body.is-intro-locked {
   position: relative;
   z-index: 3;
   max-width: 62ch;
-  margin: 0 auto 22px;
+  margin: 0 auto clamp(12px, 2vh, 20px);
   font-family: var(--ot-sans, "Inter", sans-serif);
-  font-size: clamp(0.88rem, 1.25vw, 1.04rem);
-  line-height: 1.68;
+  font-size: clamp(0.84rem, min(1.2vw, 2.05vh), 1.02rem);
+  line-height: 1.58;
   font-weight: 300;
   color: rgba(245, 255, 255, 0.8);
   opacity: 0;
@@ -695,6 +697,36 @@ body.is-intro-locked {
 @keyframes introTextRise {
   from { opacity: 0; transform: translate3d(0, 16px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (max-height: 760px) and (min-width: 768px) {
+  .intro-curtain-content {
+    padding: 48px 12px 18px;
+  }
+  .intro-portrait-stage {
+    margin-bottom: -8px;
+  }
+  .intro-visual-frame {
+    width: clamp(122px, 18.5vh, 158px);
+  }
+  .intro-kicker {
+    margin-bottom: 6px;
+  }
+  .intro-statement {
+    line-height: 1.48;
+    margin-bottom: 12px;
+  }
+  .intro-tagline {
+    padding-top: 9px;
+  }
+  .intro-explore-circle {
+    width: 82px;
+    height: 82px;
+    bottom: 14px;
+  }
+  .intro-skip-btn {
+    bottom: 18px;
+  }
 }
 
 @media (max-width: 767px) {
