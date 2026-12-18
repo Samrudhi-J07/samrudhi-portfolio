@@ -1,0 +1,437 @@
+/* ==========================================================================
+   PROPORTIONAL RESPONSIVE SIZING SYSTEM
+   Fixes oversized desktop/laptop dimensions across all viewports (100% zoom)
+   while keeping animations, effects, opening curtain & dark teal theme intact.
+   ========================================================================== */
+
+/* 1. Zero Horizontal Overflow & Balanced Portfolio Container */
+html,
+body.ocean-portfolio {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.ot-stage-wrapper {
+  padding: clamp(10px, 1.8vw, 28px) clamp(10px, 2.2vw, 34px) clamp(24px, 3vw, 40px);
+}
+
+/* Ensure CSS grid/flex children can never push containers wider than viewport */
+.ot-stage-wrapper,
+.ot-frame-shell {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ot-frame-shell {
+  max-width: min(1240px, 100%);
+  width: 100%;
+  overflow-x: clip;
+  border-radius: clamp(16px, 2vw, 24px);
+}
+
+.ot-section,
+.ot-projects-section,
+.ot-hero-grid > *,
+.ot-hero-content,
+.ot-profile-stage,
+.ot-about-grid > *,
+.ot-exp-3d-wrap,
+.ot-skills-grid > *,
+.ot-inquiry-grid > *,
+.ot-lab-ws-header,
+.ot-lab-module,
+.ot-lab-two-col > *,
+.sos-container {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Fix tight card footer hint at compact card widths */
+.ot-profile-hint {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 2. Sleek Proportional Navigation Bar */
+.ot-nav-bar {
+  padding: clamp(11px, 1.3vw, 17px) clamp(16px, 2.6vw, 36px);
+  gap: clamp(10px, 1.5vw, 20px);
+}
+
+.ot-brand {
+  font-size: clamp(0.75rem, 0.96vw, 0.92rem);
+  letter-spacing: clamp(0.14em, 0.24vw, 0.28em);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ot-nav-links {
+  gap: clamp(12px, 1.6vw, 24px);
+  white-space: nowrap;
+}
+
+.ot-nav-links a,
+.ot-nav-resume-btn {
+  font-size: clamp(0.7rem, 0.84vw, 0.78rem);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* 3. Balanced Section Padding & Clamp() Headings */
+.ot-section,
+.ot-projects-section {
+  padding: clamp(34px, 4.4vw, 66px) clamp(16px, 3vw, 44px);
+}
+
+.ot-section-title {
+  font-size: clamp(1.42rem, 2.7vw, 2.4rem);
+  letter-spacing: clamp(0.08em, 0.15vw, 0.18em);
+  overflow-wrap: break-word;
+}
+
+.ot-ed-title {
+  font-size: clamp(1.45rem, 3vw, 2.7rem);
+  overflow-wrap: break-word;
+}
+
+.ot-contact-headline {
+  font-size: clamp(1.5rem, 3.2vw, 2.85rem);
+  letter-spacing: clamp(0.05em, 0.11vw, 0.12em);
+  overflow-wrap: break-word;
+}
+
+.sos-title {
+  font-size: clamp(1.45rem, 2.8vw, 2.45rem);
+}
+
+/* 4. Hero Section Fitted Comfortably Within Initial Desktop/Laptop Viewport */
+#hero.ot-section {
+  padding: clamp(20px, 2.8vw, 44px) clamp(16px, 3vw, 44px) clamp(24px, 3.2vw, 48px);
+}
+
+#hero .ot-hero-grid {
+  grid-template-columns: minmax(0, 1.24fr) minmax(240px, 0.76fr);
+  gap: clamp(22px, 3.2vw, 52px);
+  align-items: center;
+}
+
+#hero .ot-eyebrow {
+  font-size: clamp(0.6rem, 0.78vw, 0.7rem);
+  letter-spacing: 0.22em;
+  margin-bottom: clamp(8px, 1.3vh, 14px);
+}
+
+#hero .ot-hero-headline {
+  font-size: clamp(1.85rem, min(3.65vw, 5.4vh), 3.45rem);
+  line-height: 1.07;
+  letter-spacing: clamp(0.1em, 0.18vw, 0.2em);
+  margin-bottom: clamp(10px, 1.5vh, 16px);
+}
+
+#hero .ot-hero-name-row {
+  margin-bottom: clamp(10px, 1.5vh, 16px);
+  gap: 10px;
+}
+
+#hero .ot-hero-name {
+  font-size: clamp(0.72rem, 0.9vw, 0.84rem);
+}
+
+#hero .ot-cgpa-badge {
+  font-size: clamp(0.62rem, 0.76vw, 0.7rem);
+  padding: 4px 10px;
+}
+
+#hero .ot-role-dock {
+  max-width: 540px;
+  width: 100%;
+  grid-template-columns: clamp(54px, 6.4vh, 64px) minmax(0, 1fr);
+  gap: 13px;
+  padding: clamp(9px, 1.3vh, 13px) clamp(12px, 1.4vw, 16px);
+  margin-bottom: clamp(10px, 1.5vh, 16px);
+}
+
+#hero .ot-role-holo-box {
+  width: clamp(54px, 6.4vh, 64px);
+  height: clamp(54px, 6.4vh, 64px);
+}
+
+#hero .ot-role-viz svg {
+  width: 40px;
+  height: 40px;
+}
+
+#hero .ot-role-title-wrap {
+  min-height: 1.75rem;
+  margin-bottom: 4px;
+}
+
+#hero .ot-role-title {
+  font-size: clamp(0.92rem, 1.4vw, 1.24rem);
+}
+
+#hero .ot-hero-desc {
+  font-size: clamp(0.86rem, 1vw, 0.98rem);
+  line-height: 1.55;
+  max-width: 520px;
+  margin-bottom: clamp(10px, 1.6vh, 18px);
+}
+
+#hero .ot-floating-tags {
+  gap: 7px;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
+}
+
+#hero .ot-tech-chip {
+  padding: 5px 11px;
+  font-size: 0.63rem;
+}
+
+#hero .ot-btn-row {
+  gap: 10px;
+}
+
+#hero .ot-cyan-btn,
+#hero .ot-ghost-btn {
+  padding: 9px 18px;
+  font-size: 0.72rem;
+}
+
+#hero .ot-voice-intro {
+  margin-top: 12px;
+  padding: 8px 12px;
+  max-width: 520px;
+  width: 100%;
+}
+
+/* Proportional Portrait Column & Halo Containment */
+#hero .ot-profile-stage {
+  gap: 11px;
+  padding: 6px 12px 12px;
+}
+
+#hero .ot-profile-radar {
+  width: clamp(240px, min(28vw, 44vh), 360px);
+  height: clamp(240px, min(28vw, 44vh), 360px);
+}
+
+#hero .ot-profile-card-wrap {
+  width: clamp(238px, min(23.5vw, 39vh), 308px);
+}
+
+#hero .ot-profile-card {
+  padding: clamp(11px, 1.4vh, 15px);
+  border-radius: 18px;
+}
+
+#hero .ot-profile-photo {
+  aspect-ratio: 4 / 4.2;
+}
+
+#hero .ot-holo-labels {
+  inset: -14px clamp(-92px, -6.2vw, -56px);
+}
+
+#hero .ot-holo-label {
+  font-size: clamp(0.5rem, 0.62vw, 0.58rem);
+  padding: 4px 8px;
+}
+
+#hero .ot-availability-pill {
+  font-size: 0.6rem;
+  padding: 6px 13px;
+}
+
+/* 5. Proportional 3D Project Carousel, Cards & Subsections */
+.ot-gallery-viewport {
+  height: clamp(290px, 34vw, 405px);
+}
+
+.ot-3d-card {
+  width: clamp(224px, 23vw, 316px);
+  height: clamp(272px, 28vw, 368px);
+  margin-left: calc(clamp(224px, 23vw, 316px) * -0.5);
+  margin-top: calc(clamp(272px, 28vw, 368px) * -0.5);
+}
+
+.ot-gallery-orbital-ring {
+  width: min(460px, 74vw);
+  height: min(460px, 74vw);
+}
+
+.ot-exp-card,
+.ot-skill-card {
+  padding: clamp(18px, 2.2vw, 24px);
+}
+
+.ot-ed-spot-frame {
+  min-height: clamp(220px, 27vw, 330px);
+}
+
+/* 6. Short-Viewport Laptops (e.g., 1366x640, 1280x720) */
+@media screen and (max-height: 740px) and (min-width: 992px) {
+  .ot-stage-wrapper {
+    padding-top: 8px;
+  }
+
+  .ot-nav-bar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  #hero.ot-section {
+    padding-top: 16px;
+    padding-bottom: 22px;
+  }
+
+  #hero .ot-voice-row {
+    gap: 8px;
+  }
+
+  #hero .ot-voice-play-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  #hero .ot-voice-wave-canvas {
+    width: 170px;
+    height: 24px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  #hero .ot-holo-labels {
+    display: none;
+  }
+}
+
+/* 7. Switch to drawer navbar cleanly under 992px so tablet links never wrap */
+@media screen and (max-width: 991px) {
+  .ot-nav-links {
+    display: none;
+  }
+
+  .ot-mobile-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  #hero .ot-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #hero .ot-hero-headline {
+    font-size: clamp(1.85rem, 4.8vw, 2.85rem);
+  }
+
+  #hero .ot-profile-card-wrap {
+    width: min(304px, 84vw);
+  }
+}
+
+/* 8. Mobile Breakpoint (320px–767px) — Strict Zero Horizontal Overflow */
+@media screen and (max-width: 767px) {
+  .ot-stage-wrapper {
+    padding: 8px 8px 24px;
+  }
+
+  .ot-frame-shell {
+    border-radius: 14px;
+  }
+
+  .ot-nav-bar {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .ot-brand {
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+  }
+
+  .ot-mobile-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ot-section,
+  .ot-projects-section {
+    padding: 24px 12px;
+  }
+
+  #hero.ot-section {
+    padding: 20px 12px 28px;
+  }
+
+  #hero .ot-eyebrow {
+    letter-spacing: 0.15em;
+  }
+
+  #hero .ot-hero-headline {
+    font-size: clamp(1.28rem, 5.8vw, 1.9rem);
+    letter-spacing: 0.06em;
+  }
+
+  #hero .ot-role-dock {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  #hero .ot-role-holo-box {
+    width: 44px;
+    height: 44px;
+  }
+
+  #hero .ot-role-viz svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  #hero .ot-role-title {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .ot-lab-email-addr,
+  .ot-lab-direct-note code,
+  .ot-lab-status-v {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ot-role-meta-line {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #hero .ot-voice-wave-canvas {
+    width: 104px;
+    height: 24px;
+  }
+
+  #hero .ot-profile-stage {
+    padding: 6px 0 8px;
+  }
+
+  #hero .ot-profile-radar {
+    width: 240px;
+    height: 240px;
+  }
+
+  #hero .ot-profile-card-wrap {
+    width: min(276px, 84vw);
+  }
+
+  .ot-gallery-viewport {
+    height: 290px;
+  }
+
+  .ot-3d-card {
+    width: clamp(206px, 60vw, 250px);
+    height: clamp(256px, 70vw, 300px);
+    margin-left: calc(clamp(206px, 60vw, 250px) * -0.5);
+    margin-top: calc(clamp(256px, 70vw, 300px) * -0.5);
+  }
+}
