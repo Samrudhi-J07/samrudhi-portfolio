@@ -1,0 +1,784 @@
+/* ==========================================================================
+   3D ROTATING CUBE EXPERIENCE & 5-STYLE SECTION TRANSITION SYSTEM
+   1. Realistic 3D Page Flip (Primary)
+   2. 3D Cube Rotation (Interactive rotateX / rotateY Prism)
+   3. Curtain Reveal
+   4. Horizontal Slide (Desktop Option + Auto-Optimized Mobile Fallback)
+   5. Glowing AI Portal
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HEADER TRANSITION SELECTOR & SECTION STEPPER
+   -------------------------------------------------------------------------- */
+.ot-tx-dock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ot-tx-pill,
+.ot-tx-step-btn,
+.ot-tx-cube-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 212, 0.28);
+  background: rgba(4, 14, 13, 0.85);
+  color: var(--ot-text);
+  font-family: var(--ot-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ot-tx-step-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ot-tx-pill i,
+.ot-tx-cube-btn i {
+  color: var(--ot-cyan);
+  font-size: 0.88rem;
+}
+
+.ot-tx-pill:hover,
+.ot-tx-step-btn:hover,
+.ot-tx-cube-btn:hover {
+  border-color: var(--ot-cyan);
+  color: var(--ot-cyan);
+  box-shadow: 0 0 16px rgba(0, 229, 212, 0.2);
+}
+
+.ot-tx-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 262px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(2, 8, 23, 0.96);
+  border: 1px solid rgba(0, 217, 255, 0.36);
+  box-shadow: 0 24px 54px rgba(0, 4, 16, 0.88), 0 0 28px rgba(0, 91, 255, 0.18);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ot-ease), transform 0.22s var(--ot-ease);
+}
+
+.ot-tx-dropdown.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ot-tx-drop-head {
+  padding: 4px 8px 6px;
+  font-family: var(--ot-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ot-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 4px;
+}
+
+.ot-tx-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ot-muted);
+  font-family: var(--ot-mono);
+  font-size: 0.65rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ot-tx-opt-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ot-tx-opt-check {
+  font-size: 0.72rem;
+  color: #00d9ff;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ot-tx-opt.is-active .ot-tx-opt-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ot-tx-opt:hover {
+  background: rgba(0, 91, 255, 0.14);
+  color: var(--ot-text);
+}
+
+.ot-tx-opt.is-active {
+  background: rgba(0, 217, 255, 0.14);
+  border-color: rgba(0, 217, 255, 0.48);
+  color: #eaf6ff;
+}
+
+.ot-tx-opt-tag {
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+/* Mobile Drawer Transition Selector Mirror */
+.ot-mobile-tx-box {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   2. FULL-VIEWPORT MULTI-MODE SECTION TRANSITION OVERLAY
+   -------------------------------------------------------------------------- */
+.ot-tx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9960;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 8, 23, 0);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, background-color 0.24s ease, visibility 0.24s ease;
+}
+
+.ot-tx-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  background: rgba(2, 8, 23, 0.84);
+}
+
+/* Curtain & Portal reveal the real section underneath instead of hiding behind an opaque dark layer */
+.ot-tx-overlay[data-tx-mode="curtain"].is-active,
+.ot-tx-overlay[data-tx-mode="portal"].is-active {
+  background: rgba(2, 8, 23, 0.22);
+}
+
+/* Mode 1: Realistic 3D Page Flip (Hinged Vertical Book-Leaf Turn) */
+.ot-tx-flip-stage {
+  display: none;
+  position: relative;
+  width: min(740px, 90vw);
+  height: min(410px, 58vh);
+  perspective: 2100px;
+}
+
+.ot-tx-overlay[data-tx-mode="page-flip"] .ot-tx-flip-stage {
+  display: block;
+}
+
+.ot-tx-flip-under {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(4, 16, 40, 0.96), rgba(2, 8, 23, 0.99));
+  border: 1px solid rgba(0, 217, 255, 0.34);
+  box-shadow: 0 28px 64px rgba(0, 4, 16, 0.86);
+  z-index: 1;
+}
+
+.ot-tx-flip-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  border-radius: 20px;
+  box-shadow: 0 28px 68px rgba(0, 4, 16, 0.85), 0 0 28px rgba(0, 91, 255, 0.2);
+}
+
+.ot-tx-flip-card.is-dir-back {
+  transform-origin: right center;
+}
+
+.ot-tx-flip-card.is-animating {
+  will-change: transform;
+}
+
+.ot-tx-flip-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(6, 18, 44, 0.98), rgba(2, 8, 23, 0.99));
+  border: 1px solid rgba(0, 217, 255, 0.48);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ot-tx-flip-face--back {
+  transform: rotateY(180deg);
+}
+
+.ot-tx-flip-fold-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 217, 255, 0.22) 0%,
+    rgba(2, 8, 23, 0.55) 14%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.ot-tx-flip-card.is-animating .ot-tx-flip-fold-shadow {
+  opacity: 1;
+}
+
+/* Mode 2: Real 3D Cube Transition Stage */
+.ot-tx-cube-tx-stage {
+  display: none;
+  width: min(560px, 84vw);
+  height: min(380px, 54vh);
+  perspective: 1850px;
+  position: relative;
+}
+
+.ot-tx-overlay[data-tx-mode="cube-3d"] .ot-tx-cube-tx-stage {
+  display: block;
+}
+
+.ot-tx-cube-tx-prism {
+  --cube-z: min(280px, 42vw);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ot-tx-cube-tx-prism.is-animating {
+  will-change: transform;
+}
+
+.ot-tx-cube-tx-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(5, 16, 40, 0.97), rgba(2, 8, 23, 0.99));
+  border: 1px solid rgba(0, 217, 255, 0.58);
+  box-shadow: inset 0 0 28px rgba(0, 91, 255, 0.2), 0 0 28px rgba(0, 217, 255, 0.2);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ot-tx-cube-tx-face--front {
+  transform: rotateY(0deg) translateZ(var(--cube-z));
+}
+
+.ot-tx-cube-tx-face--right {
+  transform: rotateY(90deg) translateZ(var(--cube-z));
+}
+
+.ot-tx-cube-tx-face--left {
+  transform: rotateY(-90deg) translateZ(var(--cube-z));
+}
+
+.ot-tx-cube-tx-face--top {
+  transform: rotateX(90deg) translateZ(190px);
+}
+
+.ot-tx-cube-tx-face--bottom {
+  transform: rotateX(-90deg) translateZ(190px);
+}
+
+.ot-tx-cube-tx-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -44px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 217, 255, 0.34), rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+/* Mode 3: Curtain Reveal (Close -> Scroll Behind -> Split Open from Center) */
+.ot-tx-curtain-stage {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ot-tx-overlay[data-tx-mode="curtain"] .ot-tx-curtain-stage {
+  display: block;
+}
+
+.ot-tx-curtain-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: linear-gradient(180deg, #020817 0%, #06183d 50%, #020817 100%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ot-tx-curtain-pane--left {
+  left: 0;
+  border-right: 1.5px solid rgba(0, 217, 255, 0.72);
+  box-shadow: 12px 0 38px rgba(0, 91, 255, 0.28);
+  transform: translate3d(-104%, 0, 0);
+}
+
+.ot-tx-curtain-pane--right {
+  right: 0;
+  border-left: 1.5px solid rgba(0, 217, 255, 0.72);
+  box-shadow: -12px 0 38px rgba(0, 91, 255, 0.28);
+  transform: translate3d(104%, 0, 0);
+}
+
+.ot-tx-curtain-stage.is-closed .ot-tx-curtain-pane--left,
+.ot-tx-curtain-stage.is-closed .ot-tx-curtain-pane--right {
+  transform: translate3d(0%, 0, 0);
+}
+
+.ot-tx-curtain-seam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(to bottom, transparent, #00d9ff, #eaf6ff, #005bff, transparent);
+  box-shadow: 0 0 22px rgba(0, 217, 255, 0.85);
+  opacity: 0;
+  transform: scaleY(0.2);
+  transition: opacity 0.24s ease, transform 0.32s ease;
+  z-index: 2;
+}
+
+.ot-tx-curtain-stage.is-closed .ot-tx-curtain-seam {
+  opacity: 0.95;
+  transform: scaleY(1);
+}
+
+.ot-tx-curtain-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  text-align: center;
+  z-index: 3;
+  padding: 18px 30px;
+  border-radius: 16px;
+  background: rgba(2, 8, 23, 0.94);
+  border: 1px solid rgba(0, 217, 255, 0.48);
+  box-shadow: 0 0 32px rgba(0, 91, 255, 0.25);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.ot-tx-curtain-stage.is-closed .ot-tx-curtain-label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Mode 4: Horizontal Slide (Dual Outgoing + Incoming Directional Panels) */
+.ot-tx-slide-stage {
+  display: none;
+  position: relative;
+  width: min(720px, 90vw);
+  height: min(360px, 50vh);
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 217, 255, 0.42);
+  background: rgba(2, 8, 23, 0.96);
+  box-shadow: 0 26px 66px rgba(0, 4, 16, 0.88);
+}
+
+.ot-tx-overlay[data-tx-mode="slide"] .ot-tx-slide-stage {
+  display: block;
+}
+
+.ot-tx-slide-pane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mode 5: Glowing AI Portal (Expanding Center Energy Iris & Rings) */
+.ot-tx-portal-stage {
+  display: none;
+  position: relative;
+  width: min(500px, 88vw);
+  aspect-ratio: 1 / 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.ot-tx-overlay[data-tx-mode="portal"] .ot-tx-portal-stage {
+  display: flex;
+}
+
+.ot-tx-portal-iris {
+  position: absolute;
+  inset: -40vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 217, 255, 0) 0%,
+    rgba(0, 217, 255, 0.24) 24%,
+    rgba(0, 91, 255, 0.48) 38%,
+    rgba(2, 8, 23, 0.96) 58%
+  );
+  transform: scale(0.08);
+  opacity: 0;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.ot-tx-portal-stage.is-open .ot-tx-portal-iris {
+  transform: scale(1.35);
+  opacity: 1;
+}
+
+.ot-tx-portal-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 217, 255, 0.82);
+  box-shadow: 0 0 48px rgba(0, 217, 255, 0.48), inset 0 0 38px rgba(0, 91, 255, 0.35);
+  transform: scale(0.18);
+  opacity: 0;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.ot-tx-portal-ring--outer {
+  inset: -16px;
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: rgba(0, 91, 255, 0.72);
+  transition-duration: 0.66s;
+}
+
+.ot-tx-portal-stage.is-open .ot-tx-portal-ring {
+  transform: scale(1.18) rotate(35deg);
+  opacity: 0.95;
+}
+
+.ot-tx-portal-stage.is-open .ot-tx-portal-ring--outer {
+  transform: scale(1.32) rotate(-42deg);
+  opacity: 0.8;
+}
+
+.ot-tx-portal-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ot-tx-portal-particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 12px #00d9ff;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.ot-tx-portal-stage.is-open .ot-tx-portal-particles span:nth-child(1) { transform: translate(-170px, -90px); opacity: 0.9; }
+.ot-tx-portal-stage.is-open .ot-tx-portal-particles span:nth-child(2) { transform: translate(165px, -110px); opacity: 0.9; }
+.ot-tx-portal-stage.is-open .ot-tx-portal-particles span:nth-child(3) { transform: translate(-190px, 85px); opacity: 0.85; }
+.ot-tx-portal-stage.is-open .ot-tx-portal-particles span:nth-child(4) { transform: translate(175px, 95px); opacity: 0.85; }
+.ot-tx-portal-stage.is-open .ot-tx-portal-particles span:nth-child(5) { transform: translate(0px, -195px); opacity: 0.9; }
+.ot-tx-portal-stage.is-open .ot-tx-portal-particles span:nth-child(6) { transform: translate(0px, 195px); opacity: 0.9; }
+
+.ot-tx-portal-core {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  padding: 24px;
+  border-radius: 20px;
+  text-align: center;
+  background: radial-gradient(circle, rgba(4, 18, 46, 0.92), rgba(2, 8, 23, 0.96));
+  border: 1px solid rgba(0, 217, 255, 0.48);
+  box-shadow: 0 0 36px rgba(0, 91, 255, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   3. INTERACTIVE 6-FACE 3D CUBE EXPLORER MODAL (#otCubeExplorer)
+   -------------------------------------------------------------------------- */
+.ot-cube-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9970;
+  background: rgba(2, 6, 5, 0.93);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ot-ease), visibility 0.3s ease;
+}
+
+.ot-cube-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ot-cube-modal-shell {
+  width: min(980px, 96vw);
+  max-height: 94vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  padding: clamp(18px, 2.8vw, 30px);
+  background: radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.1), #030908 68%);
+  border: 1px solid rgba(0, 229, 212, 0.34);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.9), 0 0 42px rgba(0, 229, 212, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ot-cube-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ot-cube-stage {
+  --explorer-size: 320px;
+  --explorer-half: 160px;
+  position: relative;
+  width: 100%;
+  height: 390px;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+.ot-cube-ambient-shadow {
+  position: absolute;
+  bottom: 14px;
+  width: 300px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 229, 212, 0.28), transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.ot-cube-object {
+  position: relative;
+  width: var(--explorer-size);
+  height: var(--explorer-size);
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ot-cube-face {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(6, 22, 19, 0.96), rgba(2, 8, 7, 0.98));
+  border: 1px solid rgba(75, 255, 241, 0.48);
+  box-shadow: inset 0 0 24px rgba(0, 229, 212, 0.14), 0 0 20px rgba(0, 229, 212, 0.14);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.ot-cube-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+}
+
+.ot-cube-face[data-face="front"] {
+  transform: rotateY(0deg) translateZ(var(--explorer-half));
+}
+
+.ot-cube-face[data-face="right"] {
+  transform: rotateY(90deg) translateZ(var(--explorer-half));
+}
+
+.ot-cube-face[data-face="back"] {
+  transform: rotateY(180deg) translateZ(var(--explorer-half));
+}
+
+.ot-cube-face[data-face="left"] {
+  transform: rotateY(-90deg) translateZ(var(--explorer-half));
+}
+
+.ot-cube-face[data-face="top"] {
+  transform: rotateX(90deg) translateZ(var(--explorer-half));
+}
+
+.ot-cube-face[data-face="bottom"] {
+  transform: rotateX(-90deg) translateZ(var(--explorer-half));
+}
+
+.ot-cube-face.is-active-face {
+  border-color: #4bfff1;
+  box-shadow: inset 0 0 36px rgba(0, 229, 212, 0.24), 0 0 34px rgba(75, 255, 241, 0.28);
+}
+
+.ot-cube-face-tag {
+  font-family: var(--ot-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4bfff1;
+}
+
+.ot-cube-face-title {
+  font-family: var(--ot-display);
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: #f5ffff;
+  margin: 8px 0 6px;
+  line-height: 1.15;
+}
+
+.ot-cube-face-desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #9aaead;
+  margin: 0;
+}
+
+.ot-cube-face-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ot-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #10b981;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ot-cube-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ot-cube-face-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE & REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1024px) {
+  .ot-tx-pill span {
+    display: none;
+  }
+
+  .ot-tx-step-btn {
+    display: none;
+  }
+
+  .ot-tx-cube-tx-stage {
+    perspective: 1200px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .ot-tx-dock {
+    gap: 6px;
+  }
+
+  .ot-tx-cube-btn span {
+    display: none;
+  }
+
+  .ot-cube-stage {
+    --explorer-size: 256px;
+    --explorer-half: 128px;
+    height: 310px;
+  }
+
+  .ot-cube-face {
+    padding: 18px;
+  }
+
+  .ot-cube-face-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-tx-overlay,
+  .ot-tx-flip-card,
+  .ot-tx-cube-tx-prism,
+  .ot-tx-curtain-pane,
+  .ot-tx-slide-track,
+  .ot-tx-portal-ring,
+  .ot-cube-object {
+    transition: none !important;
+  }
+}

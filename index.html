@@ -1,172 +1,2474 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samrudhi Jadhav | Data Analyst Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body>
-    <nav id="navbar">
-        <div class="nav-content">
-            <h1 class="logo">Samrudhi<span>.Data</span></h1>
-            <ul class="nav-links">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="description"
+      content="Samrudhi Jadhav — AI & Data Science Engineer specializing in Machine Learning, Generative AI, LLMs, RAG, FastAPI, Voice AI (VaaniFlow AI), and Data Analytics."
+    />
+    <meta
+      name="keywords"
+      content="Samrudhi Jadhav, AI Engineer, Data Science, Machine Learning, Generative AI, LLMs, RAG, FastAPI, VaaniFlow AI, Portfolio"
+    />
+    <meta name="robots" content="INDEX,FOLLOW" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samrudhi Jadhav — Engineering Intelligence</title>
+    <link rel="icon" href="assets/images/logo/logo.png" type="image/png" />
+
+    <!-- Fonts: Syne / Inter / IBM Plex Mono / Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Syne:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Core Layout & Portfolio Stylesheets (Unused Vendor Bundles Removed) -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <!-- Ocean Teal / Black / Cyan Portfolio System -->
+    <link rel="stylesheet" href="assets/css/ocean-teal-portfolio.css" />
+    <link rel="stylesheet" href="assets/css/ai-lab-modules.css" />
+    <link rel="stylesheet" href="assets/css/transitions-cube.css" />
+    <link rel="stylesheet" href="assets/css/samrudhi-os.css" />
+    <link rel="stylesheet" href="assets/css/water-ripple.css" />
+    <link rel="stylesheet" href="assets/css/magnetic-tilt.css" />
+    <link rel="stylesheet" href="assets/css/exp-skills-bridge.css" />
+    <link rel="stylesheet" href="assets/css/hero-profile-holo.css" />
+    <link rel="stylesheet" href="assets/css/cert-holo-frames.css" />
+    <link rel="stylesheet" href="assets/css/curtain-intro.css?v=5" />
+    <link rel="stylesheet" href="assets/css/skills-star-map.css" />
+    <link rel="stylesheet" href="assets/css/ai-universe-bg.css" />
+    <link rel="stylesheet" href="assets/css/navbar-animate.css" />
+  </head>
+
+  <body class="tw-magic-cursor ocean-portfolio">
+    <!-- Top Cyan Scroll Progress Line -->
+    <div class="ot-scroll-progress" id="otScrollProgress" aria-hidden="true"></div>
+
+    <!-- Fullscreen Procedural Teal Liquid Smoke WebGL Canvas & Persistent AI Universe -->
+    <canvas id="webglSmokeCanvas" aria-hidden="true"></canvas>
+    <canvas id="otAmbientParticlesCanvas" class="ai-universe-canvas" aria-hidden="true"></canvas>
+    <canvas id="waterRippleCanvas" class="water-ripple-canvas" aria-hidden="true"></canvas>
+    <div class="ot-cursor-glow" id="otCursorGlow" aria-hidden="true"></div>
+    <div class="ot-atmosphere-vignette" aria-hidden="true"></div>
+
+    <!-- Cinematic Digital Editorial Stage Curtain Intro -->
+    <div class="intro-curtain-overlay" id="introCurtain" role="dialog" aria-modal="true" aria-label="Samrudhi Jadhav Engineering Philosophy Introduction">
+      <div class="intro-curtain-panel intro-curtain-panel--left" aria-hidden="true"></div>
+      <div class="intro-curtain-panel intro-curtain-panel--right" aria-hidden="true"></div>
+      <div class="intro-curtain-seam" aria-hidden="true"></div>
+
+      <!-- Vertical Cyan / Teal Luminous Data Streams Canvas -->
+      <canvas class="intro-data-canvas" id="introDataCanvas" aria-hidden="true"></canvas>
+
+      <!-- Editorial Top HUD Bar -->
+      <div class="intro-topbar">
+        <span class="intro-top-left">SAMRUDHI JADHAV</span>
+        <span class="intro-top-center">AI &amp; DATA SCIENCE</span>
+        <span class="intro-top-right" title="System Ready">
+          <span class="intro-status-dot" aria-hidden="true"></span>
+        </span>
+      </div>
+
+      <!-- Editorial Centerpiece: Overlapping Monochrome Visual + Oversized Typography -->
+      <div class="intro-curtain-content">
+        <div class="intro-portrait-stage" id="introPortraitStage">
+          <!-- Four minimal floating technical labels around portrait -->
+          <div class="intro-portrait-labels" aria-hidden="true">
+            <span class="intro-pt-label intro-pt-label--1">Python</span>
+            <span class="intro-pt-label intro-pt-label--2">Generative AI</span>
+            <span class="intro-pt-label intro-pt-label--3">Machine Learning</span>
+            <span class="intro-pt-label intro-pt-label--4">Data Science</span>
+          </div>
+
+          <div class="intro-visual-frame" id="introVisualFrame">
+            <img
+              src="assets/images/thumbs/samrudhi-portrait.webp"
+              alt="Samrudhi Jadhav monochrome editorial portrait"
+              class="intro-visual-img"
+            />
+            <div class="intro-visual-sweep" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="intro-kicker">ENGINEERING PHILOSOPHY // 2026</div>
+
+        <h1 class="intro-headline" aria-label="Beyond the Algorithm">
+          <span class="intro-clip-row">
+            <span class="intro-head-white" aria-hidden="true">
+              <span class="intro-bt-char" style="--i: 0">B</span><span class="intro-bt-char" style="--i: 1">E</span><span class="intro-bt-char" style="--i: 2">Y</span><span class="intro-bt-char" style="--i: 3">O</span><span class="intro-bt-char" style="--i: 4">N</span><span class="intro-bt-char" style="--i: 5">D</span><span class="intro-bt-char intro-bt-space" style="--i: 6">&nbsp;</span><span class="intro-bt-char" style="--i: 7">T</span><span class="intro-bt-char" style="--i: 8">H</span><span class="intro-bt-char" style="--i: 9">E</span>
+            </span>
+          </span>
+          <span class="intro-clip-row">
+            <span class="intro-head-cyan" aria-hidden="true">
+              <span class="intro-alg-char intro-g-letter" style="--i: 0">A</span><span class="intro-alg-char" style="--i: 1">L</span><span class="intro-alg-char" style="--i: 2">G</span><span class="intro-alg-char" style="--i: 3">O</span><span class="intro-alg-char" style="--i: 4">R</span><span class="intro-alg-char intro-g-letter intro-g-letter--2" style="--i: 5">I</span><span class="intro-alg-char" style="--i: 6">T</span><span class="intro-alg-char" style="--i: 7">H</span><span class="intro-alg-char intro-g-letter intro-g-letter--3" style="--i: 8">M</span><span class="intro-alg-char" style="--i: 9">.</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="intro-statement">
+          &ldquo;I believe technology creates real value when intelligent systems solve meaningful problems. My focus is on transforming data into insights and building AI-powered solutions that are practical, scalable, and human-centered.&rdquo;
+        </p>
+
+        <div class="intro-signature-wrap">
+          <div class="intro-tagline">
+            <span>BUILD</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>ANALYZE</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>INNOVATE</span>
+          </div>
+          <div class="intro-subtagline">Turning ideas into intelligent solutions.</div>
+        </div>
+      </div>
+
+      <!-- Circular Explore Portfolio Indicator -->
+      <button type="button" class="intro-explore-circle" id="introExploreBtn" aria-label="Explore Portfolio">
+        <svg class="intro-circle-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" />
+        </svg>
+        <span class="intro-explore-inner">
+          <span>EXPLORE<br />PORTFOLIO</span>
+          <i class="ph ph-arrow-down" aria-hidden="true"></i>
+        </span>
+      </button>
+
+      <button type="button" class="intro-skip-btn" id="introSkipBtn" aria-label="Skip introduction">
+        SKIP INTRO &rarr;
+      </button>
+    </div>
+
+    <!-- Preloader (Template Preserved) -->
+    <div class="preloader">
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path id="preloaderSvg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
+      </svg>
+      <div class="preloader-heading">
+        <div class="load-text">
+          <span>L</span>
+          <span>o</span>
+          <span>a</span>
+          <span>d</span>
+          <span>i</span>
+          <span>n</span>
+          <span>g</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay"></div>
+    <div class="side-overlay"></div>
+
+    <!-- Custom Dual-Ring Cyan Cursor (Hidden automatically on touch/mobile) -->
+    <div id="magic-cursor"><div id="ball"></div></div>
+    <div class="ed-cursor-dot" id="edCursorDot" aria-hidden="true"></div>
+    <div class="ed-cursor-ring" id="edCursorRing" aria-hidden="true">
+      <span class="ed-cursor-label" id="edCursorLabel"></span>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Mobile Offcanvas Drawer -->
+    <div class="tw-offcanvas-2-area p-relative">
+      <div class="tw-offcanvas-2-bg is-left left-box"></div>
+      <div class="tw-offcanvas-2-bg is-right right-box d-none d-md-block"></div>
+      <div class="tw-offcanvas-2-wrapper">
+        <div class="tw-offcanvas-2-left left-box">
+          <div class="tw-offcanvas-2-left-wrap d-flex justify-content-between align-items-center">
+            <div class="twoffcanvas__logo">
+              <a class="logo-1 text-white text-decoration-none fw-medium" href="#hero" style="letter-spacing: 0.24em; font-family: 'Syne', sans-serif;">
+                <span style="color: #00e5d4;">S</span>AMRUDHI JADHAV
+              </a>
+            </div>
+            <div class="tw-offcanvas-2-close text-end">
+              <button type="button" class="tw-offcanvas-2-close-btn" aria-label="Close navigation menu">
+                <span class="text"><span class="text-white">close</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="tw-main-menu-mobile menu-hover-active counter-row">
+            <nav aria-label="Mobile Navigation">
+              <ul>
                 <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#ai-lab">AI Lab</a></li>
                 <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header id="hero">
-        <div class="hero-content">
-            <h1>Hi, I'm <span class="highlight">Samrudhi Jadhav</span></h1>
-            <h2>Data Analyst & Machine Learning Enthusiast</h2>
-            <p>Aspiring Data Analyst building data-driven solutions using Python, SQL, and Power BI.</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                <li><a href="#" data-open-cv>Resume</a></li>
+              </ul>
+            </nav>
+            <div class="ot-mobile-tx-box">
+              <button type="button" class="ot-tx-cube-btn" id="otMobileCubeBtn">
+                <i class="ph ph-cube"></i>
+                <span>Open 3D Cube Navigator</span>
+              </button>
             </div>
-            <div class="social-links">
-                <a href="https://linkedin.com/in/samrudhi-jadhav-87962b3a2" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/Samrudhi-J07" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="mailto:samrudhi.jadhav071023@gmail.com"><i class="fas fa-envelope"></i></a>
-            </div>
+          </div>
         </div>
-    </header>
-
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <p>I am a third-year B.E. student in Artificial Intelligence & Data Science at Marathwada Mitramandal’s Institute of Technology (CGPA: 9.05/10), expected to graduate in 2027.</p>
-                <p>I specialize in building machine learning models, performing exploratory data analysis (EDA), and developing interactive dashboards. I am deeply passionate about deriving actionable insights from real-world datasets and solving complex analytical problems.</p>
+        <div class="tw-offcanvas-2-right right-box d-none d-md-block p-relative">
+          <div class="tw-offcanvas-2-close text-end">
+            <button type="button" class="tw-offcanvas-2-close-btn" aria-label="Close navigation menu">
+              <span class="text"><span>close</span></span>
+            </button>
+          </div>
+          <div class="tw-offcanvas-2-right-inner d-flex flex-column justify-content-between h-100">
+            <div class="tw-offcanvas-2-right-info">
+              <h4 class="tw-offcanvas-2-right-info-title">Samrudhi Jadhav</h4>
+              <p>AI &amp; Data Science Engineer &middot; Pune, India</p>
+              <a href="mailto:samrudhi.jadhav071023@gmail.com">samrudhi.jadhav071023@gmail.com</a>
             </div>
-        </div>
-    </section>
-
-    <section id="skills" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <i class="fas fa-code"></i>
-                    <h3>Languages</h3>
-                    <p>Python, SQL</p>
-                </div>
-                <div class="skill-category">
-                    <i class="fas fa-chart-bar"></i>
-                    <h3>Data Analysis</h3>
-                    <p>Data Cleaning, EDA, Statistical Analysis, KPI Reporting</p>
-                </div>
-                <div class="skill-category">
-                    <i class="fas fa-database"></i>
-                    <h3>Databases & BI</h3>
-                    <p>MySQL, MongoDB, Power BI (DAX), MS Excel</p>
-                </div>
-                <div class="skill-category">
-                    <i class="fas fa-brain"></i>
-                    <h3>Machine Learning</h3>
-                    <p>Pandas, NumPy, Scikit-learn, Regression, Classification</p>
-                </div>
+            <div class="tw-offcanvas-2-right-social">
+              <h4 class="tw-offcanvas-2-right-social-title">Connect</h4>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="https://github.com/Samrudhi-J07" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.kaggle.com/samrudhi1016" target="_blank" rel="noopener noreferrer">Kaggle</a>
+                <a href="https://vaani-flow-ai.vercel.app" target="_blank" rel="noopener noreferrer">VaaniFlow AI</a>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Data Science & Machine Learning Intern</h3>
-                        <h4>Globe Creater Services LLP, Pune | Jun 2026 – Aug 2026</h4>
-                        <ul>
-                            <li>Worked on real-time Data Science and ML projects under industry mentorship.</li>
-                            <li>Performed data cleaning, preprocessing, and EDA on structured datasets.</li>
-                            <li>Developed and evaluated machine learning models for prediction and classification.</li>
-                        </ul>
+    <!-- Centered Floating Rounded White-Bordered Presentation Frame -->
+    <main class="ot-stage-wrapper">
+      <div class="ot-frame-shell" id="otFrameShell">
+        <!-- Minimal Top Navigation Bar -->
+        <header class="ot-nav-bar">
+          <a href="#hero" class="ot-brand" aria-label="Samrudhi Jadhav Home">
+            <span class="ot-brand-initial">S</span>AMRUDHI JADHAV
+          </a>
+
+          <nav class="ot-nav-links" aria-label="Primary Navigation">
+            <a href="#about" class="ot-nav-link">About</a>
+            <a href="#projects" class="ot-nav-link">Projects</a>
+            <a href="#experience" class="ot-nav-link">Experience</a>
+            <a href="#skills" class="ot-nav-link">Skills</a>
+            <a href="#ai-lab" class="ot-nav-link">AI Lab</a>
+            <button type="button" class="ot-nav-resume-btn" data-open-cv data-cursor="RESUME">Resume</button>
+          </nav>
+
+          <!-- Transition Selector & Interactive 3D Cube Controls -->
+          <div class="ot-tx-dock" id="otTxDock">
+            <button type="button" class="ot-tx-step-btn" id="otNavPrevSec" aria-label="Previous section">
+              <i class="ph ph-caret-left"></i>
+            </button>
+            <button type="button" class="ot-tx-step-btn" id="otNavNextSec" aria-label="Next section">
+              <i class="ph ph-caret-right"></i>
+            </button>
+
+            <button
+              type="button"
+              class="ot-tx-cube-btn"
+              id="otCubeStageBtn"
+              aria-haspopup="dialog"
+              aria-controls="otCubeExplorer"
+              data-cursor="3D CUBE"
+            >
+              <i class="ph ph-cube"></i>
+              <span>3D Cube</span>
+            </button>
+
+            <button
+              type="button"
+              class="ot-tx-pill"
+              id="otTxModeBtn"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="otTxDropdown"
+            >
+              <i class="ph ph-magic-wand"></i>
+              <span id="otTxModeLabel">FX: 3D Flip</span>
+              <i class="ph ph-caret-down" style="font-size: 0.7rem;"></i>
+            </button>
+
+            <div class="ot-tx-dropdown" id="otTxDropdown" role="menu" aria-label="Select section transition effect">
+              <div class="ot-tx-drop-head">Navigation Transition Style</div>
+              <button type="button" class="ot-tx-opt is-active" data-tx-select="page-flip" role="menuitemradio" aria-checked="true">
+                <span class="ot-tx-opt-main">
+                  <i class="ph-bold ph-check ot-tx-opt-check" aria-hidden="true"></i>
+                  <span>1. Realistic 3D Page Flip</span>
+                </span>
+                <span class="ot-tx-opt-tag">PRIMARY</span>
+              </button>
+              <button type="button" class="ot-tx-opt" data-tx-select="cube-3d" role="menuitemradio" aria-checked="false">
+                <span class="ot-tx-opt-main">
+                  <i class="ph-bold ph-check ot-tx-opt-check" aria-hidden="true"></i>
+                  <span>2. 3D Cube Rotation</span>
+                </span>
+                <span class="ot-tx-opt-tag">PRISM</span>
+              </button>
+              <button type="button" class="ot-tx-opt" data-tx-select="curtain" role="menuitemradio" aria-checked="false">
+                <span class="ot-tx-opt-main">
+                  <i class="ph-bold ph-check ot-tx-opt-check" aria-hidden="true"></i>
+                  <span>3. Curtain Reveal</span>
+                </span>
+                <span class="ot-tx-opt-tag">CINEMA</span>
+              </button>
+              <button type="button" class="ot-tx-opt" data-tx-select="slide" role="menuitemradio" aria-checked="false">
+                <span class="ot-tx-opt-main">
+                  <i class="ph-bold ph-check ot-tx-opt-check" aria-hidden="true"></i>
+                  <span>4. Horizontal Slide</span>
+                </span>
+                <span class="ot-tx-opt-tag">LIGHT</span>
+              </button>
+              <button type="button" class="ot-tx-opt" data-tx-select="portal" role="menuitemradio" aria-checked="false">
+                <span class="ot-tx-opt-main">
+                  <i class="ph-bold ph-check ot-tx-opt-check" aria-hidden="true"></i>
+                  <span>5. Glowing AI Portal</span>
+                </span>
+                <span class="ot-tx-opt-tag">PORTAL</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="ot-mobile-toggle tw-offcanvas-open-btn" aria-label="Open menu">
+            <i class="ph ph-list" style="font-size: 1.25rem;"></i>
+          </button>
+        </header>
+
+        <!-- ==================== 1. IMMERSIVE HERO SECTION ==================== -->
+        <section id="hero" class="ot-section">
+          <div class="ot-hero-grid">
+            <div class="ot-hero-content">
+              <div class="ot-eyebrow ot-hero-reveal">
+                <span class="ot-eyebrow-dot"></span>
+                <span>Portfolio &middot; AI &amp; Data Science</span>
+              </div>
+
+              <h1 class="ot-hero-headline" id="otHeroHeadline">
+                <span class="ot-split-line">ENGINEERING</span>
+                <span class="ot-line-white ot-split-line">INTELLIGENCE.</span>
+              </h1>
+
+              <div class="ot-hero-name-row ot-hero-reveal">
+                <span class="ot-hero-name">SAMRUDHI JADHAV</span>
+                <span class="ot-cgpa-badge">B.E. AI &amp; DS &middot; 9.71 CGPA</span>
+              </div>
+
+              <!-- Dynamic Rotating Professional Role & 3D Domain Visualizer -->
+              <div
+                class="ot-role-dock ot-hero-reveal"
+                id="otRoleDock"
+                tabindex="0"
+                role="region"
+                aria-label="Dynamic AI Engineering Roles — Hover to pause, click indicators or use Left and Right arrows to switch"
+              >
+                <div class="ot-role-holo-box" aria-hidden="true">
+                  <div class="ot-role-holo-stage" id="otRoleHoloStage"></div>
+                </div>
+
+                <div class="ot-role-main">
+                  <div class="ot-role-meta-line">
+                    <span class="ot-role-prefix">SPECIALIZATION</span>
+                    <span class="ot-role-counter" id="otRoleCounter">01 / 13</span>
+                    <span class="ot-role-state" id="otRoleState">
+                      <span class="ot-role-pulse-dot" aria-hidden="true"></span>
+                      <span>CYCLING</span>
+                    </span>
+                  </div>
+
+                  <div class="ot-role-title-wrap" aria-live="polite">
+                    <span class="ot-role-title" id="otRoleTitle">AI Engineer</span><span class="ot-role-caret" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="ot-role-cycle-track" aria-hidden="true">
+                    <span class="ot-role-cycle-fill" id="otRoleCycleFill"></span>
+                  </div>
+
+                  <div class="ot-role-controls">
+                    <button type="button" class="ot-role-step-btn" id="otRolePrev" aria-label="Previous role">
+                      <i class="ph ph-caret-left"></i>
+                    </button>
+                    <div class="ot-role-dots" id="otRoleDots" role="tablist" aria-label="Engineering role selector"></div>
+                    <button type="button" class="ot-role-step-btn" id="otRoleNext" aria-label="Next role">
+                      <i class="ph ph-caret-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="ot-hero-desc ot-hero-reveal">
+                AI &amp; Data Science Engineer passionate about Machine Learning, Generative AI,
+                intelligent applications and data-driven solutions.
+              </p>
+
+              <div class="ot-floating-tags ot-hero-reveal" aria-label="Core Technologies">
+                <span class="ot-tech-chip ot-hero-chip" style="--chip-delay: 0s;">Python</span>
+                <span class="ot-tech-chip ot-hero-chip" style="--chip-delay: -0.9s;">Machine Learning</span>
+                <span class="ot-tech-chip ot-hero-chip" style="--chip-delay: -1.8s;">LLMs</span>
+                <span class="ot-tech-chip ot-hero-chip" style="--chip-delay: -2.7s;">RAG</span>
+                <span class="ot-tech-chip ot-hero-chip" style="--chip-delay: -3.6s;">FastAPI</span>
+                <span class="ot-tech-chip ot-hero-chip" style="--chip-delay: -4.5s;">Data Analytics</span>
+              </div>
+
+              <div class="ot-btn-row ot-hero-reveal">
+                <a href="#projects" class="ot-cyan-btn ot-magnetic" data-cursor="EXPLORE">
+                  <span>Explore Projects</span>
+                  <i class="ph-bold ph-arrow-right"></i>
+                </a>
+                <button type="button" class="ot-ghost-btn ot-magnetic" data-open-cv data-cursor="VIEW CV">
+                  <i class="ph ph-file-text"></i>
+                  <span>Resume</span>
+                </button>
+                <a
+                  href="https://github.com/Samrudhi-J07"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ot-ghost-btn ot-magnetic"
+                  data-cursor="GITHUB"
+                >
+                  <i class="ph ph-github-logo"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+
+              <!-- Optional Voice Introduction Player + Live Waveform -->
+              <div class="ot-voice-intro ot-hero-reveal" id="otVoiceIntro" aria-label="Optional AI voice introduction">
+                <div class="ot-voice-row">
+                  <button
+                    type="button"
+                    class="ot-voice-play-btn"
+                    id="otVoiceToggleBtn"
+                    aria-label="Play voice introduction"
+                    aria-pressed="false"
+                  >
+                    <i class="ph-bold ph-play" id="otVoicePlayIcon"></i>
+                  </button>
+                  <div class="ot-voice-meta">
+                    <span class="ot-voice-label">Voice Intro &middot; 0:18</span>
+                    <span class="ot-voice-status" id="otVoiceStatus">Optional Audio Brief</span>
+                  </div>
+                  <canvas class="ot-voice-wave-canvas" id="otVoiceWaveCanvas" width="220" height="32" aria-hidden="true"></canvas>
+                  <button
+                    type="button"
+                    class="ot-voice-caption-btn"
+                    id="otVoiceTranscriptBtn"
+                    aria-expanded="false"
+                    aria-controls="otVoiceTranscript"
+                  >
+                    Transcript
+                  </button>
+                </div>
+                <div class="ot-voice-transcript" id="otVoiceTranscript" hidden>
+                  &ldquo;Hi, I&rsquo;m Samrudhi Jadhav, an AI and Data Science Engineering student at MMIT Pune with a 9.71 CGPA. I build multilingual voice agents like VaaniFlow AI, grounded RAG systems, CNN vision pipelines, and executive Power BI analytics.&rdquo;
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Holographic Profile Card (8 Layered Effects + Flip Preserved) -->
+            <div class="ot-profile-stage ot-hero-reveal" id="otProfileStage">
+              <div class="ot-orbit-halo" aria-hidden="true">
+                <span class="ot-orbit-node"></span>
+              </div>
+              <div class="ot-orbit-halo ot-orbit-halo--outer" aria-hidden="true">
+                <span class="ot-orbit-node"></span>
+              </div>
+
+              <!-- 3. Circular Radar Scanning Effect behind card -->
+              <div class="ot-profile-radar" aria-hidden="true">
+                <span class="ot-radar-ring"></span>
+                <span class="ot-radar-ring ot-radar-ring--2"></span>
+                <span class="ot-radar-ring ot-radar-ring--3"></span>
+                <span class="ot-radar-sweep"></span>
+                <span class="ot-radar-pulse"></span>
+                <span class="ot-radar-blip ot-radar-blip--1"></span>
+                <span class="ot-radar-blip ot-radar-blip--2"></span>
+                <span class="ot-radar-blip ot-radar-blip--3"></span>
+              </div>
+
+              <!-- 5. 5 Orbital Micro-Particles outside main photograph -->
+              <div class="ot-profile-particles" aria-hidden="true">
+                <span class="ot-pp-dot ot-pp-dot--1"></span>
+                <span class="ot-pp-dot ot-pp-dot--2"></span>
+                <span class="ot-pp-dot ot-pp-dot--3"></span>
+                <span class="ot-pp-dot ot-pp-dot--4"></span>
+                <span class="ot-pp-dot ot-pp-dot--5"></span>
+              </div>
+
+              <!-- 2. Floating Holographic Identity Labels outside edges -->
+              <div class="ot-holo-labels" aria-hidden="true">
+                <span class="ot-holo-label ot-holo-label--1">AI ENGINEER</span>
+                <span class="ot-holo-label ot-holo-label--2">PYTHON</span>
+                <span class="ot-holo-label ot-holo-label--3">MACHINE LEARNING</span>
+                <span class="ot-holo-label ot-holo-label--4">GENERATIVE AI</span>
+                <span class="ot-holo-label ot-holo-label--5">DATA SCIENCE</span>
+                <span class="ot-holo-label ot-holo-label--6">2027</span>
+              </div>
+
+              <!-- Outer CSS Float Wrapper (3-5px drift, 1-1.5deg subtle rotation) -->
+              <div class="ot-profile-float-shell">
+                <div
+                  class="ot-profile-card-wrap"
+                  id="heroBadgeFlipper"
+                  data-tilt-card
+                  data-cursor="FLIP CARD"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Interactive 3D Identity Card — Click to flip"
+                >
+                  <div class="ot-profile-flip-inner">
+                    <!-- Front Face -->
+                    <div class="ot-profile-card ot-profile-face">
+                      <div class="ot-card-glare" aria-hidden="true"></div>
+                      <div class="ot-profile-photo">
+                        <img
+                          src="assets/images/thumbs/samrudhi-portrait.webp"
+                          alt="Samrudhi Jadhav — AI &amp; Data Science Engineer"
+                        />
+                        <!-- 6. Biometric Visual Scanning Grid, Beam & Status Label -->
+                        <div class="ot-bio-grid" aria-hidden="true"></div>
+                        <div class="ot-photo-scan-beam" aria-hidden="true"></div>
+                        <!-- 4. Transparent Holographic Glass Refraction Layer -->
+                        <div class="ot-photo-refraction" aria-hidden="true"></div>
+                        <!-- 1. Holographic HUD Corner Brackets -->
+                        <div class="ot-hud-corners" aria-hidden="true">
+                          <span class="ot-hud-corner ot-hud-corner--tl"></span>
+                          <span class="ot-hud-corner ot-hud-corner--tr"></span>
+                          <span class="ot-hud-corner ot-hud-corner--bl"></span>
+                          <span class="ot-hud-corner ot-hud-corner--br"></span>
+                        </div>
+                        <div class="ot-bio-status" id="otBioStatus" aria-hidden="true">
+                          <span class="ot-bio-status-dot"></span>
+                          <span id="otBioStatusText">SCANNING PROFILE...</span>
+                        </div>
+                      </div>
+                      <div class="ot-profile-meta">
+                        <span>ID // SJ-2027</span>
+                        <span>PUNE, IN</span>
+                      </div>
+                      <div class="ot-profile-role-line">Junior AI &amp; ML Engineer</div>
+                      <div class="ot-profile-hint">
+                        <span>SPPU &middot; CGPA 9.71 / 10</span>
+                        <span>Click to flip &rarr;</span>
+                      </div>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Data Science Intern</h3>
-                        <h4>SparkIIT | Jan 2026 – Apr 2026</h4>
-                        <ul>
-                            <li>Completed structured training in Python, Data Analysis, and ML fundamentals.</li>
-                            <li>Built and evaluated ML models using Pandas, NumPy, Matplotlib, and Scikit-learn.</li>
-                        </ul>
+
+                    <!-- Back Face -->
+                    <div class="ot-profile-card ot-profile-face ot-profile-face--back">
+                      <div>
+                        <div class="ot-profile-meta mb-3">
+                          <span>ENGINEERING PROFILE</span>
+                          <span>ACTIVE</span>
+                        </div>
+                        <h3 class="h5 text-white mb-3" style="font-family: var(--ot-sans); letter-spacing: 0.08em;">
+                          Samrudhi Jadhav
+                        </h3>
+                        <p class="small mb-3" style="color: var(--ot-muted); line-height: 1.6;">
+                          Building production voice agents, grounded RAG pipelines, CNN vision models,
+                          and decision-grade Power BI analytics.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                          <span class="ot-tech-pill">VaaniFlow AI</span>
+                          <span class="ot-tech-pill">SIH 2024 &amp; 2025</span>
+                          <span class="ot-tech-pill">2 Internships</span>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="small mb-2" style="color: var(--ot-cyan); font-family: var(--ot-mono); font-size: 0.72rem;">
+                          samrudhi.jadhav071023@gmail.com
+                        </div>
+                        <div class="ot-profile-hint">
+                          <span>B.E. AI &amp; Data Science</span>
+                          <span>&larr; Flip back</span>
+                        </div>
+                      </div>
                     </div>
+                  </div>
                 </div>
+              </div>
+
+              <!-- 8. Live Availability Indicator beneath Profile Card -->
+              <div class="ot-availability-pill" aria-label="Availability status: Available for opportunities">
+                <span class="ot-availability-dot" aria-hidden="true"></span>
+                <span>AVAILABLE FOR OPPORTUNITIES</span>
+              </div>
             </div>
-        </div>
-    </section>
+          </div>
+        </section>
 
-    <section id="projects" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Blinkit Sales Dashboard</h3>
-                        <p class="tech-stack">Power BI, DAX</p>
-                        <p>Analyzed sales performance and revenue trends, creating interactive KPIs and DAX measures for actionable business insights.</p>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Uber Rides Analytics Dashboard</h3>
-                        <p class="tech-stack">Power BI</p>
-                        <p>Analyzed ride demand, peak hours, and time-based trends to optimize driver allocation with drill-down features.</p>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Slang Text Normalization Web App</h3>
-                        <p class="tech-stack">Python, Flask, NLP</p>
-                        <p>NLP-based web application to convert slang text into standard English using advanced preprocessing techniques.</p>
-                    </div>
-                </div>
-                <!-- Project 4 -->
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Weather Forecasting App</h3>
-                        <p class="tech-stack">Python, Streamlit</p>
-                        <p>Built a Linear Regression model with EDA for interactive weather prediction and data visualization.</p>
-                    </div>
-                </div>
+        <!-- ==================== 2. CINEMATIC 3D SPATIAL PROJECT GALLERY ==================== -->
+        <section id="projects" class="ot-projects-section">
+          <div class="ot-gallery-topbar">
+            <div class="ot-section-head mb-0">
+              <div class="ot-eyebrow">
+                <span class="ot-eyebrow-dot"></span>
+                <span>01 // Selected Creations</span>
+              </div>
+              <h2 class="ot-section-title mb-0">Featured <span>Projects</span></h2>
             </div>
-        </div>
-    </section>
 
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <p>I am currently seeking Data Analyst job roles and internships. If you have an opportunity or just want to say hi, feel free to reach out!</p>
-                <div class="contact-info">
-                    <a href="mailto:samrudhi.jadhav071023@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> samrudhi.jadhav071023@gmail.com</a>
-                    <a href="tel:+919699056750" class="contact-item"><i class="fas fa-phone"></i> +91 96990 56750</a>
-                </div>
+            <div class="ot-gallery-controls">
+              <div class="ot-mode-switch" role="group" aria-label="3D gallery formation">
+                <button
+                  type="button"
+                  class="ot-mode-btn is-active"
+                  data-gallery-mode="coverflow"
+                  aria-pressed="true"
+                >
+                  <i class="ph ph-stack"></i>
+                  <span>3D Coverflow</span>
+                </button>
+                <button
+                  type="button"
+                  class="ot-mode-btn"
+                  data-gallery-mode="arc"
+                  aria-pressed="false"
+                >
+                  <i class="ph ph-orbit"></i>
+                  <span>Spatial Orbit</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="ot-orbit-toggle"
+                id="otOrbitToggle"
+                aria-pressed="false"
+                title="Toggle automatic 3D rotation"
+              >
+                <i class="ph ph-play"></i>
+                <span>Auto-Orbit</span>
+              </button>
             </div>
-        </div>
-    </section>
+          </div>
 
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Samrudhi Jadhav. All rights reserved.</p>
-            <p class="footer-credit">Co-designed with Antigravity AI</p>
-        </div>
-    </footer>
+          <!-- 3D Spatial Viewport + Ambient Orbital Ring + Particle Trail Canvas -->
+          <div
+            class="ot-gallery-stage-wrap"
+            id="otGalleryStage"
+            tabindex="0"
+            role="region"
+            aria-label="Interactive 3D Project Gallery — Drag, click cards, or use Left and Right arrow keys"
+          >
+            <div class="ot-gallery-spotlight" id="otGallerySpotlight" aria-hidden="true"></div>
+            <div class="ot-gallery-orbital-ring" aria-hidden="true"></div>
+            <canvas class="ot-gallery-particles" id="otProjectParticles" aria-hidden="true"></canvas>
 
-    <script src="script.js"></script>
-</body>
+            <button
+              type="button"
+              class="ot-arrow-btn ot-prev"
+              id="otGalleryPrev"
+              aria-label="Previous project"
+              data-cursor="PREV"
+            >
+              <svg width="20" height="34" viewBox="0 0 26 44" fill="none" aria-hidden="true">
+                <path d="M23 3L4 22L23 41" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="ot-gallery-viewport" id="otGalleryViewport">
+              <div class="ot-gallery-deck" id="otGalleryDeck"></div>
+            </div>
+
+            <button
+              type="button"
+              class="ot-arrow-btn ot-next"
+              id="otGalleryNext"
+              aria-label="Next project"
+              data-cursor="NEXT"
+            >
+              <svg width="20" height="34" viewBox="0 0 26 44" fill="none" aria-hidden="true">
+                <path d="M3 3L22 22L3 41" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="ot-dots-bar" id="otGalleryDots" role="tablist" aria-label="Select featured project"></div>
+            <div class="ot-stage-hint">Drag to orbit &middot; Click side cards to focus &middot; Arrow keys supported</div>
+          </div>
+
+          <!-- Synchronized Active Project Spotlight Inspector -->
+          <div class="ot-spotlight-panel" id="otSpotlightPanel">
+            <div>
+              <span class="ot-project-index-tag" id="otSpotTag">PROJECT 01 / 07 &middot; FEATURED FLAGSHIP</span>
+              <h3 class="ot-project-display-title" id="otSpotTitle">VaaniFlow AI</h3>
+              <p class="ot-project-desc" id="otSpotDesc">
+                Voice-first multilingual AI workspace across English, Hindi, Marathi &amp; Hinglish/Minglish.
+              </p>
+              <div class="ot-project-tech-list" id="otSpotStack"></div>
+            </div>
+
+            <div class="ot-spotlight-actions">
+              <button
+                type="button"
+                class="ot-cyan-btn"
+                id="otSpotInspectBtn"
+                data-project-id="vaaniflow"
+                data-cursor="DETAILS"
+              >
+                <span>Open Case Study</span>
+                <i class="ph-bold ph-arrow-right"></i>
+              </button>
+
+              <div class="d-flex flex-wrap gap-2 justify-content-end">
+                <a
+                  href="https://vaani-flow-ai.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ot-ghost-btn"
+                  id="otSpotLiveBtn"
+                  data-cursor="LIVE APP"
+                >
+                  <span>Live Demo</span>
+                  <i class="ph-bold ph-arrow-up-right"></i>
+                </a>
+                <a
+                  href="https://github.com/Samrudhi-J07"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ot-ghost-btn"
+                  id="otSpotGithubBtn"
+                  data-cursor="GITHUB"
+                >
+                  <i class="ph ph-github-logo"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. CINEMATIC 3D ABOUT STORYTELLING & ACADEMIC CARD ==================== -->
+        <section id="about" class="ot-section ot-about-section">
+          <canvas class="ot-about-bg-canvas" id="otAboutNeuralCanvas" aria-hidden="true"></canvas>
+          <div class="ot-about-fog" aria-hidden="true"></div>
+
+          <div class="ot-about-grid">
+            <div class="ot-about-story" id="otAboutStory">
+              <div class="ot-eyebrow ot-about-stagger">
+                <span class="ot-eyebrow-dot"></span>
+                <span>02 // About Me</span>
+              </div>
+
+              <h2 class="ot-about-headline" id="otAboutHeading">
+                <span class="ot-about-word-group">From Mathematical Rigor to</span>
+                <span class="ot-about-highlight">Production AI.</span>
+                <span class="ot-about-underline" id="otAboutUnderline" aria-hidden="true"></span>
+              </h2>
+
+              <div class="ot-about-copy-mask ot-about-clip">
+                <p class="ot-hero-desc mb-3">
+                  Pursuing B.E. in Artificial Intelligence &amp; Data Science at Marathwada
+                  Mitramandal&rsquo;s Institute of Technology (SPPU Pune University, Expected 2027)
+                  with a <strong>9.71 / 10 CGPA</strong>.
+                </p>
+              </div>
+              <div class="ot-about-copy-mask ot-about-clip">
+                <p class="ot-hero-desc">
+                  Across applied internships and full-stack AI builds, I engineer systems that unite
+                  fast inference, clean APIs, and intuitive human interfaces.
+                </p>
+              </div>
+
+              <div class="ot-stats-grid" id="otAboutStatsGrid">
+                <div class="ot-stat-card" data-about-stat data-tilt-mini data-stat-target="9.71" data-stat-decimals="2" data-stat-suffix="">
+                  <div class="ot-stat-glare" aria-hidden="true"></div>
+                  <div class="ot-stat-ring-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 60 60" class="ot-stat-ring-svg">
+                      <circle class="ot-stat-ring-track" cx="30" cy="30" r="24" />
+                      <circle class="ot-stat-ring-fill" cx="30" cy="30" r="24" data-ring-pct="97" />
+                    </svg>
+                    <span class="ot-stat-ring-pct">97%</span>
+                  </div>
+                  <div class="ot-stat-val" data-stat-display>9.71</div>
+                  <div class="ot-stat-label">CGPA / 10 (SPPU)</div>
+                </div>
+
+                <div class="ot-stat-card" data-about-stat data-tilt-mini data-stat-target="7" data-stat-decimals="0" data-stat-suffix="+">
+                  <div class="ot-stat-glare" aria-hidden="true"></div>
+                  <div class="ot-stat-ring-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 60 60" class="ot-stat-ring-svg">
+                      <circle class="ot-stat-ring-track" cx="30" cy="30" r="24" />
+                      <circle class="ot-stat-ring-fill" cx="30" cy="30" r="24" data-ring-pct="86" />
+                    </svg>
+                    <span class="ot-stat-ring-pct">AI/BI</span>
+                  </div>
+                  <div class="ot-stat-val" data-stat-display>7+</div>
+                  <div class="ot-stat-label">Deployed &amp; Core Builds</div>
+                </div>
+
+                <div class="ot-stat-card" data-about-stat data-tilt-mini data-stat-target="2" data-stat-decimals="0" data-stat-suffix="&times;">
+                  <div class="ot-stat-glare" aria-hidden="true"></div>
+                  <div class="ot-stat-ring-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 60 60" class="ot-stat-ring-svg">
+                      <circle class="ot-stat-ring-track" cx="30" cy="30" r="24" />
+                      <circle class="ot-stat-ring-fill" cx="30" cy="30" r="24" data-ring-pct="100" />
+                    </svg>
+                    <span class="ot-stat-ring-pct">2026</span>
+                  </div>
+                  <div class="ot-stat-val" data-stat-display>2&times;</div>
+                  <div class="ot-stat-label">Industry Internships</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Floating Holographic Academic Panel -->
+            <div class="ot-about-card-stage" id="otAboutCardStage">
+              <div class="ot-about-orbit" aria-hidden="true"></div>
+              <div class="ot-about-orbit ot-about-orbit--inner" aria-hidden="true"></div>
+
+              <div class="ot-about-holo-card" id="otAboutHoloCard">
+                <div class="ot-about-holo-glare" aria-hidden="true"></div>
+                <div class="ot-exp-rim-streak" aria-hidden="true"></div>
+
+                <div class="ot-about-card-layer">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <span class="ot-exp-period">
+                      <span class="ot-exp-status-dot"></span>
+                      Academic Foundation
+                    </span>
+                    <span class="ot-exp-index">SPPU // 2027</span>
+                  </div>
+
+                  <h3 class="ot-exp-role mb-2">
+                    B.E. in Artificial Intelligence &amp; Data Science
+                  </h3>
+                  <div class="ot-exp-org mb-3">
+                    Marathwada Mitramandal&rsquo;s Institute of Technology &middot; SPPU Pune University (Expected 2027)
+                  </div>
+
+                  <ul class="ot-exp-bullets">
+                    <li>Cumulative GPA: 9.71 / 10 across Machine Learning, DBMS, Python &amp; Statistics</li>
+                    <li>Smart India Hackathon (2024 &amp; 2025) team contributor across healthcare &amp; sustainability tracks</li>
+                    <li>Bridging generative voice interfaces (Three.js + FastAPI) with business intelligence dashboards</li>
+                  </ul>
+                </div>
+
+                <div class="ot-about-card-footer mt-3 pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <span style="font-family: var(--ot-mono); font-size: 0.72rem; color: var(--ot-muted);">PUNE, MAHARASHTRA</span>
+                  <button type="button" class="ot-cyan-btn py-2 px-3 ot-magnetic" data-open-cv data-cursor="VIEW CV">
+                    <span>View Full CV</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. CINEMATIC 3D EXPERIENCE TIMELINE ==================== -->
+        <section id="experience" class="ot-section ot-exp-section">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <div class="ot-section-head mb-0">
+              <div class="ot-eyebrow">
+                <span class="ot-eyebrow-dot"></span>
+                <span>03 // Industry Experience</span>
+              </div>
+              <h2 class="ot-section-title mb-0" id="otExpHeading">Applied <span>Internships</span></h2>
+            </div>
+
+            <div class="ot-exp-quicknav" id="otExpQuickNav" aria-label="Jump between internships">
+              <span class="ot-exp-progress-pill" id="otExpMilestoneStatus">01 / 02 ACTIVE</span>
+              <button type="button" class="ot-filter-btn is-active" data-exp-jump="0">01 Globe Creater</button>
+              <button type="button" class="ot-filter-btn" data-exp-jump="1">02 SparkIIT</button>
+            </div>
+          </div>
+
+          <div class="ot-exp-stage" id="otExpStage">
+            <!-- Viewport-Scoped Canvas for Moving Energy Beam, Neural Links & Fog -->
+            <canvas class="ot-exp-beam-canvas" id="otExpBeamCanvas" aria-hidden="true"></canvas>
+            <div class="ot-exp-ambient-aura" aria-hidden="true"></div>
+
+            <!-- Glowing 3D Energy Conduit Rail -->
+            <div class="ot-timeline-rail" aria-hidden="true">
+              <div class="ot-timeline-progress" id="otTimelineProgress">
+                <span class="ot-beam-head-orb" id="otBeamHeadOrb"></span>
+              </div>
+            </div>
+
+            <!-- Internship 1: Globe Creater Services LLP -->
+            <article class="ot-timeline-item ot-timeline-item--left" id="expItem0" data-exp-card-item="0">
+              <button
+                type="button"
+                class="ot-timeline-node"
+                data-exp-jump="0"
+                aria-label="Focus Globe Creater Services LLP internship"
+              >
+                <span class="ot-node-core"></span>
+                <span class="ot-node-ripple"></span>
+              </button>
+              <span class="ot-node-connector" aria-hidden="true"></span>
+
+              <div class="ot-exp-3d-wrap" data-exp-magnetic>
+                <div class="ot-exp-holo-card">
+                  <div class="ot-exp-cursor-border" aria-hidden="true"></div>
+                  <div class="ot-exp-fog-layer" aria-hidden="true"></div>
+                  <div class="ot-exp-holo-glare" aria-hidden="true"></div>
+                  <div class="ot-exp-rim-streak" aria-hidden="true"></div>
+
+                  <div class="ot-exp-head-row">
+                    <div class="ot-exp-logo-float ot-exp-logo--light">
+                      <img
+                        src="assets/images/logo/globe-creater.png"
+                        alt="Globe Creater Services LLP logo"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ot-exp-meta-block">
+                      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <span class="ot-exp-index">EXP // 01</span>
+                        <span class="ot-exp-date-badge ot-exp-stagger">
+                          <span class="ot-exp-status-dot"></span>
+                          Jun 2026 &ndash; Aug 2026 &middot; On-Site
+                        </span>
+                      </div>
+                      <h3 class="ot-exp-role ot-exp-stagger mb-1">
+                        Data Science &amp; Machine Learning Intern
+                      </h3>
+                      <div class="ot-exp-org ot-exp-stagger">
+                        Globe Creater Services LLP &middot; Kothrud, Pune
+                      </div>
+                    </div>
+                  </div>
+
+                  <ul class="ot-exp-bullets ot-exp-stagger">
+                    <li>
+                      Engineered supervised machine learning workflows and feature preprocessing
+                      pipelines across client datasets using Python and Scikit-Learn.
+                    </li>
+                    <li>
+                      Delivered analytical validation reports and automated evaluation benchmarks for
+                      production model iterations.
+                    </li>
+                  </ul>
+
+                  <div class="ot-exp-chips ot-exp-stagger mb-3">
+                    <span class="ot-exp-chip">Python</span>
+                    <span class="ot-exp-chip">Scikit-Learn</span>
+                    <span class="ot-exp-chip">Supervised ML</span>
+                    <span class="ot-exp-chip">Feature Pipelines</span>
+                    <span class="ot-exp-chip">Evaluation Benchmarks</span>
+                  </div>
+
+                  <button type="button" class="ot-exp-expand-btn" data-exp-toggle aria-expanded="false">
+                    <span>Impact &amp; Engineering Scope</span>
+                    <i class="ph ph-caret-down"></i>
+                  </button>
+                  <div class="ot-exp-expandable">
+                    <div class="ot-exp-expandable-inner">
+                      Focused on end-to-end supervised modeling discipline: handling missing data,
+                      standardizing feature transformations, tracking validation splits, and
+                      automating comparative performance diagnostics across client deliverables.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Internship 2: SparkIIT -->
+            <article class="ot-timeline-item ot-timeline-item--right" id="expItem1" data-exp-card-item="1">
+              <button
+                type="button"
+                class="ot-timeline-node"
+                data-exp-jump="1"
+                aria-label="Focus SparkIIT internship"
+              >
+                <span class="ot-node-core"></span>
+                <span class="ot-node-ripple"></span>
+              </button>
+              <span class="ot-node-connector" aria-hidden="true"></span>
+
+              <div class="ot-exp-3d-wrap" data-exp-magnetic>
+                <div class="ot-exp-holo-card">
+                  <div class="ot-exp-cursor-border" aria-hidden="true"></div>
+                  <div class="ot-exp-fog-layer" aria-hidden="true"></div>
+                  <div class="ot-exp-holo-glare" aria-hidden="true"></div>
+                  <div class="ot-exp-rim-streak" aria-hidden="true"></div>
+
+                  <div class="ot-exp-head-row">
+                    <div class="ot-exp-logo-float ot-exp-logo--dark">
+                      <img
+                        src="assets/images/logo/sparkiit.png"
+                        alt="SparkIIT logo"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ot-exp-meta-block">
+                      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <span class="ot-exp-index">EXP // 02</span>
+                        <span class="ot-exp-date-badge ot-exp-stagger">
+                          <span class="ot-exp-status-dot"></span>
+                          Jan 2026 &ndash; Apr 2026 &middot; Hybrid
+                        </span>
+                      </div>
+                      <h3 class="ot-exp-role ot-exp-stagger mb-1">Data Science Intern</h3>
+                      <div class="ot-exp-org ot-exp-stagger">SparkIIT</div>
+                    </div>
+                  </div>
+
+                  <ul class="ot-exp-bullets ot-exp-stagger">
+                    <li>
+                      Executed exploratory data analysis (EDA), data cleaning, and statistical
+                      visualization with Pandas, NumPy, Matplotlib, and Seaborn.
+                    </li>
+                    <li>
+                      Built predictive regression and classification baselines and documented insights
+                      into decision-ready BI reports.
+                    </li>
+                  </ul>
+
+                  <div class="ot-exp-chips ot-exp-stagger mb-3">
+                    <span class="ot-exp-chip">Python</span>
+                    <span class="ot-exp-chip">Pandas &amp; NumPy</span>
+                    <span class="ot-exp-chip">Matplotlib</span>
+                    <span class="ot-exp-chip">Seaborn</span>
+                    <span class="ot-exp-chip">Regression &amp; BI</span>
+                  </div>
+
+                  <button type="button" class="ot-exp-expand-btn" data-exp-toggle aria-expanded="false">
+                    <span>Impact &amp; Engineering Scope</span>
+                    <i class="ph ph-caret-down"></i>
+                  </button>
+                  <div class="ot-exp-expandable">
+                    <div class="ot-exp-expandable-inner">
+                      Transformed messy raw operational tables into clean analytical datasets,
+                      surfacing trend outliers with visual statistical diagnostics and delivering
+                      interpretable predictive baselines for stakeholder reviews.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Energy Beam Dispersal Bridge Leading Into Technical Stack -->
+            <div class="ot-exp-to-skills-bridge" id="otExpBridge" aria-hidden="true">
+              <div class="ot-bridge-emitter"></div>
+              <span class="ot-bridge-label">Conduit Transfer &darr; Technical Stack</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE SKILLS CONSTELLATION ==================== -->
+        <section id="skills" class="ot-section ot-skills-section">
+          <canvas class="ot-bridge-neural-canvas" id="otBridgeNeuralCanvas" aria-hidden="true"></canvas>
+          <div class="ot-skills-top-row">
+            <div class="ot-skills-head-col">
+              <div class="ot-section-head mb-0">
+                <div class="ot-eyebrow">
+                  <span class="ot-eyebrow-dot"></span>
+                  <span>04 // Capability Constellation</span>
+                </div>
+                <h2 class="ot-section-title mb-0">My <span>Skills</span> &amp; Stack</h2>
+              </div>
+
+              <div class="ot-skill-filters" role="group" aria-label="Filter skills by domain">
+                <button type="button" class="ot-filter-btn is-active" data-skill-filter="all">All</button>
+                <button type="button" class="ot-filter-btn" data-skill-filter="ai">AI &amp; ML</button>
+                <button type="button" class="ot-filter-btn" data-skill-filter="backend">Backend &amp; Data</button>
+                <button type="button" class="ot-filter-btn" data-skill-filter="bi">BI &amp; Vision</button>
+              </div>
+            </div>
+
+            <!-- Compact Interactive Skills Star Map (~380px wide) -->
+            <div class="ssm-widget" id="skillsStarMapWidget" aria-label="Interactive Skills Star Map Constellation">
+              <div class="ssm-head">
+                <span class="ssm-kicker">SKILLS STAR MAP // 15 NODES</span>
+                <span class="ssm-hint">Hover or click star</span>
+              </div>
+              <div class="ssm-canvas-box">
+                <svg
+                  class="ssm-svg"
+                  id="skillsStarMapSvg"
+                  viewBox="0 0 360 195"
+                  role="img"
+                  aria-label="Constellation of 15 skills: Python, SQL, Power BI, Excel, Machine Learning, Scikit-learn, NLP, Generative AI, LLMs, RAG, LangChain, FastAPI, Streamlit, Git, GitHub"
+                ></svg>
+              </div>
+              <div class="ssm-tooltip" id="skillsStarTooltip" aria-live="polite">
+                Click any glowing star to inspect how Samrudhi applies it.
+              </div>
+            </div>
+          </div>
+
+          <div class="ot-skills-stage" id="otSkillsStage">
+            <canvas class="ot-skills-links-canvas" id="otSkillsLinksCanvas" aria-hidden="true"></canvas>
+
+            <div class="ot-skills-grid">
+              <div
+                class="ot-skill-card ot-reveal"
+                data-skill-cat="ai"
+                style="--skill-delay: 0s;"
+                tabindex="0"
+                role="button"
+                aria-expanded="false"
+                data-cursor="EXPAND"
+              >
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="ot-exp-period">Generative AI &amp; Agents</div>
+                  <span class="ot-skill-toggle-icon" aria-hidden="true"><i class="ph ph-plus"></i></span>
+                </div>
+                <h3 class="ot-exp-role mb-3">LLMs, RAG &amp; Voice Pipelines</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="ot-tech-chip">Gemini &amp; Groq LLMs</span>
+                  <span class="ot-tech-chip">RAG Pipelines</span>
+                  <span class="ot-tech-chip">Groq Whisper STT</span>
+                  <span class="ot-tech-chip">Deepgram</span>
+                  <span class="ot-tech-chip">Edge-TTS</span>
+                  <span class="ot-tech-chip">LiveKit WebRTC</span>
+                  <span class="ot-tech-chip">Prompt Engineering</span>
+                </div>
+                <div class="ot-skill-details">
+                  <div class="ot-skill-details-inner">
+                    Built multilingual full-duplex voice agents (VaaniFlow AI), WebRTC calling
+                    agents (AI Calling Platform), and grounded RAG document assistants (IntelliInsight AI).
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="ot-skill-card ot-reveal"
+                data-skill-cat="ai"
+                style="--skill-delay: -1.4s;"
+                tabindex="0"
+                role="button"
+                aria-expanded="false"
+                data-cursor="EXPAND"
+              >
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="ot-exp-period">Machine &amp; Deep Learning</div>
+                  <span class="ot-skill-toggle-icon" aria-hidden="true"><i class="ph ph-plus"></i></span>
+                </div>
+                <h3 class="ot-exp-role mb-3">Core Predictive Modeling</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="ot-tech-chip">Python</span>
+                  <span class="ot-tech-chip">Scikit-Learn</span>
+                  <span class="ot-tech-chip">TensorFlow</span>
+                  <span class="ot-tech-chip">Keras</span>
+                  <span class="ot-tech-chip">OpenCV CNNs</span>
+                  <span class="ot-tech-chip">Feature Engineering</span>
+                </div>
+                <div class="ot-skill-details">
+                  <div class="ot-skill-details-inner">
+                    Trained MRI diagnostic CNN classifiers (Brain Tumor Detection) and production
+                    supervised ML workflows at Globe Creater Services LLP &amp; SparkIIT.
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="ot-skill-card ot-reveal"
+                data-skill-cat="backend"
+                style="--skill-delay: -2.8s;"
+                tabindex="0"
+                role="button"
+                aria-expanded="false"
+                data-cursor="EXPAND"
+              >
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="ot-exp-period">APIs, Frontend &amp; Databases</div>
+                  <span class="ot-skill-toggle-icon" aria-hidden="true"><i class="ph ph-plus"></i></span>
+                </div>
+                <h3 class="ot-exp-role mb-3">Full-Stack AI Engineering</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="ot-tech-chip">FastAPI</span>
+                  <span class="ot-tech-chip">React</span>
+                  <span class="ot-tech-chip">Three.js</span>
+                  <span class="ot-tech-chip">PostgreSQL</span>
+                  <span class="ot-tech-chip">SQL &amp; SQLite</span>
+                  <span class="ot-tech-chip">Streamlit</span>
+                  <span class="ot-tech-chip">pytest &amp; Vitest</span>
+                </div>
+                <div class="ot-skill-details">
+                  <div class="ot-skill-details-inner">
+                    Architected async SSE FastAPI backends, Three.js VoiceOrb frontends, parameterized
+                    SQLite apps, PostgreSQL stores, and 74/74 automated unit/integration checks.
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="ot-skill-card ot-reveal"
+                data-skill-cat="bi"
+                style="--skill-delay: -4.2s;"
+                tabindex="0"
+                role="button"
+                aria-expanded="false"
+                data-cursor="EXPAND"
+              >
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="ot-exp-period">Data Science &amp; BI</div>
+                  <span class="ot-skill-toggle-icon" aria-hidden="true"><i class="ph ph-plus"></i></span>
+                </div>
+                <h3 class="ot-exp-role mb-3">Analytics &amp; Storytelling</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="ot-tech-chip">Power BI</span>
+                  <span class="ot-tech-chip">DAX</span>
+                  <span class="ot-tech-chip">Power Query</span>
+                  <span class="ot-tech-chip">Pandas &amp; NumPy</span>
+                  <span class="ot-tech-chip">Matplotlib</span>
+                  <span class="ot-tech-chip">Seaborn</span>
+                  <span class="ot-tech-chip">Excel Modeling</span>
+                </div>
+                <div class="ot-skill-details">
+                  <div class="ot-skill-details-inner">
+                    Built executive Power BI + DAX dashboards for Blinkit quick-commerce revenue
+                    and Uber mobility telemetry alongside EDA analytics at SparkIIT.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Skill Node Evidence Readout -->
+            <div class="ot-skill-evidence-bar" id="otSkillEvidenceBar" aria-live="polite">
+              <div class="ot-skill-evidence-left">
+                <span class="ot-skill-evidence-tag">Constellation Node Inspector</span>
+                <span id="otSkillEvidenceText">Click any technology chip above to view verified builds &amp; internships using it.</span>
+              </div>
+              <a href="#projects" class="ot-lab-jump-pill" id="otSkillEvidenceLink">Explore Builds</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. EDITORIAL CERTIFICATIONS & RECOGNITION GALLERY ==================== -->
+        <section id="credentials" class="ot-section ot-editorial-cred">
+          <div class="ot-ed-header">
+            <div class="ot-ed-header-copy">
+              <div class="ot-ed-kicker">
+                <span class="ot-ed-kicker-dot" aria-hidden="true"></span>
+                <span>SELECTED ACHIEVEMENTS / 2025&ndash;2026</span>
+              </div>
+              <h2 class="ot-ed-title">
+                CERTIFICATIONS &amp; <span>RECOGNITION</span>
+              </h2>
+              <p class="ot-ed-subtitle">
+                A curated collection of my learning, technical achievements, hackathons, and professional development.
+              </p>
+            </div>
+
+            <!-- Refined Editorial Category Navigation -->
+            <nav class="ot-ed-filters" id="otCredFilters" aria-label="Filter credentials by category">
+              <button type="button" class="ot-ed-filter-tab is-active" aria-pressed="true" data-cred-filter="all">
+                <span>ALL</span><sup>12</sup>
+              </button>
+              <button type="button" class="ot-ed-filter-tab" aria-pressed="false" data-cred-filter="certifications">
+                <span>CERTIFICATIONS</span><sup>6</sup>
+              </button>
+              <button type="button" class="ot-ed-filter-tab" aria-pressed="false" data-cred-filter="hackathons">
+                <span>HACKATHONS</span><sup>3</sup>
+              </button>
+              <button type="button" class="ot-ed-filter-tab" aria-pressed="false" data-cred-filter="workshops">
+                <span>WORKSHOPS</span><sup>2</sup>
+              </button>
+              <button type="button" class="ot-ed-filter-tab" aria-pressed="false" data-cred-filter="achievements">
+                <span>ACHIEVEMENTS</span><sup>1</sup>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Asymmetric Editorial Featured Spotlight (~60% Frame / ~40% Editorial Metadata) -->
+          <div class="ot-ed-spotlight" id="otCredSpotlight" aria-live="polite"></div>
+
+          <!-- Curated Asymmetric Gallery Header -->
+          <div class="ot-ed-gallery-head">
+            <span class="ot-ed-gallery-kicker">CURATED ARCHIVE PLATES</span>
+            <span class="ot-ed-gallery-hint" id="otCredCountLabel">SHOWING 8 VISUAL PLATES &middot; SELECT TO FEATURE OR INSPECT</span>
+          </div>
+
+          <!-- Curated Asymmetric Gallery -->
+          <div class="ot-ed-gallery" id="otCredFeaturedGrid"></div>
+
+          <!-- Minimalist Distinctions Index (Text-Only Hackathons & Simulations — Not a Timeline) -->
+          <div class="ot-ed-distinctions" id="otCredDistinctions"></div>
+        </section>
+
+        <!-- ==================== 6B. INTERACTIVE AI ENGINEERING LAB HUB ==================== -->
+        <section id="ai-lab" class="ot-section ot-lab-workspace">
+          <div class="ot-lab-ws-header">
+            <div class="ot-section-head mb-0">
+              <div class="ot-eyebrow">
+                <span class="ot-eyebrow-dot"></span>
+                <span class="ot-lab-scramble">05B // Interactive Engineering Lab</span>
+              </div>
+              <h2 class="ot-section-title mb-0">AI Systems <span>Sandbox</span></h2>
+            </div>
+
+            <nav class="ot-lab-subnav" aria-label="AI Lab modules">
+              <a href="#otArchModule" class="ot-lab-jump-pill"><i class="ph ph-git-branch"></i> Architecture</a>
+              <a href="#otGithubPanel" class="ot-lab-jump-pill"><i class="ph ph-github-logo"></i> GitHub Live</a>
+              <a href="#otCodePlayground" class="ot-lab-jump-pill"><i class="ph ph-code"></i> Code Lab</a>
+              <a href="#otAchievementWall" class="ot-lab-jump-pill"><i class="ph ph-trophy"></i> 3D Wall</a>
+            </nav>
+          </div>
+
+          <!-- Feature 4 & 9: Interactive Project Architecture Explorer + Genuine Project Metrics -->
+          <div class="ot-lab-module ot-lab-reveal" id="otArchModule">
+            <div class="ot-lab-module-head">
+              <div>
+                <div class="ot-lab-mod-kicker"><i class="ph ph-flow-arrow"></i> System Architecture Explorer &amp; Verified Metrics</div>
+                <h3 class="ot-lab-mod-title" id="otArchTitle">VaaniFlow AI &mdash; Voice-First Multilingual Pipeline</h3>
+              </div>
+
+              <div class="ot-skill-filters" role="group" aria-label="Select project architecture">
+                <button type="button" class="ot-filter-btn is-active" data-arch-key="vaaniflow">VaaniFlow AI</button>
+                <button type="button" class="ot-filter-btn" data-arch-key="intelliinsight">IntelliInsight AI</button>
+                <button type="button" class="ot-filter-btn" data-arch-key="aicalling">AI Calling Platform</button>
+                <button type="button" class="ot-filter-btn" data-arch-key="braintumor">Brain Tumor CNN</button>
+              </div>
+            </div>
+
+            <div class="ot-arch-layout">
+              <div class="ot-arch-stage" id="otArchStage">
+                <svg class="ot-arch-svg" id="otArchSvg" viewBox="0 0 760 205" role="img" aria-label="Interactive project system architecture diagram"></svg>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <span style="font-family: var(--ot-mono); font-size: 0.62rem; color: var(--ot-muted);">
+                    Click any architecture node to inspect responsibilities &amp; data flow
+                  </span>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="ot-lab-quick-btn" id="otArchOpenCaseBtn">
+                      <i class="ph ph-read-cv-logo"></i><span>Open Full Case Study</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ot-arch-inspector" id="otArchInspector" aria-live="polite">
+                <span class="ot-arch-node-badge" id="otArchNodeRole">Component Telemetry</span>
+                <h4 class="ot-arch-node-name" id="otArchNodeName">Three.js 3D VoiceOrb</h4>
+                <p class="ot-arch-node-desc" id="otArchNodeDesc">
+                  Interactive 3D voice-reactive WebGL orb visualizing listening, thinking, and speaking audio states with instant barge-in support.
+                </p>
+                <div class="d-flex flex-wrap gap-2" id="otArchNodeTags"></div>
+                <div class="ot-arch-metrics-strip" id="otArchMetrics"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 3 & 8: 2-Column Live GitHub Integration + Interactive Code Playground -->
+          <div class="ot-lab-two-col">
+            <!-- Feature 3: Live GitHub Integration (@Samrudhi-J07) -->
+            <div class="ot-lab-module ot-lab-reveal" id="otGithubPanel">
+              <div class="ot-lab-module-head">
+                <div>
+                  <div class="ot-lab-mod-kicker"><i class="ph ph-github-logo"></i> Live GitHub Telemetry (@Samrudhi-J07)</div>
+                  <h3 class="ot-lab-mod-title">Public Repositories &amp; Activity</h3>
+                </div>
+                <span class="ot-gh-status-pill" id="otGhStatusBadge">Syncing GitHub API...</span>
+              </div>
+
+              <div class="ot-gh-stats-row">
+                <div class="ot-gh-stat">
+                  <strong id="otGhRepoCount">27</strong>
+                  <span>Public Repos</span>
+                </div>
+                <div class="ot-gh-stat">
+                  <strong id="otGhFollowerCount">9</strong>
+                  <span>Followers</span>
+                </div>
+                <div class="ot-gh-stat">
+                  <strong id="otGhTopLang">Python</strong>
+                  <span>Primary Language</span>
+                </div>
+              </div>
+
+              <div class="ot-gh-lang-bar" id="otGhLangBar" aria-hidden="true"></div>
+              <div class="ot-gh-lang-legend" id="otGhLangLegend"></div>
+
+              <div class="ot-skill-filters mb-3" role="group" aria-label="Filter GitHub repositories by language">
+                <button type="button" class="ot-filter-btn is-active" data-gh-filter="all">All</button>
+                <button type="button" class="ot-filter-btn" data-gh-filter="Python">Python</button>
+                <button type="button" class="ot-filter-btn" data-gh-filter="Jupyter Notebook">Notebooks</button>
+                <button type="button" class="ot-filter-btn" data-gh-filter="web">TS / Web</button>
+              </div>
+
+              <div class="ot-gh-repo-list" id="otGhRepoList"></div>
+
+              <div class="ot-gh-events d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span id="otGhRecentActivity">Recent Public Activity: Loading...</span>
+                <a
+                  href="https://github.com/Samrudhi-J07"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ot-lab-jump-pill"
+                >
+                  Open @Samrudhi-J07 <i class="ph ph-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Feature 8: Interactive Code Playground (Python / SQL / ML) -->
+            <div class="ot-lab-module ot-lab-reveal" id="otCodePlayground">
+              <div class="ot-lab-module-head">
+                <div>
+                  <div class="ot-lab-mod-kicker"><i class="ph ph-terminal"></i> Interactive Browser Sandbox</div>
+                  <h3 class="ot-lab-mod-title">Python, SQL &amp; ML Playground</h3>
+                </div>
+                <div class="ot-skill-filters" role="group" aria-label="Select playground track">
+                  <button type="button" class="ot-filter-btn is-active" data-pg-tab="python">Python RAG</button>
+                  <button type="button" class="ot-filter-btn" data-pg-tab="sql">SQL Window</button>
+                  <button type="button" class="ot-filter-btn" data-pg-tab="ml">ML Fit</button>
+                </div>
+              </div>
+
+              <pre class="ot-pg-codebox" id="otPgCodeDisplay"></pre>
+              <div class="ot-pg-controls" id="otPgControls"></div>
+              <canvas class="ot-pg-canvas" id="otPgMlCanvas" width="460" height="148" hidden></canvas>
+              <div class="ot-pg-output" id="otPgOutput" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Feature 5: Interactive 3D Achievement & Milestone Wall -->
+          <div class="ot-lab-module ot-lab-reveal" id="otAchievementWall">
+            <div class="ot-lab-module-head">
+              <div>
+                <div class="ot-lab-mod-kicker"><i class="ph ph-sparkle"></i> Interactive 3D Achievement Wall</div>
+                <h3 class="ot-lab-mod-title">Internships, Hackathons, Certs &amp; Honors</h3>
+              </div>
+
+              <div class="ot-skill-filters" role="group" aria-label="Filter achievement wall">
+                <button type="button" class="ot-filter-btn is-active" data-wall-filter="all">All</button>
+                <button type="button" class="ot-filter-btn" data-wall-filter="internship">Internships</button>
+                <button type="button" class="ot-filter-btn" data-wall-filter="certification">Certifications</button>
+                <button type="button" class="ot-filter-btn" data-wall-filter="hackathon">Hackathons</button>
+                <button type="button" class="ot-filter-btn" data-wall-filter="honor">Honors</button>
+              </div>
+            </div>
+
+            <div class="ot-wall-grid" id="otWallGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 6.5 SAMRUDHI.OS — AI COMMAND CENTER ==================== -->
+        <section id="samrudhi-os" class="ot-section sos-section" aria-label="SAMRUDHI.OS Interactive AI Command Center">
+          <div class="sos-perspective-grid" aria-hidden="true"></div>
+          <div class="sos-ambient-glow" id="sosAmbientGlow" aria-hidden="true"></div>
+
+          <!-- Cinematic Boot Ring Assembly (Viewport Triggered) -->
+          <div class="sos-boot-stage" id="sosBootStage" aria-hidden="true">
+            <div class="sos-energy-point"></div>
+            <div class="sos-holo-ring"></div>
+            <div class="sos-holo-ring sos-holo-ring--outer"></div>
+          </div>
+
+          <div class="sos-container" id="sosContainer">
+            <!-- Section Header -->
+            <div class="sos-section-head">
+              <div class="sos-kicker">
+                <span class="sos-kicker-dot" aria-hidden="true"></span>
+                <span>INTERACTIVE AI OPERATING SYSTEM // V1.0</span>
+              </div>
+              <h2 class="sos-title">
+                <span class="sos-logo-mark" id="sosGlitchLogo" data-text="SAMRUDHI.OS">SAMRUDHI.OS</span>
+              </h2>
+              <p class="sos-subtitle">
+                Explore Samrudhi Jadhav&rsquo;s AI &amp; Data Science profile, interactive skill graph, projects, credentials, and resume through real-time terminal commands.
+              </p>
+            </div>
+
+            <!-- Two-Column OS Layout: Interactive Terminal + Holographic Identity Panel -->
+            <div class="sos-workspace" id="sosWorkspace">
+              <!-- Left/Main: Terminal Interface -->
+              <div class="sos-terminal-shell" id="sosTerminalShell">
+                <!-- Traveling Energy Border Beam & Vertical Holographic Scanner -->
+                <div class="sos-border-runner" aria-hidden="true"></div>
+                <div class="sos-scanner-beam" aria-hidden="true"></div>
+
+                <!-- Terminal Window Header -->
+                <div class="sos-term-header">
+                  <div class="sos-term-brand">
+                    <span class="sos-brand-hex" aria-hidden="true"></span>
+                    <span class="sos-brand-name">SAMRUDHI.OS</span>
+                    <span class="sos-brand-ver">v1.0</span>
+                  </div>
+
+                  <div class="sos-term-status">
+                    <span class="sos-status-pill">
+                      <span class="sos-status-dot" aria-hidden="true"></span>
+                      <span>SYSTEM ONLINE</span>
+                    </span>
+                    <span class="sos-conn-bars" aria-hidden="true" title="Neural Link Active">
+                      <i></i><i></i><i></i><i></i>
+                    </span>
+                  </div>
+
+                  <div class="sos-term-controls">
+                    <button type="button" class="sos-win-btn sos-magnetic" id="sosReplayBootBtn" title="Replay Boot Sequence" aria-label="Replay Boot Sequence">
+                      <i class="ph ph-arrows-clockwise"></i>
+                    </button>
+                    <button type="button" class="sos-win-btn sos-magnetic" id="sosMinBtn" title="Minimize Terminal" aria-label="Minimize Terminal">
+                      <i class="ph ph-minus"></i>
+                    </button>
+                    <button type="button" class="sos-win-btn sos-magnetic" id="sosMaxBtn" title="Maximize Terminal" aria-label="Maximize Terminal">
+                      <i class="ph ph-corners-out"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Terminal Body (collapsible on Minimize) -->
+                <div class="sos-term-body" id="sosTermBody">
+                  <!-- Output / Command History Area -->
+                  <div class="sos-output" id="sosOutput" role="log" aria-live="polite" tabindex="0"></div>
+
+                  <!-- Quick Command Shortcuts -->
+                  <div class="sos-shortcuts" id="sosShortcuts" role="toolbar" aria-label="Quick terminal commands">
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="help">help</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="about">about</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="skills">skills</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="projects">projects</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="experience">experience</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="certifications">certifications</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="neofetch">neofetch</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="resume">resume</button>
+                    <button type="button" class="sos-chip-cmd sos-magnetic" data-cmd="clear">clear</button>
+                  </div>
+
+                  <!-- Autocomplete Dropdown -->
+                  <div class="sos-autocomplete" id="sosAutocomplete" role="listbox" hidden></div>
+
+                  <!-- Command Input Bar -->
+                  <form class="sos-input-row" id="sosForm" autocomplete="off">
+                    <label for="sosInput" class="sos-prompt" aria-label="Command prompt">
+                      <span class="sos-prompt-user">visitor@samrudhi.os</span>
+                      <span class="sos-prompt-sep">:</span>
+                      <span class="sos-prompt-dir">~</span>
+                      <span class="sos-prompt-arrow">&#10095;</span>
+                    </label>
+                    <div class="sos-input-wrap">
+                      <input
+                        type="text"
+                        id="sosInput"
+                        class="sos-input"
+                        placeholder="Type 'help', 'skills', 'projects', or 'neofetch'..."
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        aria-label="Enter SAMRUDHI.OS command"
+                      />
+                      <span class="sos-cursor-blink" aria-hidden="true"></span>
+                    </div>
+                    <button type="submit" class="sos-exec-btn sos-magnetic" aria-label="Execute command">
+                      <span>RUN</span>
+                      <i class="ph-bold ph-terminal-window"></i>
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Right/Side: Compact Holographic Identity Panel -->
+              <aside class="sos-identity-card" id="sosIdentityCard" aria-label="Samrudhi Jadhav Identity Panel">
+                <div class="sos-id-top">
+                  <div class="sos-id-avatar-wrap">
+                    <img
+                      src="assets/images/thumbs/samrudhi-portrait.webp"
+                      alt="Samrudhi Jadhav portrait"
+                      class="sos-id-avatar"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="sos-id-ring" aria-hidden="true"></span>
+                  </div>
+                  <div class="sos-id-badge">ID // AI-2027</div>
+                </div>
+
+                <h3 class="sos-id-name">Samrudhi Jadhav</h3>
+                <p class="sos-id-role">AI &amp; Data Science Student</p>
+                <p class="sos-id-edu">B.E. AI &amp; DS · MMIT Pune (9.71 CGPA)</p>
+
+                <div class="sos-id-focus">
+                  <span class="sos-id-tag">Generative AI &amp; LLMs</span>
+                  <span class="sos-id-tag">Machine Learning</span>
+                  <span class="sos-id-tag">Data Analytics</span>
+                </div>
+
+                <div class="sos-id-stats">
+                  <div class="sos-id-stat">
+                    <strong>9.71</strong>
+                    <span>CGPA / 10</span>
+                  </div>
+                  <div class="sos-id-stat">
+                    <strong>7+</strong>
+                    <span>AI / BI Builds</span>
+                  </div>
+                  <div class="sos-id-stat">
+                    <strong>2</strong>
+                    <span>Internships</span>
+                  </div>
+                </div>
+
+                <div class="sos-id-actions">
+                  <a
+                    href="assets/Samrudhi_Jadhav_Resume.pdf"
+                    download="Samrudhi_Jadhav_Resume.pdf"
+                    class="sos-btn-primary sos-magnetic"
+                  >
+                    <i class="ph-bold ph-download-simple"></i>
+                    <span>Download Resume</span>
+                  </a>
+                  <div class="sos-id-socials">
+                    <a
+                      href="https://github.com/Samrudhi-J07"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="sos-btn-ghost sos-magnetic"
+                    >
+                      <i class="ph ph-github-logo"></i>
+                      <span>GitHub</span>
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/samrudhi-jadhav-87962b3a2"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="sos-btn-ghost sos-magnetic"
+                    >
+                      <i class="ph ph-linkedin-logo"></i>
+                      <span>LinkedIn</span>
+                    </a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. FUTURISTIC AI LAB CONTACT SECTION & FOOTER BAR ==================== -->
+        <section id="contact" class="ot-section ot-lab-contact">
+          <!-- Interactive Neural Network & Vertical AI Scanner -->
+          <canvas id="otContactNeuralCanvas" class="ot-lab-neural-canvas" aria-hidden="true"></canvas>
+          <div class="ot-lab-grid-overlay" aria-hidden="true"></div>
+          <div class="ot-lab-scanline" aria-hidden="true"></div>
+
+          <div class="ot-lab-inner">
+            <!-- Header Row + Holographic AI Orb + Terminal Typing Strip -->
+            <div class="ot-lab-top-row ot-lab-reveal">
+              <div class="ot-lab-header-copy">
+                <div class="ot-eyebrow">
+                  <span class="ot-eyebrow-dot"></span>
+                  <span>06 // Neural Comm Interface</span>
+                </div>
+
+                <h2 class="ot-contact-headline">
+                  LET&rsquo;S BUILD <span>INTELLIGENT SYSTEMS.</span>
+                </h2>
+
+                <!-- Terminal Typing Strip -->
+                <div class="ot-lab-terminal" aria-live="polite">
+                  <span class="ot-lab-term-prompt">&gt;_</span>
+                  <span class="ot-lab-term-text" id="otContactTerminalText">Initializing communication protocol...</span>
+                  <span class="ot-lab-term-cursor" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- Holographic 3D AI Orb -->
+              <div class="ot-lab-orb-wrap" id="otLabOrbWrap" aria-hidden="true">
+                <div class="ot-lab-orb-halo"></div>
+                <div class="ot-lab-orb-ring ot-lab-orb-ring--outer"></div>
+                <div class="ot-lab-orb-ring ot-lab-orb-ring--inner"></div>
+                <div class="ot-lab-orb-core" id="otLabOrbCore">
+                  <span class="ot-lab-orb-spec"></span>
+                  <span class="ot-lab-orb-glyph">AI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ot-inquiry-grid ot-lab-grid">
+              <!-- Left Telemetry Column: Direct Comm + Live Status + Recruiter Quick Access -->
+              <div class="ot-lab-comm-col ot-lab-reveal">
+                <p class="ot-hero-desc mb-3">
+                  Open to AI/ML Engineering roles, Applied Data Science internships, and full-stack
+                  Generative AI collaborations.
+                </p>
+
+                <!-- Copy Email Pill -->
+                <div class="ot-lab-email-card">
+                  <div class="ot-lab-email-meta">
+                    <span class="ot-lab-pulse-dot" aria-hidden="true"></span>
+                    <span>Direct Neural Channel &middot; Email</span>
+                  </div>
+                  <div class="ot-lab-email-row">
+                    <button
+                      type="button"
+                      class="ot-lab-copy-email ot-lab-mag-btn"
+                      id="otCopyEmailBtn"
+                      data-copy-email="samrudhi.jadhav071023@gmail.com"
+                      data-cursor="COPY EMAIL"
+                    >
+                      <i class="ph ph-copy" id="otCopyEmailIcon"></i>
+                      <span class="ot-lab-email-addr">samrudhi.jadhav071023@gmail.com</span>
+                    </button>
+                    <span class="ot-lab-copied-badge" id="otEmailCopiedBadge" role="status" aria-live="polite">
+                      <i class="ph-bold ph-check"></i> Email copied!
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Live Developer Status Panel -->
+                <div class="ot-lab-panel ot-lab-status-panel" aria-label="Live Developer Status">
+                  <div class="ot-lab-panel-head">
+                    <span class="ot-lab-panel-title">
+                      <i class="ph ph-cpu"></i> Live Developer Status
+                    </span>
+                    <span class="ot-lab-live-tag">
+                      <span class="ot-lab-pulse-dot" aria-hidden="true"></span> Active
+                    </span>
+                  </div>
+
+                  <div class="ot-lab-status-grid">
+                    <div class="ot-lab-status-item">
+                      <span class="ot-lab-status-dot is-cyan" aria-hidden="true"></span>
+                      <div>
+                        <div class="ot-lab-status-k">Current Focus</div>
+                        <div class="ot-lab-status-v">Generative AI &amp; LLMs</div>
+                      </div>
+                    </div>
+                    <div class="ot-lab-status-item">
+                      <span class="ot-lab-status-dot is-emerald" aria-hidden="true"></span>
+                      <div>
+                        <div class="ot-lab-status-k">Building</div>
+                        <div class="ot-lab-status-v">VaaniFlow AI</div>
+                      </div>
+                    </div>
+                    <div class="ot-lab-status-item">
+                      <span class="ot-lab-status-dot is-cyan" aria-hidden="true"></span>
+                      <div>
+                        <div class="ot-lab-status-k">Learning</div>
+                        <div class="ot-lab-status-v">DSA + Machine Learning</div>
+                      </div>
+                    </div>
+                    <div class="ot-lab-status-item">
+                      <span class="ot-lab-status-dot is-emerald" aria-hidden="true"></span>
+                      <div>
+                        <div class="ot-lab-status-k">Availability</div>
+                        <div class="ot-lab-status-v">Open to Opportunities</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recruiter Quick Access -->
+                <div class="ot-lab-panel ot-lab-quick-panel">
+                  <div class="ot-lab-panel-head">
+                    <span class="ot-lab-panel-title">
+                      <i class="ph ph-lightning"></i> Recruiter Quick Access
+                    </span>
+                  </div>
+
+                  <div class="ot-lab-quick-links">
+                    <a
+                      href="assets/Samrudhi_Jadhav_Resume.pdf"
+                      download="Samrudhi_Jadhav_Resume.pdf"
+                      class="ot-lab-quick-btn ot-lab-mag-btn"
+                    >
+                      <i class="ph ph-file-arrow-down"></i>
+                      <span>Download Resume</span>
+                      <i class="ph ph-arrow-up-right ot-lab-arrow"></i>
+                    </a>
+                    <a
+                      href="https://github.com/Samrudhi-J07"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ot-lab-quick-btn ot-lab-mag-btn"
+                    >
+                      <i class="ph ph-github-logo"></i>
+                      <span>GitHub</span>
+                      <i class="ph ph-arrow-up-right ot-lab-arrow"></i>
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/samrudhi-jadhav-87962b3a2"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ot-lab-quick-btn ot-lab-mag-btn"
+                    >
+                      <i class="ph ph-linkedin-logo"></i>
+                      <span>LinkedIn</span>
+                      <i class="ph ph-arrow-up-right ot-lab-arrow"></i>
+                    </a>
+                    <a
+                      href="https://www.kaggle.com/samrudhi1016"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ot-lab-quick-btn ot-lab-mag-btn"
+                    >
+                      <i class="ph ph-chart-line-up"></i>
+                      <span>Kaggle</span>
+                      <i class="ph ph-arrow-up-right ot-lab-arrow"></i>
+                    </a>
+                    <a
+                      href="https://vaani-flow-ai.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ot-lab-quick-btn ot-lab-mag-btn"
+                    >
+                      <i class="ph ph-waveform"></i>
+                      <span>VaaniFlow AI</span>
+                      <i class="ph ph-arrow-up-right ot-lab-arrow"></i>
+                    </a>
+                    <a href="#projects" class="ot-lab-quick-btn ot-lab-mag-btn">
+                      <i class="ph ph-stack"></i>
+                      <span>Featured Projects</span>
+                      <i class="ph ph-arrow-up-right ot-lab-arrow"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Transmission Console: Interactive Form -->
+              <div class="ot-lab-form-card ot-lab-reveal" id="otLabFormCard">
+                <div class="ot-lab-form-topbar">
+                  <span class="ot-lab-panel-title">
+                    <i class="ph ph-paper-plane-tilt"></i> Message Transmission Console
+                  </span>
+                  <span class="ot-lab-form-hint">Direct Mail Protocol Ready</span>
+                </div>
+
+                <!-- Interactive Contact Options -->
+                <div class="ot-lab-intents" role="group" aria-label="Select conversation intent">
+                  <button
+                    type="button"
+                    class="ot-lab-intent-chip"
+                    data-intent-subject="AI/ML Project Collaboration"
+                    data-intent-msg="Hi Samrudhi, I explored your portfolio and would love to discuss collaborating on an AI/ML or Generative AI project."
+                  >
+                    <i class="ph ph-brain"></i>
+                    <span>AI/ML Project Collaboration</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="ot-lab-intent-chip"
+                    data-intent-subject="Internship Opportunity"
+                    data-intent-msg="Hi Samrudhi, we are reaching out regarding an AI/ML or Data Science internship opportunity aligned with your background in Python, LLMs, and FastAPI."
+                  >
+                    <i class="ph ph-briefcase"></i>
+                    <span>Internship Opportunity</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="ot-lab-intent-chip"
+                    data-intent-subject="Technical Discussion"
+                    data-intent-msg="Hi Samrudhi, I would like to connect for a technical discussion around VaaniFlow AI, RAG architectures, or applied ML systems."
+                  >
+                    <i class="ph ph-terminal-window"></i>
+                    <span>Technical Discussion</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="ot-lab-intent-chip"
+                    data-intent-subject="General Connection"
+                    data-intent-msg="Hi Samrudhi, great seeing your engineering work—would love to connect and keep in touch!"
+                  >
+                    <i class="ph ph-sparkle"></i>
+                    <span>General Connection</span>
+                  </button>
+                </div>
+
+                <form id="otContactForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="otContactName" class="ot-lab-field-label">Your Name <span>*</span></label>
+                      <div class="ot-lab-input-wrap">
+                        <input
+                          id="otContactName"
+                          name="name"
+                          type="text"
+                          class="ot-input ot-lab-input"
+                          placeholder="e.g. Alex Rivera"
+                          autocomplete="name"
+                          required
+                        />
+                        <span class="ot-lab-focus-line" aria-hidden="true"></span>
+                      </div>
+                      <div class="ot-lab-field-error" id="otNameError" aria-live="polite"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="otContactEmail" class="ot-lab-field-label">Email Address <span>*</span></label>
+                      <div class="ot-lab-input-wrap">
+                        <input
+                          id="otContactEmail"
+                          name="email"
+                          type="email"
+                          class="ot-input ot-lab-input"
+                          placeholder="name@company.com"
+                          autocomplete="email"
+                          required
+                        />
+                        <span class="ot-lab-focus-line" aria-hidden="true"></span>
+                      </div>
+                      <div class="ot-lab-field-error" id="otEmailError" aria-live="polite"></div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="otContactMsg" class="ot-lab-field-label">Message <span>*</span></label>
+                      <div class="ot-lab-input-wrap">
+                        <textarea
+                          id="otContactMsg"
+                          name="message"
+                          class="ot-textarea ot-lab-input"
+                          placeholder="Tell me about the AI/ML role, research, or product you are building..."
+                          required
+                        ></textarea>
+                        <span class="ot-lab-focus-line" aria-hidden="true"></span>
+                      </div>
+                      <div class="ot-lab-field-error" id="otMsgError" aria-live="polite"></div>
+                    </div>
+
+                    <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
+                      <button type="submit" id="otContactSubmitBtn" class="ot-cyan-btn ot-lab-submit ot-lab-mag-btn">
+                        <span class="ot-lab-submit-label" id="otSubmitLabel">Send Message</span>
+                        <span class="ot-lab-submit-icon" aria-hidden="true">
+                          <i class="ph-bold ph-paper-plane-tilt ot-lab-plane"></i>
+                          <span class="ot-lab-spinner"></span>
+                          <svg class="ot-lab-check" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </span>
+                      </button>
+
+                      <span class="ot-lab-direct-note">
+                        <i class="ph ph-envelope-simple"></i>
+                        Dispatches via your default mail app to <code>samrudhi.jadhav071023@gmail.com</code>
+                      </span>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Honest Form Feedback Region -->
+                <div class="ot-lab-feedback" id="otContactFeedback" role="status" aria-live="polite" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Futuristic Animated Footer -->
+        <footer class="ot-frame-footer ot-lab-footer ot-lab-reveal" id="otFooter">
+          <div class="ot-lab-footer-glow" aria-hidden="true"></div>
+
+          <div class="ot-footer-links ot-lab-footer-links">
+            <a href="https://github.com/Samrudhi-J07" target="_blank" rel="noopener noreferrer">
+              <i class="ph ph-github-logo"></i><span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/samrudhi-jadhav-87962b3a2" target="_blank" rel="noopener noreferrer">
+              <i class="ph ph-linkedin-logo"></i><span>LinkedIn</span>
+            </a>
+            <a href="https://www.kaggle.com/samrudhi1016" target="_blank" rel="noopener noreferrer">
+              <i class="ph ph-chart-line-up"></i><span>Kaggle</span>
+            </a>
+            <a href="https://vaani-flow-ai.vercel.app" target="_blank" rel="noopener noreferrer">
+              <i class="ph ph-waveform"></i><span>VaaniFlow AI</span>
+            </a>
+            <a href="#projects">
+              <i class="ph ph-stack"></i><span>Projects</span>
+            </a>
+            <a href="#" data-open-cv>
+              <i class="ph ph-file-text"></i><span>Resume</span>
+            </a>
+          </div>
+
+          <div class="ot-lab-footer-meta">
+            <span class="ot-lab-copyright">&copy; 2026 Samrudhi Jadhav &middot; Pune, India</span>
+            <button type="button" class="ot-lab-top-btn ot-lab-mag-btn" id="otBackToTop" aria-label="Back to top">
+              <span>Top</span>
+              <i class="ph-bold ph-arrow-up"></i>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Case Study Detail Modal -->
+    <div
+      class="ot-modal-backdrop"
+      id="projectDetailModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-labelledby="otModalTitle"
+    >
+      <div class="ot-modal-dialog">
+        <button type="button" class="ot-modal-close" data-close-modal aria-label="Close case study modal">
+          <i class="ph ph-x"></i>
+        </button>
+
+        <div class="ot-eyebrow mb-2">
+          <span class="ot-eyebrow-dot"></span>
+          <span data-modal-category>Project</span>
+        </div>
+
+        <h2 class="ot-section-title mb-1" id="otModalTitle" data-modal-title>Project Title</h2>
+        <p class="mb-4" style="color: var(--ot-cyan); font-size: 1rem;" data-modal-subtitle></p>
+
+        <div class="rounded-4 overflow-hidden mb-4 border" style="border-color: var(--ot-line-teal) !important;">
+          <img
+            data-modal-img
+            src="assets/images/thumbs/portfolio-three-thumb1.jpg"
+            alt=""
+            class="w-100"
+            style="max-height: 320px; object-fit: cover;"
+          />
+        </div>
+
+        <div class="ot-modal-metrics" data-modal-metrics></div>
+
+        <p class="mb-4" style="color: var(--ot-muted); line-height: 1.72;" data-modal-summary></p>
+
+        <div class="mb-4">
+          <div class="ot-exp-period mb-2">Key Architecture &amp; Deliverables</div>
+          <ul class="ot-exp-bullets" data-modal-highlights></ul>
+        </div>
+
+        <div class="mb-4">
+          <div class="ot-exp-period mb-2">Technology Stack</div>
+          <div class="d-flex flex-wrap gap-2" data-modal-stack></div>
+        </div>
+
+        <div class="ot-btn-row">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ot-cyan-btn"
+            data-modal-live
+          >
+            <span>Open Live Demo</span>
+            <i class="ph-bold ph-arrow-up-right"></i>
+          </a>
+          <a
+            href="https://github.com/Samrudhi-J07"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ot-ghost-btn"
+            data-modal-github
+          >
+            <i class="ph ph-github-logo"></i>
+            <span>View GitHub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume / CV Preview Modal -->
+    <div
+      class="ot-modal-backdrop"
+      id="cvPreviewModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-labelledby="cvModalTitle"
+    >
+      <div class="ot-modal-dialog">
+        <button type="button" class="ot-modal-close" data-close-modal aria-label="Close CV preview">
+          <i class="ph ph-x"></i>
+        </button>
+
+        <div class="ot-eyebrow mb-2">
+          <span class="ot-eyebrow-dot"></span>
+          <span>Curriculum Vitae</span>
+        </div>
+
+        <h2 class="ot-section-title mb-2" id="cvModalTitle">Samrudhi <span>Jadhav</span></h2>
+        <p class="mb-3" style="color: var(--ot-muted);">
+          AI &amp; Data Science Engineer &middot; Python &middot; Machine Learning &middot; Generative AI &middot; LLMs &middot; RAG &middot; FastAPI
+          <br />
+          samrudhi.jadhav071023@gmail.com &middot; Pune, India
+        </p>
+
+        <div class="ot-cv-tabs" role="tablist" aria-label="Resume section filter">
+          <button type="button" class="ot-filter-btn is-active" data-cv-tab="all" aria-pressed="true">Full Overview</button>
+          <button type="button" class="ot-filter-btn" data-cv-tab="experience" aria-pressed="false">Experience</button>
+          <button type="button" class="ot-filter-btn" data-cv-tab="projects" aria-pressed="false">Projects</button>
+          <button type="button" class="ot-filter-btn" data-cv-tab="credentials" aria-pressed="false">Certs &amp; Education</button>
+        </div>
+
+        <div class="ot-cv-panel border-top border-bottom py-3 mb-3" data-cv-panel="credentials" style="border-color: var(--ot-line) !important;">
+          <div class="ot-exp-period mb-2">Education</div>
+          <p class="mb-0" style="color: var(--ot-text);">
+            <strong>B.E. in Artificial Intelligence &amp; Data Science</strong> (Expected 2027) &mdash;
+            Marathwada Mitramandal&rsquo;s Institute of Technology, SPPU Pune University &middot;
+            <strong style="color: var(--ot-cyan);">CGPA: 9.71 / 10</strong>
+          </p>
+        </div>
+
+        <div class="ot-cv-panel mb-3" data-cv-panel="experience">
+          <div class="ot-exp-period mb-2">Internships</div>
+          <p class="mb-1" style="color: var(--ot-text);">
+            <strong>Data Science &amp; ML Intern (On-Site)</strong> &mdash; Globe Creater Services LLP, Pune (Jun &ndash; Aug 2026)
+          </p>
+          <p class="mb-0" style="color: var(--ot-text);">
+            <strong>Data Science Intern (Hybrid)</strong> &mdash; SparkIIT (Jan &ndash; Apr 2026)
+          </p>
+        </div>
+
+        <div class="ot-cv-panel mb-3" data-cv-panel="projects">
+          <div class="ot-exp-period mb-2">Highlighted Builds</div>
+          <p class="mb-1" style="color: var(--ot-text);">
+            <strong>VaaniFlow AI</strong> (Voice-First Multilingual AI, Three.js VoiceOrb, FastAPI, Groq Whisper, Gemini LLM, Edge-TTS, Razorpay)
+          </p>
+          <p class="mb-0" style="color: var(--ot-muted);">
+            IntelliInsight AI &middot; AI Calling Platform &middot; Blinkit &amp; Uber Power BI Dashboards &middot; Brain Tumor CNN &middot; Secure CRUD
+          </p>
+        </div>
+
+        <div class="ot-cv-panel mb-4" data-cv-panel="credentials">
+          <div class="ot-exp-period mb-2">Certifications &amp; Hackathons</div>
+          <p class="mb-0" style="color: var(--ot-muted);">
+            Smart India Hackathon (2024 &amp; 2025) &middot; NVIDIA AI for All: Basics to GenAI Practice &middot;
+            ISRO/IIRS AI/ML for Hydroinformatics &middot;
+            Honeywell AI &amp; ML Program &middot; IBM SkillsBuild (AI &amp; LLMs) &middot;
+            Deloitte Data Analytics Simulation &middot; SparkIIT Growth &amp; Operation (AWS/Wipro) &middot;
+            Unstop ML Verse Challenge &middot; C-DAC Pune AR/VR Workshop &middot; OfficeMaster Power BI &middot; MMIT Anubhuti 2K26
+          </p>
+        </div>
+
+        <div class="ot-btn-row">
+          <a
+            href="assets/Samrudhi_Jadhav_Resume.pdf"
+            download="Samrudhi_Jadhav_Resume.pdf"
+            class="ot-cyan-btn"
+            id="otDirectDownloadCvBtn"
+          >
+            <i class="ph-bold ph-download-simple"></i>
+            <span>Download Resume PDF</span>
+          </a>
+          <button type="button" id="otPrintCvBtn" class="ot-ghost-btn">
+            <i class="ph-bold ph-printer"></i>
+            <span>Print View</span>
+          </button>
+          <button type="button" id="otCopyCvSummaryBtn" class="ot-ghost-btn">
+            <i class="ph ph-copy"></i>
+            <span>Copy Summary</span>
+          </button>
+          <a
+            href="https://github.com/Samrudhi-J07"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ot-ghost-btn"
+          >
+            <span>GitHub Profile</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Editorial Certificate Lightroom Modal -->
+    <div
+      class="ot-modal-backdrop ot-ed-lightroom-backdrop"
+      id="certPreviewModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="otCertModalTitle"
+    >
+      <div class="ot-modal-dialog ot-ed-lightroom-dialog">
+        <div class="ot-ed-lr-topbar">
+          <div class="ot-ed-lr-counter" id="otCertModalCounter">PLATE 01 / 08</div>
+          <div class="ot-ed-lr-controls">
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCertPrevBtn" aria-label="Previous certificate">
+              <i class="ph ph-arrow-left"></i>
+              <span>Prev</span>
+            </button>
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCertNextBtn" aria-label="Next certificate">
+              <span>Next</span>
+              <i class="ph ph-arrow-right"></i>
+            </button>
+            <span class="ot-ed-lr-sep" aria-hidden="true"></span>
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCertZoomOutBtn" aria-label="Zoom out">
+              <i class="ph ph-magnifying-glass-minus"></i>
+            </button>
+            <span class="ot-ed-lr-zoomread" id="otCertZoomRead">100%</span>
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCertZoomInBtn" aria-label="Zoom in">
+              <i class="ph ph-magnifying-glass-plus"></i>
+            </button>
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCertZoomResetBtn" aria-label="Reset zoom">
+              <span>Reset</span>
+            </button>
+            <button type="button" class="ot-ed-lr-close" data-close-modal aria-label="Close certificate preview">
+              <i class="ph ph-x"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="ot-ed-lr-body">
+          <div class="ot-ed-lr-stage" id="otCertImgBox">
+            <div class="ot-ed-lr-mat">
+              <img
+                id="otCertModalImg"
+                src=""
+                alt="Certificate preview"
+              />
+            </div>
+          </div>
+
+          <aside class="ot-ed-lr-sidebar">
+            <div class="ot-ed-kicker mb-2">
+              <span class="ot-ed-kicker-dot" aria-hidden="true"></span>
+              <span id="otCertModalOrg">Verified Certificate</span>
+            </div>
+
+            <h2 class="ot-ed-lr-title" id="otCertModalTitle">Certificate Title</h2>
+            <p class="ot-ed-lr-date" id="otCertModalDate"></p>
+            <p class="ot-ed-lr-desc" id="otCertModalDesc"></p>
+
+            <div class="ot-ed-lr-tabs" id="otCertGalleryTabs" style="display: none;"></div>
+            <div class="ot-ed-lr-skills" id="otCertModalSkills"></div>
+
+            <div class="ot-ed-lr-actions">
+              <a
+                href="#"
+                download
+                class="ot-ed-btn ot-ed-btn--primary"
+                id="otCertDownloadBtn"
+              >
+                <i class="ph-bold ph-download-simple"></i>
+                <span>Download Certificate</span>
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ot-ed-btn ot-ed-btn--ghost"
+                id="otCertVerifyBtn"
+                style="display: none;"
+              >
+                <i class="ph ph-seal-check"></i>
+                <span>Verify Credential</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 1: Floating AI Portfolio Assistant Widget -->
+    <div class="ot-ai-assistant" id="otAiAssistant">
+      <div
+        class="ot-ai-drawer"
+        id="otAiDrawer"
+        role="dialog"
+        aria-label="Samrudhi AI Portfolio Assistant"
+        aria-hidden="true"
+      >
+        <div class="ot-ai-drawer-head">
+          <div class="ot-ai-drawer-title">
+            <strong>Samrudhi AI Assistant</strong>
+            <span>Grounded in Verified Portfolio &amp; Resume Data</span>
+          </div>
+          <button type="button" class="ot-ai-close-btn" id="otAiCloseBtn" aria-label="Close AI Assistant">
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+
+        <div class="ot-ai-messages" id="otAiMessages" aria-live="polite"></div>
+
+        <div class="ot-ai-suggestions" aria-label="Suggested questions">
+          <button type="button" class="ot-ai-sugg-btn" data-ai-q="Tell me about VaaniFlow AI">VaaniFlow AI</button>
+          <button type="button" class="ot-ai-sugg-btn" data-ai-q="What is her internship experience?">Internships</button>
+          <button type="button" class="ot-ai-sugg-btn" data-ai-q="List her certifications and CGPA">CGPA &amp; Certs</button>
+          <button type="button" class="ot-ai-sugg-btn" data-ai-q="How can I contact Samrudhi?">Contact</button>
+        </div>
+
+        <form class="ot-ai-form" id="otAiForm">
+          <label for="otAiInput" class="visually-hidden">Ask about Samrudhi Jadhav</label>
+          <input
+            type="text"
+            class="ot-ai-input"
+            id="otAiInput"
+            placeholder="Ask about projects, skills, internships..."
+            autocomplete="off"
+          />
+          <button type="submit" class="ot-ai-send-btn" aria-label="Ask AI Assistant">
+            <i class="ph-bold ph-paper-plane-right"></i>
+          </button>
+        </form>
+      </div>
+
+      <button
+        type="button"
+        class="ot-ai-launcher"
+        id="otAiLauncher"
+        aria-expanded="false"
+        aria-controls="otAiDrawer"
+      >
+        <span class="ot-ai-dot" aria-hidden="true"></span>
+        <span>Ask Samrudhi AI</span>
+        <i class="ph-bold ph-sparkle"></i>
+      </button>
+    </div>
+
+    <!-- 5-Style Section Transition Overlay (Page Flip / 3D Cube / Curtain / Slide / AI Portal) -->
+    <div class="ot-tx-overlay" id="otTxOverlay" data-tx-mode="page-flip" aria-hidden="true">
+      <!-- Mode 1: Realistic 3D Page Flip (Hinged Spine + Underlying Destination Sheet) -->
+      <div class="ot-tx-flip-stage">
+        <div class="ot-tx-flip-under" id="otTxFlipUnder"></div>
+        <div class="ot-tx-flip-card" id="otTxFlipCard">
+          <div class="ot-tx-flip-face" id="otTxFlipFront"></div>
+          <div class="ot-tx-flip-face ot-tx-flip-face--back" id="otTxFlipBack"></div>
+          <div class="ot-tx-flip-fold-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Mode 2: Real 3D Cube Rotation -->
+      <div class="ot-tx-cube-tx-stage">
+        <div class="ot-tx-cube-tx-prism" id="otTxCubePrism">
+          <div class="ot-tx-cube-tx-face ot-tx-cube-tx-face--front" id="otTxCubeFront"></div>
+          <div class="ot-tx-cube-tx-face ot-tx-cube-tx-face--right" id="otTxCubeRight"></div>
+          <div class="ot-tx-cube-tx-face ot-tx-cube-tx-face--left" id="otTxCubeLeft"></div>
+          <div class="ot-tx-cube-tx-face ot-tx-cube-tx-face--top"></div>
+          <div class="ot-tx-cube-tx-face ot-tx-cube-tx-face--bottom"></div>
+        </div>
+        <div class="ot-tx-cube-tx-shadow"></div>
+      </div>
+
+      <!-- Mode 3: Curtain Reveal -->
+      <div class="ot-tx-curtain-stage" id="otTxCurtainStage">
+        <div class="ot-tx-curtain-pane ot-tx-curtain-pane--left"></div>
+        <div class="ot-tx-curtain-pane ot-tx-curtain-pane--right"></div>
+        <div class="ot-tx-curtain-seam" aria-hidden="true"></div>
+        <div class="ot-tx-curtain-label" id="otTxCurtainLabel"></div>
+      </div>
+
+      <!-- Mode 4: Horizontal Slide -->
+      <div class="ot-tx-slide-stage">
+        <div class="ot-tx-slide-pane ot-tx-slide-pane--out" id="otTxSlideOut"></div>
+        <div class="ot-tx-slide-pane ot-tx-slide-pane--in" id="otTxSlideTrack"></div>
+      </div>
+
+      <!-- Mode 5: Glowing AI Portal -->
+      <div class="ot-tx-portal-stage" id="otTxPortalStage">
+        <div class="ot-tx-portal-iris" aria-hidden="true"></div>
+        <div class="ot-tx-portal-ring ot-tx-portal-ring--outer"></div>
+        <div class="ot-tx-portal-ring"></div>
+        <div class="ot-tx-portal-particles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="ot-tx-portal-core" id="otTxPortalCore"></div>
+      </div>
+    </div>
+
+    <!-- Interactive 6-Face 3D Rotating Cube Explorer Modal -->
+    <div
+      class="ot-cube-modal-backdrop"
+      id="otCubeExplorer"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="otCubeModalTitle"
+    >
+      <div class="ot-cube-modal-shell">
+        <div class="ot-cube-topbar">
+          <div>
+            <div class="ot-ed-kicker mb-1">
+              <span class="ot-ed-kicker-dot" aria-hidden="true"></span>
+              <span>SPATIAL CUBE NAVIGATION &middot; MOUSE &middot; KEYBOARD &middot; SWIPE</span>
+            </div>
+            <h2 class="ot-lab-mod-title" id="otCubeModalTitle">
+              Active Face: <span id="otCubeActiveName" style="color: var(--ot-cyan);">Engineering Intelligence (#hero)</span>
+            </h2>
+          </div>
+
+          <button type="button" class="ot-ed-lr-close" id="otCubeCloseBtn" aria-label="Close 3D Cube Navigator">
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+
+        <div class="ot-cube-stage" id="otCubeStage">
+          <div class="ot-cube-ambient-shadow" aria-hidden="true"></div>
+          <div class="ot-cube-object" id="otCubeObject">
+            <div class="ot-cube-face is-active-face" data-face="front" data-cube-section="hero">
+              <span class="ot-cube-face-tag">FRONT // 00 HOME</span>
+              <div>
+                <h3 class="ot-cube-face-title">Engineering Intelligence</h3>
+                <p class="ot-cube-face-desc">Hero identity, dynamic AI specializations, 3D profile &amp; optional audio intro.</p>
+              </div>
+              <span class="ot-cube-face-foot"><span>Click to enter #hero</span><i class="ph ph-arrow-right"></i></span>
+            </div>
+
+            <div class="ot-cube-face" data-face="right" data-cube-section="projects">
+              <span class="ot-cube-face-tag">RIGHT // 01 CREATIONS</span>
+              <div>
+                <h3 class="ot-cube-face-title">Featured Projects</h3>
+                <p class="ot-cube-face-desc">VaaniFlow AI, IntelliInsight RAG, AI Calling, Power BI &amp; Brain Tumor CNN.</p>
+              </div>
+              <span class="ot-cube-face-foot"><span>Click to enter #projects</span><i class="ph ph-arrow-right"></i></span>
+            </div>
+
+            <div class="ot-cube-face" data-face="back" data-cube-section="about">
+              <span class="ot-cube-face-tag">BACK // 02 ACADEMIC</span>
+              <div>
+                <h3 class="ot-cube-face-title">About &amp; 9.71 CGPA</h3>
+                <p class="ot-cube-face-desc">B.E. Artificial Intelligence &amp; Data Science at MMIT Pune (SPPU 2027).</p>
+              </div>
+              <span class="ot-cube-face-foot"><span>Click to enter #about</span><i class="ph ph-arrow-right"></i></span>
+            </div>
+
+            <div class="ot-cube-face" data-face="left" data-cube-section="experience">
+              <span class="ot-cube-face-tag">LEFT // 03 INTERNSHIPS</span>
+              <div>
+                <h3 class="ot-cube-face-title">Industry Experience</h3>
+                <p class="ot-cube-face-desc">Data Science &amp; ML internships at Globe Creater Services LLP and SparkIIT.</p>
+              </div>
+              <span class="ot-cube-face-foot"><span>Click to enter #experience</span><i class="ph ph-arrow-right"></i></span>
+            </div>
+
+            <div class="ot-cube-face" data-face="top" data-cube-section="skills">
+              <span class="ot-cube-face-tag">TOP // 04 CAPABILITIES</span>
+              <div>
+                <h3 class="ot-cube-face-title">Technical Stack</h3>
+                <p class="ot-cube-face-desc">Interactive skill constellation &amp; AI Engineering Lab workspace.</p>
+              </div>
+              <span class="ot-cube-face-foot"><span>Click to enter #skills</span><i class="ph ph-arrow-right"></i></span>
+            </div>
+
+            <div class="ot-cube-face" data-face="bottom" data-cube-section="contact">
+              <span class="ot-cube-face-tag">BOTTOM // 06 COMM LAB</span>
+              <div>
+                <h3 class="ot-cube-face-title">Neural Comm Lab</h3>
+                <p class="ot-cube-face-desc">AI contact console, live developer status &amp; recruiter quick access.</p>
+              </div>
+              <span class="ot-cube-face-foot"><span>Click to enter #contact</span><i class="ph ph-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ot-cube-controls-bar">
+          <div class="ot-cube-face-pills" role="group" aria-label="Select cube face">
+            <button type="button" class="ot-filter-btn is-active" data-cube-face-btn="front" aria-pressed="true">01 Hero</button>
+            <button type="button" class="ot-filter-btn" data-cube-face-btn="right" aria-pressed="false">02 Projects</button>
+            <button type="button" class="ot-filter-btn" data-cube-face-btn="back" aria-pressed="false">03 About</button>
+            <button type="button" class="ot-filter-btn" data-cube-face-btn="left" aria-pressed="false">04 Experience</button>
+            <button type="button" class="ot-filter-btn" data-cube-face-btn="top" aria-pressed="false">05 Skills</button>
+            <button type="button" class="ot-filter-btn" data-cube-face-btn="bottom" aria-pressed="false">06 Contact</button>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCubePrevBtn" aria-label="Rotate cube left">
+              <i class="ph ph-arrow-left"></i><span>Prev Face</span>
+            </button>
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCubeFlipUpBtn" aria-label="Rotate cube up to top face">
+              <i class="ph ph-arrow-up"></i><span>Top</span>
+            </button>
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCubeFlipDownBtn" aria-label="Rotate cube down to bottom face">
+              <i class="ph ph-arrow-down"></i><span>Bottom</span>
+            </button>
+            <button type="button" class="ot-ed-lr-iconbtn" id="otCubeNextBtn" aria-label="Rotate cube right">
+              <span>Next Face</span><i class="ph ph-arrow-right"></i>
+            </button>
+            <button type="button" class="ot-cyan-btn py-2 px-3" id="otCubeJumpBtn">
+              <span>Enter Section</span>
+              <i class="ph-bold ph-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deferred Core Scripts (Lightweight Zero-Bloat Runtime) -->
+    <script src="assets/js/phosphor-icon.js" defer></script>
+    <script src="assets/js/gsap/gsap.js" defer></script>
+    <script src="assets/js/gsap/gsap-scroll-trigger.js" defer></script>
+    <script src="assets/js/ai-universe-bg.js?v=3" defer></script>
+    <script src="assets/js/navbar-animate.js" defer></script>
+    <script src="assets/js/ocean-teal-portfolio.js" defer></script>
+    <script src="assets/js/curtain-intro.js?v=5" defer></script>
+    <script src="assets/js/skills-star-map.js" defer></script>
+    <script src="assets/js/ai-lab-modules.js" defer></script>
+    <script src="assets/js/transitions-cube.js" defer></script>
+    <script src="assets/js/samrudhi-os.js" defer></script>
+    <script src="assets/js/water-ripple.js" defer></script>
+    <script src="assets/js/magnetic-tilt.js" defer></script>
+    <script src="assets/js/exp-skills-bridge.js" defer></script>
+    <script src="assets/js/tw-cursor.js" defer></script>
+  </body>
 </html>

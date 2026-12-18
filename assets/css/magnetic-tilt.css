@@ -1,0 +1,179 @@
+/* ==========================================================================
+   GLOBAL MAGNETIC HOVER & 3D TILT INTERACTION SYSTEM
+   - Palette: #020817 (navy), #005BFF (electric blue), #00D9FF (cyan)
+   - Uses CSS individual transform properties (translate/scale) for buttons &
+     floating chips so existing keyframe transforms never conflict
+   - Uses CSS variables (--mag-*) + rAF-throttled delegated pointer tracking
+   ========================================================================== */
+
+/* 1. Magnetic Controls, Nav Links, Buttons & Tech Chips */
+.ot-nav-link,
+.ot-cyan-btn,
+.ot-outline-btn,
+.ot-tech-chip,
+.ot-filter-btn,
+.sos-magnetic,
+.sos-chip-cmd,
+.sos-exec-btn,
+.sos-btn-primary,
+.sos-btn-ghost,
+.sos-win-btn {
+  translate: var(--mag-tx, 0px) var(--mag-ty, 0px);
+  scale: var(--mag-s, 1);
+  transition:
+    translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.ot-nav-link.is-mag-active,
+.ot-cyan-btn.is-mag-active,
+.ot-outline-btn.is-mag-active,
+.ot-tech-chip.is-mag-active,
+.ot-filter-btn.is-mag-active,
+.sos-magnetic.is-mag-active,
+.sos-chip-cmd.is-mag-active,
+.sos-exec-btn.is-mag-active,
+.sos-btn-primary.is-mag-active,
+.sos-btn-ghost.is-mag-active,
+.sos-win-btn.is-mag-active {
+  --mag-s: 1.045;
+  box-shadow: 0 8px 24px rgba(0, 91, 255, 0.24), 0 0 16px rgba(0, 217, 255, 0.22);
+}
+
+/* 2. 3D Tilt Interactive Cards (Skill Cards, Certificates, Identity, Project Cards) */
+.ot-skill-card,
+.ot-ed-piece,
+.ot-ed-dist-row,
+.ot-ed-spot-frame,
+.ot-wall-card,
+.sos-identity-card,
+.sos-proj-card,
+.ot-3d-card-content {
+  --mag-tx: 0px;
+  --mag-ty: 0px;
+  --mag-rx: 0deg;
+  --mag-ry: 0deg;
+  --mag-s: 1;
+  --mag-gx: 50%;
+  --mag-gy: 50%;
+  position: relative;
+  transform: perspective(900px) translate3d(var(--mag-tx), var(--mag-ty), 0)
+    rotateX(var(--mag-rx)) rotateY(var(--mag-ry)) scale(var(--mag-s));
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.ot-skill-card.is-mag-active,
+.ot-ed-piece.is-mag-active,
+.ot-ed-dist-row.is-mag-active,
+.ot-wall-card.is-mag-active,
+.sos-identity-card.is-mag-active,
+.sos-proj-card.is-mag-active {
+  --mag-s: 1.014;
+  border-color: rgba(0, 217, 255, 0.56) !important;
+  box-shadow:
+    0 22px 48px rgba(2, 8, 23, 0.82),
+    0 0 28px rgba(0, 91, 255, 0.28),
+    0 0 14px rgba(0, 217, 255, 0.18);
+}
+
+.ot-ed-spot-frame.is-mag-active,
+.ot-3d-card-content.is-mag-active {
+  --mag-s: 1.012;
+}
+
+/* Subtle Blue / Cyan Cursor-Following Light Reflection */
+.ot-skill-card::after,
+.ot-ed-piece::after,
+.ot-ed-dist-row::after,
+.ot-ed-spot-frame::after,
+.ot-wall-card::after,
+.sos-identity-card::after,
+.sos-proj-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    260px circle at var(--mag-gx, 50%) var(--mag-gy, 50%),
+    rgba(0, 217, 255, 0.18) 0%,
+    rgba(0, 91, 255, 0.08) 44%,
+    rgba(2, 8, 23, 0) 74%
+  );
+}
+
+.ot-skill-card.is-mag-active::after,
+.ot-ed-piece.is-mag-active::after,
+.ot-ed-dist-row.is-mag-active::after,
+.ot-ed-spot-frame.is-mag-active::after,
+.ot-wall-card.is-mag-active::after,
+.sos-identity-card.is-mag-active::after,
+.sos-proj-card.is-mag-active::after {
+  opacity: 1;
+}
+
+/* Touch Device Fallback (clean subtle tap response, no hover tilt) */
+@media (pointer: coarse) {
+  .ot-nav-link,
+  .ot-cyan-btn,
+  .ot-outline-btn,
+  .ot-tech-chip,
+  .sos-chip-cmd,
+  .sos-btn-primary,
+  .sos-btn-ghost {
+    translate: none !important;
+  }
+  .ot-cyan-btn:active,
+  .ot-outline-btn:active,
+  .sos-btn-primary:active,
+  .sos-btn-ghost:active,
+  .sos-chip-cmd:active {
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-nav-link,
+  .ot-cyan-btn,
+  .ot-outline-btn,
+  .ot-tech-chip,
+  .ot-filter-btn,
+  .sos-magnetic,
+  .sos-chip-cmd,
+  .sos-exec-btn,
+  .sos-btn-primary,
+  .sos-btn-ghost,
+  .sos-win-btn,
+  .ot-skill-card,
+  .ot-ed-piece,
+  .ot-ed-dist-row,
+  .ot-ed-spot-frame,
+  .ot-wall-card,
+  .sos-identity-card,
+  .sos-proj-card,
+  .ot-3d-card-content {
+    translate: none !important;
+    scale: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ot-skill-card::after,
+  .ot-ed-piece::after,
+  .ot-ed-dist-row::after,
+  .ot-ed-spot-frame::after,
+  .ot-wall-card::after,
+  .sos-identity-card::after,
+  .sos-proj-card::after {
+    display: none !important;
+  }
+}

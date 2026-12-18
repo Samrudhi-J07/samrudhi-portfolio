@@ -1,0 +1,79 @@
+/* ==========================================================================
+   PERSISTENT ANIMATED AI UNIVERSE LAYER
+   Strict Rule: Zero modifications to any existing background colors, gradients,
+   opacity, or overlays. Only layers transparent Canvas 2D stars, neural
+   network nodes/pulses, floating particles & cursor glow behind content.
+   ========================================================================== */
+
+/* Keep base smoke & atmosphere below canvas layer 1 */
+#webglSmokeCanvas,
+.ot-atmosphere-vignette {
+  z-index: 0;
+}
+
+/* Let frame shell & section backgrounds paint in document layer (below z-index: 1)
+   so the persistent AI Universe canvas renders seamlessly across all sections
+   without modifying any background color, gradient, or opacity. */
+.ot-stage-wrapper {
+  z-index: auto;
+}
+
+.ot-frame-shell {
+  contain: style;
+}
+
+/* Persistent global canvas layer — non-blocking, strictly above background,
+   strictly behind foreground content */
+#otAmbientParticlesCanvas.ai-universe-canvas,
+.ai-universe-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  background: transparent;
+}
+
+#otCursorGlow {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Foreground section content containers lifted above persistent canvas (z-index: 2)
+   using explicit container selectors so absolute/canvas backdrops remain untouched */
+.ot-hero-grid,
+.ot-gallery-topbar,
+.ot-gallery-stage,
+.ot-gallery-controls,
+.ot-spotlight-panel,
+.ot-about-grid,
+#experience > .d-flex,
+.ot-exp-stage,
+.ot-skills-top-row,
+.ot-skills-stage,
+.ot-ed-header,
+.ot-ed-spotlight,
+.ot-ed-gallery-head,
+.ot-ed-gallery,
+.ot-ed-distinctions,
+.ot-lab-ws-header,
+.ot-lab-module,
+.ot-lab-two-col,
+.sos-container,
+.ot-lab-inner,
+.ot-footer-links,
+.ot-lab-footer-meta {
+  position: relative;
+  z-index: 2;
+}
+
+/* Disable animated canvas cleanly when user prefers reduced motion
+   so original background appears identical with zero visual change */
+@media (prefers-reduced-motion: reduce) {
+  #otAmbientParticlesCanvas.ai-universe-canvas,
+  .ai-universe-canvas,
+  #otCursorGlow {
+    display: none !important;
+  }
+}

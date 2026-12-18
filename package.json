@@ -1,0 +1,13 @@
+{
+  "name": "samrudhi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Samrudhi Jadhav — AI & Data Science Engineer Portfolio (Static HTML5/CSS3/JS + GSAP + WebGL/Canvas)",
+  "homepage": "/samrudhi-portfolio/",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

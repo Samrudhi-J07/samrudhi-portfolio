@@ -1,0 +1,242 @@
+/* ==========================================================================
+   FLOATING DIGITAL UNIVERSE — FUTURISTIC NAVBAR ANIMATION SYSTEM
+   Applies ONLY to existing .ot-nav-bar, brand logo, 6 nav items
+   (About, Projects, Experience, Skills, AI Lab, Resume) and header controls.
+   Preserves exact dimensions, typography, links & mobile layout.
+   ========================================================================== */
+
+/* 6. Smooth scroll-triggered dark teal translucent glass transition */
+.ot-nav-bar {
+  transition:
+    background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-bottom-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.38s ease;
+}
+
+.ot-nav-bar.is-scrolled {
+  background: rgba(3, 12, 14, 0.78);
+  border-bottom-color: rgba(0, 229, 212, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(75, 255, 241, 0.08);
+}
+
+/* 5. Brand Logo — Cyan 'S' subtle glow pulse */
+.ot-brand {
+  transition: color 0.3s ease;
+}
+
+.ot-brand-initial {
+  display: inline-block;
+  animation: navBrandGlowPulse 3.8s ease-in-out infinite;
+  transition: color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ot-brand:hover .ot-brand-initial {
+  color: #4bfff1;
+  transform: scale(1.06);
+}
+
+@keyframes navBrandGlowPulse {
+  0%,
+  100% {
+    color: #00e5d4;
+    text-shadow: 0 0 10px rgba(0, 229, 212, 0.34);
+  }
+  50% {
+    color: #4bfff1;
+    text-shadow: 0 0 22px rgba(75, 255, 241, 0.85), 0 0 36px rgba(0, 229, 212, 0.36);
+  }
+}
+
+/* 1, 2, 3, 4 & 7. Floating, Hover Cyan Glow, Center Underline, Magnetic & Active Dot */
+.ot-nav-links a.ot-nav-link,
+.ot-nav-links .ot-nav-resume-btn {
+  --nav-delay: 0s;
+  --nav-dur: 5s;
+  --mag-tx: 0px;
+  --mag-ty: 0px;
+  --mag-s: 1;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  translate: var(--mag-tx, 0px) var(--mag-ty, 0px);
+  scale: var(--mag-s, 1);
+  animation: navItemFloat var(--nav-dur) ease-in-out var(--nav-delay) infinite;
+  transition:
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    letter-spacing 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.32s ease,
+    translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Override rectangular box-shadow from magnetic-tilt.css for sleek editorial nav text */
+.ot-nav-links a.ot-nav-link.is-mag-active,
+.ot-nav-links .ot-nav-resume-btn.is-mag-active {
+  --mag-s: 1.03;
+  box-shadow: none !important;
+}
+
+.ot-nav-links a.ot-nav-link:nth-child(1) { --nav-delay: 0s; --nav-dur: 5.1s; }
+.ot-nav-links a.ot-nav-link:nth-child(2) { --nav-delay: -0.9s; --nav-dur: 5.5s; }
+.ot-nav-links a.ot-nav-link:nth-child(3) { --nav-delay: -1.7s; --nav-dur: 4.9s; }
+.ot-nav-links a.ot-nav-link:nth-child(4) { --nav-delay: -2.5s; --nav-dur: 5.7s; }
+.ot-nav-links a.ot-nav-link:nth-child(5) { --nav-delay: -3.2s; --nav-dur: 5.2s; }
+.ot-nav-links .ot-nav-resume-btn { --nav-delay: -4s; --nav-dur: 5.4s; }
+
+@keyframes navItemFloat {
+  0%,
+  100% {
+    transform: translate3d(0, -1.6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 1.6px, 0);
+  }
+}
+
+/* Hover & active color, glow + slight letter-spacing expansion */
+.ot-nav-links a.ot-nav-link:hover,
+.ot-nav-links a.ot-nav-link:focus-visible,
+.ot-nav-links a.ot-nav-link.is-active,
+.ot-nav-links .ot-nav-resume-btn:hover,
+.ot-nav-links .ot-nav-resume-btn:focus-visible {
+  color: #4bfff1;
+  letter-spacing: 0.17em;
+  text-shadow: 0 0 14px rgba(75, 255, 241, 0.56);
+}
+
+/* Center-out thin cyan underline */
+.ot-nav-links a.ot-nav-link::after,
+.ot-nav-links .ot-nav-resume-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(0, 229, 212, 0.55), #4bfff1, rgba(0, 229, 212, 0.55));
+  box-shadow: 0 0 10px rgba(75, 255, 241, 0.65);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.ot-nav-links a.ot-nav-link:hover::after,
+.ot-nav-links a.ot-nav-link:focus-visible::after,
+.ot-nav-links a.ot-nav-link.is-active::after,
+.ot-nav-links .ot-nav-resume-btn:hover::after,
+.ot-nav-links .ot-nav-resume-btn:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: center;
+}
+
+/* Tiny glowing cyan active indicator dot */
+.ot-nav-links a.ot-nav-link::before,
+.ot-nav-links .ot-nav-resume-btn::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #4bfff1;
+  box-shadow: 0 0 8px rgba(75, 255, 241, 0.9), 0 0 14px rgba(0, 229, 212, 0.65);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.2);
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ot-nav-links a.ot-nav-link.is-active::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  animation: navActiveDotPulse 2.4s ease-in-out infinite;
+}
+
+.ot-nav-links a.ot-nav-link:hover::before,
+.ot-nav-links .ot-nav-resume-btn:hover::before {
+  opacity: 0.72;
+  transform: translateY(-50%) scale(0.85);
+}
+
+@keyframes navActiveDotPulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translateY(-50%) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.25);
+  }
+}
+
+/* 8. Subtle hover feedback on Nav Arrows, 3D Cube & FX controls */
+.ot-tx-step-btn,
+.ot-tx-cube-btn,
+.ot-tx-pill {
+  transition:
+    border-color 0.28s ease,
+    color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ot-tx-step-btn i,
+.ot-tx-cube-btn i,
+.ot-tx-pill i {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+}
+
+.ot-tx-step-btn:hover,
+.ot-tx-cube-btn:hover,
+.ot-tx-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(75, 255, 241, 0.62);
+  color: #4bfff1;
+  box-shadow: 0 4px 16px rgba(0, 229, 212, 0.16);
+}
+
+#otNavPrevSec:hover i {
+  transform: translateX(-2px);
+}
+
+#otNavNextSec:hover i {
+  transform: translateX(2px);
+}
+
+.ot-tx-cube-btn:hover i {
+  transform: rotate(18deg) scale(1.1);
+}
+
+.ot-tx-pill:hover .ph-magic-wand {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.ot-tx-pill[aria-expanded="true"] .ph-caret-down {
+  transform: rotate(180deg);
+}
+
+/* Staggered calm reveal when DOM mounts */
+@media (prefers-reduced-motion: reduce) {
+  .ot-brand-initial,
+  .ot-nav-links a.ot-nav-link,
+  .ot-nav-links .ot-nav-resume-btn,
+  .ot-nav-links a.ot-nav-link.is-active::before {
+    animation: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  .ot-tx-step-btn:hover,
+  .ot-tx-cube-btn:hover,
+  .ot-tx-pill:hover {
+    transform: none;
+  }
+}

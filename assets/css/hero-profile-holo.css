@@ -1,0 +1,441 @@
+/* ==========================================================================
+   ADVANCED HOLOGRAPHIC PROFILE CARD — 8 PREMIUM INTERACTIVE EFFECTS
+   Scope: ONLY #hero .ot-profile-stage (preserves dimensions, photo & flip)
+   Palette: #020817 (navy), #005BFF (electric blue), #00D9FF (cyan), #1677FF
+   ========================================================================== */
+
+.ot-profile-stage {
+  --holo-px: 0px;
+  --holo-py: 0px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 3. Radar Scanning Effect (Behind card, low opacity, concentric rings + blips) */
+.ot-profile-radar {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  transform: translate(-50%, -50%) translateZ(-24px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
+
+.ot-radar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 217, 255, 0.14);
+}
+
+.ot-radar-ring--2 {
+  inset: 52px;
+  border-color: rgba(0, 91, 255, 0.22);
+}
+
+.ot-radar-ring--3 {
+  inset: 108px;
+  border-style: dashed;
+  border-color: rgba(0, 217, 255, 0.18);
+}
+
+.ot-radar-sweep {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(0, 217, 255, 0.16) 0deg,
+    rgba(0, 91, 255, 0.08) 28deg,
+    rgba(2, 8, 23, 0) 64deg,
+    rgba(2, 8, 23, 0) 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 18%, #000 30%, #000 72%, transparent 98%);
+  mask-image: radial-gradient(circle, transparent 18%, #000 30%, #000 72%, transparent 98%);
+  animation: otRadarRotate 14s linear infinite;
+}
+
+.ot-radar-pulse {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 217, 255, 0.26);
+  opacity: 0;
+  animation: otRadarPulse 5.4s ease-out infinite;
+}
+
+.ot-radar-blip {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.85);
+  opacity: 0;
+}
+
+.ot-radar-blip--1 {
+  top: 22%;
+  left: 18%;
+  animation: otRadarBlip 5.4s ease-in-out 0.6s infinite;
+}
+
+.ot-radar-blip--2 {
+  top: 30%;
+  right: 16%;
+  background: #1677ff;
+  animation: otRadarBlip 6.2s ease-in-out 2.1s infinite;
+}
+
+.ot-radar-blip--3 {
+  bottom: 24%;
+  left: 24%;
+  animation: otRadarBlip 7s ease-in-out 3.4s infinite;
+}
+
+@keyframes otRadarRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes otRadarPulse {
+  0% { transform: scale(0.55); opacity: 0.45; }
+  70%, 100% { transform: scale(1.06); opacity: 0; }
+}
+
+@keyframes otRadarBlip {
+  0%, 55%, 100% { opacity: 0.12; transform: scale(0.8); }
+  25% { opacity: 0.9; transform: scale(1.3); }
+}
+
+/* 5. Enhanced Orbital Micro-Particles (5 subtle independent orbits outside frame) */
+.ot-pp-dot--5 {
+  width: 3px;
+  height: 3px;
+  top: 52%;
+  right: -2%;
+  background: #1677ff;
+  animation: otOrbitalFive 11.4s ease-in-out -3.2s infinite;
+}
+
+@keyframes otOrbitalFive {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.32; }
+  50% { transform: translate3d(-7px, -9px, 0); opacity: 0.78; }
+}
+
+/* 2. Floating Identity Labels (Outside card edges, monospace, staggered, cursor parallax) */
+.ot-holo-labels {
+  position: absolute;
+  inset: -18px -42px;
+  pointer-events: none;
+  z-index: 2;
+  transform: translate3d(var(--holo-px), var(--holo-py), -4px);
+  transition: transform 0.35s ease-out;
+}
+
+.ot-holo-label {
+  position: absolute;
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(234, 246, 255, 0.88);
+  background: rgba(2, 8, 23, 0.86);
+  border: 1px solid rgba(0, 217, 255, 0.34);
+  box-shadow: 0 6px 18px rgba(0, 91, 255, 0.18), 0 0 10px rgba(0, 217, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  animation:
+    otLabelEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--lbl-enter, 0.2s) forwards,
+    otLabelFloat var(--lbl-dur, 6.2s) ease-in-out var(--lbl-delay, 0s) infinite;
+}
+
+.ot-holo-label--1 { top: 4%; left: -4px; --lbl-enter: 0.15s; --lbl-dur: 6.4s; --lbl-delay: 0s; }
+.ot-holo-label--2 { top: 14%; right: -6px; --lbl-enter: 0.28s; --lbl-dur: 5.8s; --lbl-delay: -1.3s; }
+.ot-holo-label--3 { top: 44%; left: -24px; --lbl-enter: 0.4s; --lbl-dur: 7.1s; --lbl-delay: -2.4s; }
+.ot-holo-label--4 { top: 58%; right: -22px; --lbl-enter: 0.52s; --lbl-dur: 6.7s; --lbl-delay: -3.1s; }
+.ot-holo-label--5 { bottom: 20%; left: 2px; --lbl-enter: 0.64s; --lbl-dur: 6.9s; --lbl-delay: -1.8s; }
+.ot-holo-label--6 { bottom: 13%; right: 8px; --lbl-enter: 0.76s; --lbl-dur: 5.9s; --lbl-delay: -0.9s; color: #00d9ff; }
+
+@keyframes otLabelEnter {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 0.92; translate: 0 0; }
+}
+
+@keyframes otLabelFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+/* 7. Multi-Layer 3D Depth Offsets */
+.ot-profile-meta,
+.ot-profile-role-line,
+.ot-profile-hint {
+  transform: translateZ(10px);
+}
+
+/* 1. Holographic HUD Corner Brackets around Photograph */
+.ot-hud-corners {
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  z-index: 6;
+  transform: translateZ(24px);
+}
+
+.ot-hud-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: rgba(0, 217, 255, 0.58);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgba(0, 91, 255, 0.45));
+  animation:
+    otHudReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--hud-delay, 0.2s) forwards,
+    otHudPulse 4.6s ease-in-out var(--hud-delay, 0.2s) infinite;
+  transition: border-color 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+}
+
+.ot-hud-corner--tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 5px; --hud-delay: 0.15s; }
+.ot-hud-corner--tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 5px; --hud-delay: 0.25s; }
+.ot-hud-corner--bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 5px; --hud-delay: 0.35s; }
+.ot-hud-corner--br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 5px; --hud-delay: 0.45s; }
+
+/* Nearest corner brightens on cursor approach */
+.ot-profile-card-wrap.is-hovered .ot-hud-corner {
+  border-color: rgba(0, 217, 255, 0.78);
+}
+
+.ot-profile-card-wrap[data-near-corner="tl"] .ot-hud-corner--tl,
+.ot-profile-card-wrap[data-near-corner="tr"] .ot-hud-corner--tr,
+.ot-profile-card-wrap[data-near-corner="bl"] .ot-hud-corner--bl,
+.ot-profile-card-wrap[data-near-corner="br"] .ot-hud-corner--br {
+  border-color: #eaf6ff;
+  filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.95));
+  transform: scale(1.16);
+}
+
+@keyframes otHudReveal {
+  from { opacity: 0; transform: scale(1.25); }
+  to { opacity: 0.92; transform: scale(1); }
+}
+
+@keyframes otHudPulse {
+  0%, 100% { opacity: 0.68; }
+  50% { opacity: 1; }
+}
+
+/* 4. Interactive Light Refraction Layer over Photo (edge prism + soft reflection) */
+.ot-photo-refraction {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  transform: translateZ(20px);
+  background:
+    radial-gradient(
+      210px circle at var(--glare-x, 50%) var(--glare-y, 28%),
+      rgba(0, 217, 255, 0.16) 0%,
+      rgba(22, 119, 255, 0.08) 38%,
+      rgba(2, 8, 23, 0) 68%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(0, 217, 255, 0.11) 0%,
+      rgba(0, 91, 255, 0.04) 14%,
+      rgba(2, 8, 23, 0) 32%,
+      rgba(2, 8, 23, 0) 76%,
+      rgba(22, 119, 255, 0.1) 100%
+    );
+  opacity: 0.35;
+  transition: opacity 0.32s ease;
+}
+
+.ot-profile-card-wrap.is-hovered .ot-photo-refraction {
+  opacity: 0.95;
+}
+
+/* 6. Biometric Visual Scanning Effect (Subtle grid + periodic scan + status readout) */
+.ot-bio-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(to right, rgba(0, 217, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 91, 255, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.65) 45%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.65) 45%, transparent);
+}
+
+/* Override scan timing to periodic 9s cycle with quiet resting window */
+.ot-photo-scan-beam {
+  animation: otBioScanPeriodic 9s ease-in-out infinite;
+}
+
+@keyframes otBioScanPeriodic {
+  0%, 8% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  42% {
+    opacity: 0.68;
+  }
+  48%, 100% {
+    transform: translateY(330px);
+    opacity: 0;
+  }
+}
+
+.ot-bio-status {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(2, 8, 23, 0.78);
+  border: 1px solid rgba(0, 217, 255, 0.34);
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #eaf6ff;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.ot-bio-status.is-scanning {
+  opacity: 0.92;
+  transform: translateY(0);
+  color: #00d9ff;
+}
+
+.ot-bio-status.is-verified {
+  opacity: 0.95;
+  transform: translateY(0);
+  border-color: rgba(0, 217, 255, 0.62);
+  color: #eaf6ff;
+}
+
+.ot-bio-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 8px rgba(0, 217, 255, 0.85);
+}
+
+/* 8. Live Availability Indicator beneath Profile Card */
+.ot-availability-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(4, 14, 34, 0.82);
+  border: 1px solid rgba(0, 217, 255, 0.28);
+  box-shadow: 0 10px 26px rgba(2, 8, 23, 0.65), 0 0 18px rgba(0, 91, 255, 0.14);
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #eaf6ff;
+  animation: otAvailFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.ot-availability-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00d9ff;
+  box-shadow: 0 0 10px #00d9ff, 0 0 18px rgba(0, 91, 255, 0.85);
+  animation: otAvailBreathe 2.6s ease-in-out infinite;
+}
+
+@keyframes otAvailFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes otAvailBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.25); opacity: 0.55; }
+}
+
+/* Pause nonessential profile holographic animations when off-screen or during transitions */
+.ot-profile-stage.is-offscreen .ot-profile-float-shell,
+.ot-profile-stage.is-offscreen .ot-radar-sweep,
+.ot-profile-stage.is-offscreen .ot-radar-pulse,
+.ot-profile-stage.is-offscreen .ot-radar-blip,
+.ot-profile-stage.is-offscreen .ot-pp-dot,
+.ot-profile-stage.is-offscreen .ot-holo-label,
+.ot-profile-stage.is-offscreen .ot-hud-corner,
+.ot-profile-stage.is-offscreen .ot-photo-scan-beam,
+.ot-profile-stage.is-offscreen .ot-availability-dot,
+body.is-tx-active .ot-radar-sweep,
+body.is-tx-active .ot-photo-scan-beam {
+  animation-play-state: paused !important;
+}
+
+@media (pointer: coarse) {
+  .ot-photo-refraction {
+    opacity: 0.14 !important;
+  }
+  .ot-holo-labels {
+    inset: -14px -10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ot-profile-radar {
+    width: 310px;
+    height: 310px;
+  }
+  .ot-holo-labels {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-radar-sweep,
+  .ot-radar-pulse,
+  .ot-radar-blip,
+  .ot-pp-dot--5,
+  .ot-holo-label,
+  .ot-hud-corner,
+  .ot-photo-scan-beam,
+  .ot-availability-dot {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .ot-photo-scan-beam {
+    display: none !important;
+  }
+  .ot-holo-label {
+    opacity: 0.88 !important;
+  }
+}

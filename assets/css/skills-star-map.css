@@ -1,0 +1,191 @@
+/* ==========================================================================
+   COMPACT SKILLS STAR MAP CONSTELLATION (~360px wide)
+   - Minimal, decorative & interactive SVG star map alongside Skills heading
+   - Palette: #020807 / #080d0e dark teal surface + #00E5D4 / #4BFFF1 cyan
+   - No galaxies, planets, 3D globe or heavy libraries
+   ========================================================================== */
+
+.ot-skills-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 28px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.ot-skills-head-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.ot-skills-head-col .ot-skill-filters {
+  margin-bottom: 0;
+}
+
+/* Compact Star Map Card (300–380px wide) */
+.ssm-widget {
+  position: relative;
+  width: min(380px, 100%);
+  flex: 0 0 auto;
+  border-radius: 14px;
+  padding: 12px 14px 12px;
+  background: radial-gradient(circle at 65% 30%, rgba(0, 229, 212, 0.08), rgba(2, 8, 7, 0.94) 72%);
+  border: 1px solid rgba(0, 229, 212, 0.24);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(75, 255, 241, 0.08);
+}
+
+.ssm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ssm-kicker {
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4bfff1;
+}
+
+.ssm-hint {
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  color: var(--ot-muted, #9aaead);
+}
+
+.ssm-canvas-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 195;
+  overflow: visible;
+}
+
+.ssm-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Subtle Constellation Connecting Lines */
+.ssm-link {
+  stroke: rgba(75, 255, 241, 0.22);
+  stroke-width: 0.9;
+  transition: stroke 0.25s ease, stroke-opacity 0.25s ease;
+}
+
+.ssm-link.is-lit {
+  stroke: rgba(75, 255, 241, 0.65);
+  stroke-width: 1.2;
+}
+
+/* Individual Twinkling Stars */
+.ssm-star-btn {
+  cursor: pointer;
+  outline: none;
+}
+
+.ssm-star-halo {
+  fill: rgba(0, 229, 212, 0.14);
+  opacity: 0;
+  transition: opacity 0.25s ease, r 0.25s ease;
+}
+
+.ssm-star-core {
+  fill: #9efcf4;
+  transition: fill 0.22s ease, transform 0.22s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ssmTwinkle var(--tw-dur, 4.4s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+.ssm-star-btn:hover .ssm-star-halo,
+.ssm-star-btn:focus-visible .ssm-star-halo,
+.ssm-star-btn.is-selected .ssm-star-halo {
+  opacity: 1;
+}
+
+.ssm-star-btn:hover .ssm-star-core,
+.ssm-star-btn:focus-visible .ssm-star-core,
+.ssm-star-btn.is-selected .ssm-star-core {
+  fill: #4bfff1;
+  filter: drop-shadow(0 0 6px rgba(75, 255, 241, 0.95));
+  transform: scale(1.28);
+}
+
+.ssm-star-label {
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: 8.5px;
+  fill: rgba(245, 255, 255, 0.94);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.ssm-star-btn:hover .ssm-star-label,
+.ssm-star-btn:focus-visible .ssm-star-label,
+.ssm-star-btn.is-selected .ssm-star-label {
+  opacity: 1;
+}
+
+@keyframes ssmTwinkle {
+  0%, 100% {
+    opacity: 0.68;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* Click Tooltip Caption Strip */
+.ssm-tooltip {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(2, 8, 7, 0.9);
+  border: 1px solid rgba(0, 229, 212, 0.2);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ot-muted, #9aaead);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.ssm-tooltip strong {
+  color: #4bfff1;
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+/* Viewport & Reduced Motion Guards */
+.ssm-widget.is-offscreen .ssm-star-core,
+body.is-tx-active .ssm-star-core {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 991px) {
+  .ssm-widget {
+    width: min(380px, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssm-star-core {
+    animation: none !important;
+  }
+}

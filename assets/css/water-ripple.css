@@ -1,0 +1,21 @@
+/* ==========================================================================
+   PREMIUM INTERACTIVE WATER DROP RIPPLE EFFECT
+   - Non-blocking fixed Canvas 2D overlay (pointer-events: none)
+   - Palette: #005BFF, #00D9FF, #1677FF, #020817
+   ========================================================================== */
+
+.water-ripple-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-ripple-canvas {
+    display: none !important;
+  }
+}

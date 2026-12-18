@@ -1,0 +1,414 @@
+/* ==========================================================================
+   CERTIFICATIONS & RECOGNITION — PORTFOLIO NAVY / DARK GLASS + HOLOGRAPHIC FRAMES
+   Scope: ONLY #credentials (matches portfolio --ot-bg, --ot-text, --ot-muted, --ot-cyan & #020817)
+   ========================================================================== */
+
+#credentials.ot-editorial-cred {
+  --ed-bg: transparent;
+  --ed-surface: rgba(8, 16, 30, 0.88);
+  --ed-surface-alt: rgba(6, 13, 24, 0.92);
+  --ed-mat: #040a14;
+  --ed-mat-warm: #040a14;
+  --ed-text: var(--ot-text, #f5ffff);
+  --ed-muted: var(--ot-muted, #9aaead);
+  --ed-accent: var(--ot-cyan, #4bfff1);
+  --ed-border: var(--ot-line, rgba(245, 255, 255, 0.14));
+
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 229, 212, 0.08) 0%, rgba(2, 8, 23, 0) 52%),
+    radial-gradient(circle at 18% 78%, rgba(0, 91, 255, 0.07) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(2, 8, 23, 0.72) 0%, rgba(2, 5, 12, 0.9) 52%, rgba(2, 8, 23, 0.78) 100%);
+  color: var(--ot-text, #f5ffff);
+  border-top: 1px solid rgba(245, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(245, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+#credentials.ot-editorial-cred::before {
+  display: none;
+}
+
+/* Portfolio Typography & Cyan Accent Hierarchy */
+#credentials .ot-ed-title {
+  color: var(--ot-text, #f5ffff) !important;
+}
+
+#credentials .ot-ed-title span {
+  color: var(--ot-cyan, #4bfff1);
+}
+
+#credentials .ot-ed-kicker,
+#credentials .ot-ed-subtitle,
+#credentials .ot-ed-gallery-hint,
+#credentials .ot-ed-dist-head {
+  color: var(--ot-muted, #9aaead);
+}
+
+#credentials .ot-ed-gallery-kicker {
+  color: var(--ot-text, #f5ffff);
+}
+
+#credentials .ot-ed-kicker-dot {
+  background: var(--ot-cyan, #4bfff1);
+  box-shadow: 0 0 10px rgba(0, 229, 212, 0.45);
+}
+
+/* Editorial Filter Tabs */
+#credentials .ot-ed-filter-tab {
+  color: var(--ot-muted, #9aaead);
+}
+
+#credentials .ot-ed-filter-tab:hover,
+#credentials .ot-ed-filter-tab.is-active {
+  color: var(--ot-text, #f5ffff);
+}
+
+#credentials .ot-ed-filter-tab.is-active sup {
+  color: var(--ot-cyan, #4bfff1);
+}
+
+#credentials .ot-ed-filter-tab::after {
+  background: linear-gradient(90deg, #005bff, var(--ot-cyan, #4bfff1));
+}
+
+/* Dark Navy Glass Card Surfaces + Restrained Holographic Borders */
+.ot-ed-spotlight,
+.ot-ed-piece,
+.ot-ed-dist-row {
+  position: relative;
+  border-radius: 14px !important;
+  background: linear-gradient(158deg, rgba(8, 17, 36, 0.92), rgba(2, 8, 23, 0.97)) !important;
+  border: 1px solid rgba(22, 119, 255, 0.42) !important;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.72),
+    0 0 12px rgba(0, 91, 255, 0.1),
+    inset 0 0 0 1px rgba(100, 116, 139, 0.16) !important;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.36s ease,
+    opacity 0.28s ease !important;
+}
+
+/* Subtle Double-Layer Inner Outline */
+.ot-ed-spotlight::before,
+.ot-ed-piece::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(100, 116, 139, 0.18);
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.3s ease;
+}
+
+/* Category Border Consistency */
+.ot-ed-piece[data-cred-cat="certifications"] {
+  border-color: rgba(22, 119, 255, 0.44) !important;
+}
+
+.ot-ed-piece[data-cred-cat="hackathons"] {
+  border-color: rgba(53, 191, 234, 0.48) !important;
+}
+
+.ot-ed-piece[data-cred-cat="workshops"] {
+  border-color: rgba(100, 116, 139, 0.44) !important;
+}
+
+.ot-ed-piece[data-cred-cat="achievements"] {
+  border-color: rgba(0, 217, 255, 0.5) !important;
+}
+
+/* Slow, Restrained Border Breathing */
+.ot-ed-piece {
+  overflow: hidden;
+  animation: otCertBorderBreathe 7.2s ease-in-out infinite;
+}
+
+@keyframes otCertBorderBreathe {
+  0%, 100% {
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.72),
+      0 0 10px rgba(0, 91, 255, 0.08),
+      inset 0 0 0 1px rgba(100, 116, 139, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 20px 46px rgba(0, 0, 0, 0.78),
+      0 0 15px rgba(53, 191, 234, 0.15),
+      inset 0 0 0 1px rgba(53, 191, 234, 0.22);
+  }
+}
+
+/* Subtle Traveling Cyan Edge Beam */
+.ot-cert-edge-runner {
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 1.5px;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(90deg, transparent, #1677ff, #00d9ff, transparent);
+  opacity: 0.65;
+  animation: otCertEdgeTravel 7.8s linear var(--cert-run-delay, 0s) infinite;
+}
+
+@keyframes otCertEdgeTravel {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(400%, 0, 0); }
+}
+
+/* Delicate Corner Brackets */
+.ot-cert-corners {
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.ot-cert-c {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: rgba(53, 191, 234, 0.62);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color 0.28s ease, transform 0.28s ease;
+}
+
+.ot-cert-c--tl { top: 0; left: 0; border-top-width: 1.25px; border-left-width: 1.25px; border-top-left-radius: 3px; }
+.ot-cert-c--tr { top: 0; right: 0; border-top-width: 1.25px; border-right-width: 1.25px; border-top-right-radius: 3px; }
+.ot-cert-c--bl { bottom: 0; left: 0; border-bottom-width: 1.25px; border-left-width: 1.25px; border-bottom-left-radius: 3px; }
+.ot-cert-c--br { bottom: 0; right: 0; border-bottom-width: 1.25px; border-right-width: 1.25px; border-bottom-right-radius: 3px; }
+
+/* Restrained Hover Brightening */
+.ot-ed-piece:hover,
+.ot-ed-piece.is-mag-active,
+.ot-ed-dist-row:hover,
+.ot-ed-dist-row.is-mag-active {
+  border-color: rgba(0, 217, 255, 0.72) !important;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.84),
+    0 0 18px rgba(0, 91, 255, 0.18),
+    inset 0 0 0 1px rgba(53, 191, 234, 0.26) !important;
+}
+
+.ot-ed-piece:hover::before,
+.ot-ed-piece.is-mag-active::before,
+.ot-ed-spotlight:hover::before {
+  border-color: rgba(53, 191, 234, 0.34);
+}
+
+.ot-ed-piece:hover .ot-cert-c,
+.ot-ed-piece.is-mag-active .ot-cert-c,
+.ot-ed-spotlight:hover .ot-cert-c,
+.ot-ed-dist-row:hover .ot-cert-c {
+  border-color: #eaf6ff;
+  transform: scale(1.1);
+}
+
+.ot-ed-piece.is-selected {
+  border-color: var(--ot-cyan, #4bfff1) !important;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.84),
+    0 0 18px rgba(0, 217, 255, 0.18),
+    inset 0 0 0 1px rgba(75, 255, 241, 0.3) !important;
+}
+
+/* Dark Certificate Image Containers (Natural Original Certificate Colors Intact) */
+.ot-ed-spot-frame {
+  background: rgba(3, 8, 20, 0.94) !important;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(22, 119, 255, 0.22);
+  border-radius: 10px !important;
+}
+
+.ot-ed-piece-visual,
+.ot-ed-triptych-grid,
+.ot-ed-folio-strip {
+  position: relative;
+  background: rgba(4, 10, 22, 0.92) !important;
+  border-bottom: 1px solid rgba(22, 119, 255, 0.2);
+}
+
+.ot-ed-triptych-slot,
+.ot-ed-folio-item {
+  background: rgba(3, 8, 18, 0.96) !important;
+  border: 1px solid rgba(100, 116, 139, 0.24) !important;
+}
+
+.ot-ed-piece-visual img,
+.ot-ed-triptych-slot img,
+.ot-ed-folio-item img {
+  border: 1px solid rgba(100, 116, 139, 0.28);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  object-fit: contain !important;
+}
+
+#credentials .ot-ed-spot-plate-tag,
+#credentials .ot-ed-folio-cap {
+  color: var(--ot-muted, #9aaead);
+}
+
+/* Hover Veil: Minimal Bottom-Right Inspect Pill */
+.ot-ed-hover-veil {
+  background: transparent !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  padding: 12px !important;
+}
+
+.ot-ed-hover-pill {
+  background: rgba(2, 8, 23, 0.92) !important;
+  border-color: rgba(0, 217, 255, 0.48) !important;
+  color: var(--ot-cyan, #4bfff1) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* Portfolio Dark Typography & Button Contrast */
+#credentials .ot-ed-spot-issuer,
+#credentials .ot-ed-piece-num,
+#credentials .ot-ed-dist-issuer {
+  color: var(--ot-cyan, #4bfff1);
+}
+
+#credentials .ot-ed-spot-title,
+#credentials .ot-ed-piece-title,
+#credentials .ot-ed-dist-title {
+  color: var(--ot-text, #f5ffff);
+}
+
+#credentials .ot-ed-spot-date,
+#credentials .ot-ed-spot-desc,
+#credentials .ot-ed-spot-index,
+#credentials .ot-ed-piece-top,
+#credentials .ot-ed-piece-date {
+  color: var(--ot-muted, #9aaead);
+}
+
+#credentials .ot-ed-spot-index strong {
+  color: var(--ot-cyan, #4bfff1);
+}
+
+#credentials .ot-ed-circle-btn,
+#credentials .ot-ed-piece-open,
+#credentials .ot-ed-spot-thumb {
+  background: rgba(4, 11, 24, 0.88);
+  border-color: rgba(245, 255, 255, 0.16);
+  color: var(--ot-text, #f5ffff);
+}
+
+#credentials .ot-ed-circle-btn:hover,
+#credentials .ot-ed-piece-open:hover,
+#credentials .ot-ed-spot-thumb:hover,
+#credentials .ot-ed-spot-thumb.is-active {
+  border-color: var(--ot-cyan, #4bfff1);
+  color: var(--ot-cyan, #4bfff1);
+  background: rgba(0, 229, 212, 0.08);
+}
+
+#credentials .ot-ed-skill-chip {
+  background: rgba(0, 91, 255, 0.12);
+  border-color: rgba(0, 217, 255, 0.24);
+  color: var(--ot-text, #f5ffff);
+}
+
+#credentials .ot-ed-btn--primary {
+  background: var(--ot-text, #f5ffff);
+  border-color: var(--ot-text, #f5ffff);
+  color: #020817 !important;
+}
+
+#credentials .ot-ed-btn--primary:hover {
+  background: var(--ot-cyan, #4bfff1);
+  border-color: var(--ot-cyan, #4bfff1);
+  color: #020817 !important;
+}
+
+#credentials .ot-ed-btn--ghost {
+  background: rgba(4, 11, 24, 0.86);
+  border-color: rgba(245, 255, 255, 0.18);
+  color: var(--ot-text, #f5ffff) !important;
+}
+
+#credentials .ot-ed-btn--ghost:hover {
+  border-color: var(--ot-cyan, #4bfff1);
+  color: var(--ot-cyan, #4bfff1) !important;
+  background: rgba(0, 229, 212, 0.08);
+}
+
+/* Featured Certificate Spotlight Frame (Restrained Cyan Edge + Badge) */
+.ot-ed-spotlight {
+  border-color: rgba(53, 191, 234, 0.56) !important;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.8),
+    0 0 16px rgba(0, 91, 255, 0.14),
+    inset 0 0 0 1px rgba(53, 191, 234, 0.2) !important;
+  overflow: hidden;
+}
+
+.ot-ed-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 91, 255, 0.16);
+  border: 1px solid rgba(53, 191, 234, 0.44);
+  color: var(--ot-cyan, #4bfff1);
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ot-ed-featured-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ot-cyan, #4bfff1);
+  box-shadow: 0 0 6px rgba(0, 217, 255, 0.65);
+}
+
+/* Distinctions Cards */
+.ot-ed-dist-grid {
+  background: transparent !important;
+  border: none !important;
+  gap: 14px !important;
+  overflow: visible !important;
+}
+
+.ot-ed-dist-row {
+  padding: 18px 20px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+}
+
+/* Offscreen & Reduced Motion Guards */
+#credentials.is-cred-offscreen .ot-ed-piece,
+#credentials.is-cred-offscreen .ot-cert-edge-runner,
+body.is-tx-active .ot-ed-piece,
+body.is-tx-active .ot-cert-edge-runner {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-ed-piece,
+  .ot-cert-edge-runner {
+    animation: none !important;
+  }
+  .ot-ed-spotlight,
+  .ot-ed-piece,
+  .ot-ed-dist-row {
+    transition: none !important;
+  }
+}

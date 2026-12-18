@@ -1,0 +1,1037 @@
+/* ==========================================================================
+   AI LAB ADVANCED INTERACTIVE MODULES
+   Voice Intro · Architecture Explorer · Live GitHub · Code Lab · 3D Wall ·
+   Interactive Resume Tabs · AI Portfolio Assistant · Motion Utilities
+   ========================================================================== */
+
+/* Subtle Gradient Morphing Keyframes */
+@keyframes otLabGradientMorph {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes otVoiceBarPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   1. HERO OPTIONAL VOICE INTRODUCTION
+   ========================================================================== */
+.ot-voice-intro {
+  margin-top: 18px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(6, 17, 15, 0.88), rgba(2, 8, 7, 0.94));
+  border: 1px solid rgba(0, 229, 212, 0.24);
+  backdrop-filter: blur(10px);
+  max-width: 560px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(75, 255, 241, 0.1);
+}
+
+.ot-voice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ot-voice-play-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(75, 255, 241, 0.55);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(0, 229, 212, 0.22));
+  color: var(--ot-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ot-ease), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.ot-voice-play-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(0, 229, 212, 0.35);
+}
+
+.ot-voice-intro.is-playing .ot-voice-play-btn {
+  background: var(--ot-teal);
+  color: #020303;
+  box-shadow: 0 0 22px rgba(75, 255, 241, 0.48);
+}
+
+.ot-voice-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 112px;
+}
+
+.ot-voice-label {
+  font-family: var(--ot-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ot-cyan);
+}
+
+.ot-voice-status {
+  font-family: var(--ot-mono);
+  font-size: 0.64rem;
+  color: var(--ot-muted);
+}
+
+.ot-voice-wave-canvas {
+  flex: 1 1 130px;
+  height: 30px;
+  min-width: 110px;
+  display: block;
+}
+
+.ot-voice-caption-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 255, 255, 0.16);
+  background: transparent;
+  color: var(--ot-muted);
+  font-family: var(--ot-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.ot-voice-caption-btn:hover,
+.ot-voice-caption-btn.is-open {
+  border-color: var(--ot-cyan);
+  color: var(--ot-cyan);
+}
+
+.ot-voice-transcript {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 229, 212, 0.16);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ot-muted);
+}
+
+.ot-voice-transcript[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. SKILL CONSTELLATION EVIDENCE LINKER
+   ========================================================================== */
+.ot-skill-evidence-bar {
+  margin-top: 18px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(4, 13, 12, 0.86);
+  border: 1px solid rgba(0, 229, 212, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.ot-skill-evidence-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ot-muted);
+}
+
+.ot-skill-evidence-tag {
+  font-family: var(--ot-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #10b981;
+}
+
+.ot-skills-grid .ot-tech-chip {
+  position: relative;
+  z-index: 4;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+}
+
+.ot-skills-grid .ot-tech-chip:hover,
+.ot-skills-grid .ot-tech-chip.is-node-selected {
+  border-color: var(--ot-cyan);
+  background: rgba(0, 229, 212, 0.16);
+  color: var(--ot-text);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3. INTERACTIVE AI ENGINEERING LAB WORKSPACE (#ai-lab)
+   ========================================================================== */
+.ot-lab-workspace {
+  --lab-emerald: #10b981;
+  --lab-cyan: #00e5d4;
+  --lab-bright: #4bfff1;
+  --lab-card: rgba(5, 14, 13, 0.88);
+  --lab-border: rgba(0, 229, 212, 0.2);
+
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #020605 0%, #03110e 36%, #020708 68%, #041311 100%);
+  background-size: 220% 220%;
+  animation: otLabGradientMorph 18s ease infinite;
+  border-top: 1px solid rgba(0, 229, 212, 0.14);
+}
+
+.ot-lab-ws-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.ot-lab-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ot-lab-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 212, 0.26);
+  background: rgba(2, 10, 9, 0.82);
+  color: var(--ot-muted);
+  font-family: var(--ot-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.ot-lab-jump-pill:hover {
+  border-color: var(--lab-bright);
+  color: var(--lab-bright);
+  background: rgba(0, 229, 212, 0.1);
+}
+
+/* Lab Module Card Shell */
+.ot-lab-module {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(18px, 2.6vw, 28px);
+  border-radius: 20px;
+  background: rgba(5, 14, 13, 0.94);
+  border: 1px solid var(--lab-border);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(75, 255, 241, 0.1);
+  margin-bottom: 24px;
+}
+
+.ot-lab-module-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ot-lab-mod-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ot-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lab-bright);
+  margin-bottom: 4px;
+}
+
+.ot-lab-mod-title {
+  font-family: var(--ot-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+  font-weight: 600;
+  color: var(--ot-text);
+  margin: 0;
+}
+
+/* Architecture Explorer */
+.ot-arch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ot-arch-layout > * {
+  min-width: 0;
+}
+
+.ot-arch-stage {
+  position: relative;
+  border-radius: 14px;
+  padding: 18px;
+  background: radial-gradient(circle at 50% 45%, rgba(0, 229, 212, 0.07), #020807 78%);
+  border: 1px solid rgba(0, 229, 212, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ot-arch-svg {
+  width: 100%;
+  height: auto;
+  min-height: 155px;
+  display: block;
+}
+
+.ot-svg-draw-line {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  transition: stroke-dashoffset 1.2s var(--ot-ease);
+}
+
+.ot-arch-stage.is-drawn .ot-svg-draw-line,
+.ot-lab-module.is-in .ot-svg-draw-line {
+  stroke-dashoffset: 0;
+}
+
+.ot-arch-node-btn {
+  cursor: pointer;
+  transition: transform 0.22s var(--ot-ease);
+}
+
+.ot-arch-node-btn:hover rect {
+  stroke: #4bfff1;
+  fill: rgba(0, 229, 212, 0.16);
+}
+
+.ot-arch-node-btn.is-active rect {
+  stroke: #10b981;
+  stroke-width: 2;
+  fill: rgba(16, 185, 129, 0.2);
+}
+
+.ot-arch-inspector {
+  border-radius: 14px;
+  padding: 18px;
+  background: rgba(2, 9, 8, 0.9);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ot-arch-node-badge {
+  font-family: var(--ot-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lab-emerald);
+}
+
+.ot-arch-node-name {
+  font-family: var(--ot-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ot-text);
+  margin: 0;
+}
+
+.ot-arch-node-desc {
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--ot-muted);
+  margin: 0;
+}
+
+.ot-arch-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+}
+
+.ot-arch-metric-box {
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(0, 229, 212, 0.06);
+  border: 1px solid rgba(0, 229, 212, 0.18);
+}
+
+.ot-arch-metric-box strong {
+  display: block;
+  font-family: var(--ot-display);
+  font-size: 0.95rem;
+  color: var(--lab-bright);
+  line-height: 1.2;
+}
+
+.ot-arch-metric-box span {
+  font-family: var(--ot-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ot-muted);
+}
+
+/* 2-Column Split: Live GitHub + Code Playground */
+.ot-lab-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.ot-lab-two-col > * {
+  min-width: 0;
+}
+
+.ot-lab-two-col .ot-lab-module {
+  margin-bottom: 0;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Live GitHub Panel */
+.ot-gh-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  font-family: var(--ot-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ot-gh-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ot-gh-stat {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(2, 10, 9, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ot-gh-stat strong {
+  display: block;
+  font-family: var(--ot-display);
+  font-size: 1.2rem;
+  color: var(--lab-bright);
+  line-height: 1.15;
+}
+
+.ot-gh-stat span {
+  font-family: var(--ot-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ot-muted);
+}
+
+.ot-gh-lang-bar {
+  display: flex;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 8px;
+}
+
+.ot-gh-lang-seg {
+  height: 100%;
+  transition: width 0.6s var(--ot-ease);
+}
+
+.ot-gh-lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--ot-mono);
+  font-size: 0.6rem;
+  color: var(--ot-muted);
+  margin-bottom: 14px;
+}
+
+.ot-gh-lang-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.ot-gh-repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.ot-gh-repo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(2, 9, 8, 0.85);
+  border: 1px solid rgba(0, 229, 212, 0.16);
+  text-decoration: none;
+  color: var(--ot-text);
+  transition: border-color 0.25s ease, transform 0.25s var(--ot-ease);
+}
+
+.ot-gh-repo-item:hover {
+  border-color: var(--lab-bright);
+  transform: translateX(3px);
+}
+
+.ot-gh-repo-name {
+  font-family: var(--ot-mono);
+  font-size: 0.76rem;
+  color: var(--lab-bright);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ot-gh-repo-desc {
+  font-size: 0.76rem;
+  color: var(--ot-muted);
+  margin-top: 2px;
+  line-height: 1.38;
+}
+
+.ot-gh-repo-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ot-mono);
+  font-size: 0.6rem;
+  color: var(--ot-muted);
+  flex-shrink: 0;
+}
+
+.ot-gh-events {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--ot-mono);
+  font-size: 0.64rem;
+  color: var(--ot-muted);
+}
+
+/* Interactive Code Playground */
+.ot-pg-codebox {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 13px 15px;
+  background: #010505;
+  border: 1px solid rgba(0, 229, 212, 0.18);
+  font-family: var(--ot-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #c8f7f1;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 212, 0.32) #010505;
+}
+
+.ot-pg-codebox::-webkit-scrollbar {
+  height: 7px;
+}
+
+.ot-pg-codebox::-webkit-scrollbar-track {
+  background: #010505;
+}
+
+.ot-pg-codebox::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 212, 0.32);
+  border-radius: 999px;
+}
+
+.ot-pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(2, 10, 9, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.ot-pg-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 140px;
+}
+
+.ot-pg-control-group label {
+  font-family: var(--ot-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ot-muted);
+}
+
+.ot-pg-select,
+.ot-pg-range {
+  width: 100%;
+  accent-color: #00e5d4;
+}
+
+.ot-pg-select {
+  background: #03110f;
+  color: var(--ot-text);
+  border: 1px solid rgba(0, 229, 212, 0.28);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-family: var(--ot-mono);
+  font-size: 0.7rem;
+}
+
+.ot-pg-output {
+  margin-top: auto;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: rgba(16, 185, 129, 0.07);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  font-family: var(--ot-mono);
+  font-size: 0.68rem;
+  line-height: 1.55;
+  color: #d1fae5;
+}
+
+.ot-pg-canvas {
+  width: 100%;
+  height: 148px;
+  border-radius: 10px;
+  background: #010605;
+  border: 1px solid rgba(0, 229, 212, 0.2);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Interactive 3D Achievement Wall */
+.ot-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  perspective: 1100px;
+}
+
+.ot-wall-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 15px 16px;
+  background: linear-gradient(155deg, rgba(8, 20, 18, 0.92), rgba(2, 7, 7, 0.96));
+  border: 1px solid rgba(0, 229, 212, 0.22);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.25s var(--ot-ease);
+}
+
+.ot-wall-card:hover {
+  border-color: var(--lab-bright);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(0, 229, 212, 0.16);
+}
+
+.ot-wall-card.is-hidden {
+  display: none;
+}
+
+.ot-wall-cat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ot-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lab-emerald);
+}
+
+.ot-wall-title {
+  font-family: var(--ot-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ot-text);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.ot-wall-sub {
+  font-size: 0.76rem;
+  color: var(--ot-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.ot-wall-cta {
+  margin-top: auto;
+  font-family: var(--ot-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lab-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   4. UPGRADED INTERACTIVE RESUME VIEWER TABS
+   ========================================================================== */
+.ot-cv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ot-cv-panel[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   5. FLOATING AI PORTFOLIO ASSISTANT (#otAiAssistant)
+   ========================================================================== */
+.ot-ai-assistant {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9980;
+  font-family: var(--ot-sans);
+}
+
+.ot-ai-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border-radius: 999px;
+  border: 1px solid rgba(75, 255, 241, 0.55);
+  background: linear-gradient(135deg, rgba(4, 20, 18, 0.96), rgba(3, 12, 11, 0.96));
+  color: var(--ot-text);
+  font-family: var(--ot-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 24px rgba(0, 229, 212, 0.25);
+  cursor: pointer;
+  transition: transform 0.22s var(--ot-ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ot-ai-launcher:hover {
+  transform: translateY(-2px);
+  border-color: var(--ot-cyan);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85), 0 0 32px rgba(75, 255, 241, 0.35);
+}
+
+.ot-ai-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
+}
+
+.ot-ai-drawer {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  width: min(390px, calc(100vw - 28px));
+  max-height: min(560px, calc(100vh - 110px));
+  border-radius: 18px;
+  background: rgba(3, 10, 9, 0.96);
+  border: 1px solid rgba(0, 229, 212, 0.36);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88), 0 0 38px rgba(0, 229, 212, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ot-ease), transform 0.25s var(--ot-ease);
+}
+
+.ot-ai-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ot-ai-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: rgba(4, 16, 14, 0.95);
+  border-bottom: 1px solid rgba(0, 229, 212, 0.2);
+}
+
+.ot-ai-drawer-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.ot-ai-drawer-title strong {
+  font-family: var(--ot-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ot-cyan);
+}
+
+.ot-ai-drawer-title span {
+  font-size: 0.68rem;
+  color: var(--ot-muted);
+}
+
+.ot-ai-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: var(--ot-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ot-ai-close-btn:hover {
+  border-color: var(--ot-cyan);
+  color: var(--ot-cyan);
+}
+
+.ot-ai-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ot-ai-msg {
+  padding: 10px 13px;
+  border-radius: 13px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  max-width: 90%;
+}
+
+.ot-ai-msg--bot {
+  align-self: flex-start;
+  background: rgba(6, 20, 18, 0.92);
+  border: 1px solid rgba(0, 229, 212, 0.24);
+  color: var(--ot-text);
+}
+
+.ot-ai-msg--user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(0, 229, 212, 0.22));
+  border: 1px solid rgba(75, 255, 241, 0.42);
+  color: #f5ffff;
+}
+
+.ot-ai-msg-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ot-ai-action-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 212, 0.35);
+  background: rgba(0, 229, 212, 0.1);
+  color: var(--ot-cyan);
+  font-family: var(--ot-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ot-ai-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ot-ai-sugg-btn {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ot-muted);
+  font-family: var(--ot-mono);
+  font-size: 0.58rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.ot-ai-sugg-btn:hover {
+  border-color: var(--ot-cyan);
+  color: var(--ot-cyan);
+}
+
+.ot-ai-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(0, 229, 212, 0.18);
+  background: rgba(2, 7, 7, 0.96);
+}
+
+.ot-ai-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 212, 0.26);
+  background: rgba(5, 16, 15, 0.95);
+  color: var(--ot-text);
+  padding: 8px 13px;
+  font-size: 0.78rem;
+}
+
+.ot-ai-input:focus {
+  outline: none;
+  border-color: var(--ot-cyan);
+}
+
+.ot-ai-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ot-teal);
+  color: #020303;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE RULES
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+  .ot-arch-layout,
+  .ot-lab-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .ot-wall-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .ot-wall-grid,
+  .ot-gh-stats-row,
+  .ot-arch-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .ot-gh-repo-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ot-gh-events {
+    word-break: break-word;
+  }
+
+  .ot-frame-footer.ot-lab-footer {
+    padding-bottom: 78px;
+  }
+
+  .ot-ai-assistant {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-lab-workspace {
+    animation: none !important;
+  }
+
+  .ot-svg-draw-line {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
+
+html[data-perf-tier="low"] .ot-lab-workspace {
+  animation: none !important;
+  background-size: 100% 100%;
+}
+
+html[data-perf-tier="low"] .ot-svg-draw-line {
+  stroke-dashoffset: 0 !important;
+  transition: none !important;
+}

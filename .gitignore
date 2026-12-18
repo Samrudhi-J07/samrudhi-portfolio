@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+.vite/
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+.DS_Store
+Thumbs.db
