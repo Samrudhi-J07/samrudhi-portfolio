@@ -150,6 +150,10 @@ body.is-intro-locked {
 }
 
 /* Curtain Parting State */
+.intro-curtain-overlay.is-parting {
+  pointer-events: none;
+}
+
 .intro-curtain-overlay.is-parting .intro-curtain-panel--left {
   transform: translate3d(-104%, 0, 0);
 }

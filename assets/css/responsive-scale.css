@@ -122,8 +122,8 @@ body.ocean-portfolio {
 }
 
 #hero .ot-hero-grid {
-  grid-template-columns: minmax(0, 1.18fr) minmax(250px, 0.82fr);
-  gap: clamp(18px, 2.6vw, 42px);
+  grid-template-columns: minmax(0, 1.06fr) minmax(290px, 0.94fr);
+  gap: clamp(18px, 2.4vw, 38px);
   align-items: center;
 }
 
@@ -216,10 +216,11 @@ body.ocean-portfolio {
   width: 100%;
 }
 
-/* Portrait Column & Perimeter Labels Kept Strictly Inside Frame Bounds */
+/* Portrait Column & Perimeter Labels Positioned Mathematically Outside Card Edges */
 #hero .ot-profile-stage {
+  --card-half: clamp(104px, min(9.4vw, 17vh), 126px);
   gap: 10px;
-  padding: 6px clamp(26px, 3vw, 44px) 10px 10px;
+  padding: 6px clamp(74px, 6vw, 96px) 10px;
 }
 
 #hero .ot-profile-radar {
@@ -228,7 +229,7 @@ body.ocean-portfolio {
 }
 
 #hero .ot-profile-card-wrap {
-  width: clamp(216px, min(20vw, 35vh), 274px);
+  width: calc(var(--card-half) * 2);
 }
 
 #hero .ot-profile-card {
@@ -253,7 +254,7 @@ body.ocean-portfolio {
 }
 
 #hero .ot-holo-labels {
-  inset: -10px clamp(4px, 0.8vw, 12px);
+  inset: -6px 0;
 }
 
 #hero .ot-holo-label {
@@ -261,12 +262,15 @@ body.ocean-portfolio {
   padding: 3px 8px;
 }
 
-#hero .ot-holo-label--1 { top: 4%; left: 0; }
-#hero .ot-holo-label--2 { top: 14%; right: 0; }
-#hero .ot-holo-label--3 { top: 43%; left: -12px; }
-#hero .ot-holo-label--4 { top: 58%; right: -6px; }
-#hero .ot-holo-label--5 { bottom: 20%; left: 2px; }
-#hero .ot-holo-label--6 { bottom: 13%; right: 6px; }
+/* Left-side badges anchored cleanly >=10px outside card left edge */
+#hero .ot-holo-label--1 { top: 6%; left: auto; right: calc(50% + var(--card-half) + 10px); }
+#hero .ot-holo-label--3 { top: 44%; left: auto; right: calc(50% + var(--card-half) + 16px); }
+#hero .ot-holo-label--5 { bottom: 20%; left: auto; right: calc(50% + var(--card-half) + 10px); }
+
+/* Right-side badges anchored cleanly >=10px outside card right edge */
+#hero .ot-holo-label--2 { top: 14%; right: auto; left: calc(50% + var(--card-half) + 10px); }
+#hero .ot-holo-label--4 { top: 56%; right: auto; left: calc(50% + var(--card-half) + 14px); }
+#hero .ot-holo-label--6 { bottom: 13%; right: auto; left: calc(50% + var(--card-half) + 10px); }
 
 #hero .ot-availability-pill {
   font-size: 0.56rem;
@@ -330,8 +334,8 @@ body.ocean-portfolio {
   }
 }
 
-/* 7. Hide Perimeter Badges Below 1120px & Collapse Navbar Under 992px */
-@media screen and (max-width: 1120px) {
+/* 7. Hide Perimeter Badges Below 1180px & Collapse Navbar Under 992px */
+@media screen and (max-width: 1180px) {
   .ot-frame-shell {
     max-width: 94vw;
   }

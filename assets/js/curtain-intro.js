@@ -154,6 +154,7 @@
       overlay.classList.add("is-done");
       overlay.setAttribute("aria-hidden", "true");
       document.body.classList.remove("is-intro-locked");
+      window.dispatchEvent(new CustomEvent("ot:curtain-done"));
 
       if (typeof ScrollTrigger !== "undefined") {
         setTimeout(function () {
@@ -179,6 +180,7 @@
           // Brief data-stream acceleration as curtains part outward
           speedMult = immediate ? 3.2 : 2.6;
           overlay.classList.add("is-parting");
+          window.dispatchEvent(new CustomEvent("ot:curtain-parting"));
 
           var waitMs = REDUCED_MOTION ? 260 : immediate ? 580 : 1480;
           timers.push(setTimeout(cleanupAndRemove, waitMs));

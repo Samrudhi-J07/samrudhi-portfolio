@@ -1814,7 +1814,7 @@
         gsap.registerPlugin(ScrollTrigger);
       }
 
-      // Initial Letter-by-Letter Hero Reveal (Runs once on load)
+      // Hero reveal synced to curtain separation so letters/cards never render half-clipped behind curtain
       var heroHeadline = document.getElementById("otHeroHeadline");
       if (heroHeadline) {
         heroHeadline.querySelectorAll(".ot-split-line").forEach(function (line) {
@@ -1827,27 +1827,50 @@
             line.appendChild(span);
           }
         });
-
-        gsap.from("#otHeroHeadline .ot-char", {
-          y: 26,
-          opacity: 0,
-          rotateX: -36,
-          duration: 0.72,
-          stagger: 0.025,
-          ease: "power3.out",
-          clearProps: "transform"
-        });
       }
 
-      gsap.from(".ot-hero-reveal", {
-        y: 26,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        delay: 0.22,
-        ease: "power3.out",
-        clearProps: "transform"
-      });
+      var heroEntranceRan = false;
+      function runHeroEntrance() {
+        if (heroEntranceRan) return;
+        heroEntranceRan = true;
+
+        if (heroHeadline) {
+          gsap.fromTo(
+            "#otHeroHeadline .ot-char",
+            { y: 14, opacity: 0.25 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.52,
+              stagger: 0.016,
+              ease: "power2.out",
+              clearProps: "transform,opacity"
+            }
+          );
+        }
+
+        gsap.fromTo(
+          ".ot-hero-reveal",
+          { y: 16, opacity: 0.25 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            stagger: 0.06,
+            delay: 0.08,
+            ease: "power2.out",
+            clearProps: "transform,opacity"
+          }
+        );
+      }
+
+      var curtainEl = document.getElementById("introCurtain");
+      if (!curtainEl || curtainEl.classList.contains("is-done") || curtainEl.classList.contains("is-parting")) {
+        runHeroEntrance();
+      } else {
+        window.addEventListener("ot:curtain-parting", runHeroEntrance, { once: true });
+        window.addEventListener("ot:curtain-done", runHeroEntrance, { once: true });
+      }
 
       // Cinematic Section Mask / Depth Reveals
       if (typeof ScrollTrigger !== "undefined") {

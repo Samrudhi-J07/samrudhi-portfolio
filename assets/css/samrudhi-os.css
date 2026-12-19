@@ -1021,24 +1021,27 @@
 }
 
 .sos-id-stat {
-  padding: 10px 8px;
+  padding: 9px 4px;
   border-radius: 10px;
   background: rgba(2, 10, 28, 0.82);
   border: 1px solid rgba(0, 217, 255, 0.16);
   text-align: center;
+  min-width: 0;
 }
 
 .sos-id-stat strong {
   display: block;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--sos-cyan);
 }
 
 .sos-id-stat span {
+  display: block;
   font-family: var(--ot-mono, "IBM Plex Mono", monospace);
-  font-size: 0.62rem;
+  font-size: 0.56rem;
   color: var(--sos-muted);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .sos-id-actions {
