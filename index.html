@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="assets/css/exp-skills-bridge.css" />
     <link rel="stylesheet" href="assets/css/hero-profile-holo.css" />
     <link rel="stylesheet" href="assets/css/cert-holo-frames.css" />
-    <link rel="stylesheet" href="assets/css/curtain-intro.css?v=7" />
+    <link rel="stylesheet" href="assets/css/curtain-intro.css?v=9" />
     <link rel="stylesheet" href="assets/css/skills-star-map.css" />
     <link rel="stylesheet" href="assets/css/ai-universe-bg.css" />
     <link rel="stylesheet" href="assets/css/navbar-animate.css" />
@@ -65,8 +65,10 @@
       <div class="intro-curtain-panel intro-curtain-panel--right" aria-hidden="true"></div>
       <div class="intro-curtain-seam" aria-hidden="true"></div>
 
-      <!-- Vertical Cyan / Teal Luminous Data Streams Canvas -->
+      <!-- Vertical Cyan / Teal Luminous Data Streams, Light Beams & Particles Canvas -->
       <canvas class="intro-data-canvas" id="introDataCanvas" aria-hidden="true"></canvas>
+      <!-- Mouse-Following Ambient Teal Glow (Desktop Only) -->
+      <div class="intro-mouse-glow" id="introMouseGlow" aria-hidden="true"></div>
 
       <!-- Editorial Top HUD Bar -->
       <div class="intro-topbar">
@@ -77,7 +79,7 @@
         </span>
       </div>
 
-      <!-- Editorial Centerpiece: Overlapping Monochrome Visual + Oversized Typography -->
+      <!-- Editorial Centerpiece: Monochrome Visual + Editorial Typography -->
       <div class="intro-curtain-content">
         <div class="intro-portrait-stage" id="introPortraitStage">
           <!-- Four minimal floating technical labels around portrait -->
@@ -88,17 +90,21 @@
             <span class="intro-pt-label intro-pt-label--4">Data Science</span>
           </div>
 
-          <div class="intro-visual-frame" id="introVisualFrame">
-            <img
-              src="assets/images/thumbs/samrudhi-portrait.webp"
-              alt="Samrudhi Jadhav monochrome editorial portrait"
-              class="intro-visual-img"
-            />
-            <div class="intro-visual-sweep" aria-hidden="true"></div>
+          <div class="intro-portrait-float">
+            <div class="intro-visual-frame" id="introVisualFrame">
+              <img
+                src="assets/images/thumbs/samrudhi-portrait.webp"
+                alt="Samrudhi Jadhav monochrome editorial portrait"
+                class="intro-visual-img"
+              />
+              <div class="intro-visual-sweep" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
 
-        <div class="intro-kicker">ENGINEERING PHILOSOPHY // 2026</div>
+        <div class="intro-kicker">
+          ENGINEERING PHILOSOPHY // <span class="intro-year-highlight">2027</span>
+        </div>
 
         <h1 class="intro-headline" aria-label="Beyond the Algorithm">
           <span class="intro-clip-row">
@@ -118,12 +124,8 @@
         </p>
 
         <div class="intro-signature-wrap">
-          <div class="intro-tagline">
-            <span>BUILD</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>ANALYZE</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>INNOVATE</span>
+          <div class="intro-tagline" aria-label="Build, Analyze, Innovate">
+            <span class="intro-tag-char" style="--ti: 0">B</span><span class="intro-tag-char" style="--ti: 1">U</span><span class="intro-tag-char" style="--ti: 2">I</span><span class="intro-tag-char" style="--ti: 3">L</span><span class="intro-tag-char" style="--ti: 4">D</span><span class="intro-tag-char intro-tag-gap" style="--ti: 5" aria-hidden="true">&middot;</span><span class="intro-tag-char" style="--ti: 6">A</span><span class="intro-tag-char" style="--ti: 7">N</span><span class="intro-tag-char" style="--ti: 8">A</span><span class="intro-tag-char" style="--ti: 9">L</span><span class="intro-tag-char" style="--ti: 10">Y</span><span class="intro-tag-char" style="--ti: 11">Z</span><span class="intro-tag-char" style="--ti: 12">E</span><span class="intro-tag-char intro-tag-gap" style="--ti: 13" aria-hidden="true">&middot;</span><span class="intro-tag-char" style="--ti: 14">I</span><span class="intro-tag-char" style="--ti: 15">N</span><span class="intro-tag-char" style="--ti: 16">N</span><span class="intro-tag-char" style="--ti: 17">O</span><span class="intro-tag-char" style="--ti: 18">V</span><span class="intro-tag-char" style="--ti: 19">A</span><span class="intro-tag-char" style="--ti: 20">T</span><span class="intro-tag-char" style="--ti: 21">E</span>
           </div>
           <div class="intro-subtagline">Turning ideas into intelligent solutions.</div>
         </div>
@@ -2465,7 +2467,7 @@
     <script src="assets/js/ai-universe-bg.js?v=3" defer></script>
     <script src="assets/js/navbar-animate.js" defer></script>
     <script src="assets/js/ocean-teal-portfolio.js?v=2" defer></script>
-    <script src="assets/js/curtain-intro.js?v=7" defer></script>
+    <script src="assets/js/curtain-intro.js?v=8" defer></script>
     <script src="assets/js/skills-star-map.js" defer></script>
     <script src="assets/js/ai-lab-modules.js" defer></script>
     <script src="assets/js/transitions-cube.js" defer></script>
