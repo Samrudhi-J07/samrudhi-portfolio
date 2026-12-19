@@ -104,24 +104,24 @@
       if (isMobile || tier === "mid" || tier === "low") {
         return {
           disabled: false,
-          stars: tier === "low" ? 36 : 72,
-          particles: tier === "low" ? 12 : 22,
-          shapes: tier === "low" ? 2 : 4,
-          clusterCount: tier === "low" ? 3 : 4,
-          nodeScale: tier === "low" ? 0.65 : 0.85,
+          stars: tier === "low" ? 20 : 28,
+          particles: tier === "low" ? 6 : 8,
+          shapes: 1,
+          clusterCount: 2,
+          nodeScale: 0.72,
           auroras: 1,
-          fpsMs: tier === "low" ? 38 : 30
+          fpsMs: tier === "low" ? 38 : 32
         };
       }
       return {
         disabled: false,
-        stars: 118,
-        particles: 30,
-        shapes: 6,
-        clusterCount: 5,
-        nodeScale: 1,
+        stars: 42,
+        particles: 12,
+        shapes: 2,
+        clusterCount: 2,
+        nodeScale: 0.85,
         auroras: 2,
-        fpsMs: 28
+        fpsMs: 30
       };
     }
 
@@ -237,7 +237,7 @@
         links: links,
         rotY: Math.random() * Math.PI * 2,
         rotX: 0.28 + Math.random() * 0.22,
-        speedY: (cxNorm < 0.5 ? 1 : -1) * 0.0042,
+        speedY: (cxNorm < 0.5 ? 1 : -1) * 0.0022,
         depth: depth,
         parallax: parallax
       };
@@ -255,94 +255,70 @@
       if (cfg.disabled || width <= 0 || height <= 0) return;
 
       var i;
-      // 1. Twinkling stars
+      // 1. Subtle Twinkling stars
       for (i = 0; i < cfg.stars; i++) {
-        var starDepth = 0.25 + Math.random() * 0.65;
+        var starDepth = 0.25 + Math.random() * 0.55;
         stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.038 * starDepth,
-          vy: (-0.012 - Math.random() * 0.022) * starDepth,
-          r: 0.55 + Math.random() * 1.15,
+          vx: (Math.random() - 0.5) * 0.022 * starDepth,
+          vy: (-0.008 - Math.random() * 0.014) * starDepth,
+          r: 0.5 + Math.random() * 0.75,
           depth: starDepth,
-          baseAlpha: 0.16 + Math.random() * 0.34,
+          baseAlpha: 0.09 + Math.random() * 0.16,
           phase: Math.random() * Math.PI * 2,
-          twinkleSpeed: 0.0012 + Math.random() * 0.0022,
+          twinkleSpeed: 0.0008 + Math.random() * 0.0014,
           color: STAR_COLORS[i % STAR_COLORS.length]
         });
       }
 
-      // 2. Floating cyan & teal depth particles
+      // 2. Subtle floating cyan & teal depth particles
       for (i = 0; i < cfg.particles; i++) {
-        var pDepth = 0.35 + Math.random() * 0.65;
+        var pDepth = 0.35 + Math.random() * 0.55;
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.26 * pDepth,
-          vy: (-0.07 - Math.random() * 0.19) * pDepth,
-          r: 0.9 + pDepth * 1.45,
+          vx: (Math.random() - 0.5) * 0.14 * pDepth,
+          vy: (-0.04 - Math.random() * 0.1) * pDepth,
+          r: 0.75 + pDepth * 0.85,
           depth: pDepth,
-          alpha: 0.18 + pDepth * 0.3,
+          alpha: 0.1 + pDepth * 0.14,
           isTeal: i % 3 === 0
         });
       }
 
-      // 3. Sparse floating geometric rings & wireframe cubes
+      // 3. Minimal sparse geometric accents (strictly outer margins)
       var shapeZones = [
-        { x: 0.08, y: 0.34, kind: "ring" },
-        { x: 0.92, y: 0.48, kind: "cube" },
-        { x: 0.87, y: 0.82, kind: "ring" },
-        { x: 0.12, y: 0.68, kind: "cube" },
-        { x: 0.72, y: 0.14, kind: "ring" },
-        { x: 0.28, y: 0.89, kind: "cube" }
+        { x: 0.06, y: 0.62, kind: "ring" },
+        { x: 0.94, y: 0.42, kind: "cube" }
       ];
       for (i = 0; i < cfg.shapes; i++) {
         var zone = shapeZones[i % shapeZones.length];
-        var sDepth = 0.42 + (i % 3) * 0.24;
+        var sDepth = 0.42 + (i % 2) * 0.2;
         shapes.push({
           kind: zone.kind,
           bx: width * zone.x,
           by: height * zone.y,
-          size: (zone.kind === "ring" ? 16 : 12) + (i % 3) * 6,
+          size: (zone.kind === "ring" ? 13 : 10) + (i % 2) * 4,
           depth: sDepth,
           rot: Math.random() * Math.PI * 2,
-          rotSpeed: (i % 2 === 0 ? 1 : -1) * (0.002 + Math.random() * 0.0025),
+          rotSpeed: (i % 2 === 0 ? 1 : -1) * 0.0014,
           floatPhase: Math.random() * Math.PI * 2,
-          alpha: 0.075 + sDepth * 0.06
+          alpha: 0.045 + sDepth * 0.035
         });
       }
 
-      // 4. 5 Peripheral Network Clusters (Upper, Lower, Left, Right — central hero uncluttered)
+      // 4. One Left + One Right Subtle Outer Neural Network Cluster (Central hero 100% clear)
       var clusterSpecs = [
-        // Upper-Left (crisp foreground cluster)
         {
-          cx: 0.12, cy: 0.2, rxScale: 0.145, ryScale: 0.135, linkRatio: 0.145,
-          depth: 0.9, parallax: 18, blurred: false, baseNodes: 10,
-          initAngle: 0.25, rotSpeed: 0.00055
+          cx: 0.088, cy: 0.36, rxScale: 0.095, ryScale: 0.105, linkRatio: 0.105,
+          depth: 0.82, parallax: 10, blurred: false, baseNodes: 8,
+          initAngle: 0.25, rotSpeed: 0.00028
         },
-        // Upper-Right (crisp foreground cluster)
         {
-          cx: 0.88, cy: 0.26, rxScale: 0.14, ryScale: 0.15, linkRatio: 0.148,
-          depth: 0.96, parallax: 22, blurred: false, baseNodes: 11,
-          initAngle: 1.2, rotSpeed: -0.00048
-        },
-        // Lower-Left (mid depth cluster)
-        {
-          cx: 0.14, cy: 0.78, rxScale: 0.14, ryScale: 0.13, linkRatio: 0.142,
-          depth: 0.78, parallax: 14, blurred: false, baseNodes: 10,
-          initAngle: 2.1, rotSpeed: 0.00042
-        },
-        // Lower-Right (mid-near cluster)
-        {
-          cx: 0.85, cy: 0.77, rxScale: 0.14, ryScale: 0.135, linkRatio: 0.142,
-          depth: 0.85, parallax: 16, blurred: false, baseNodes: 10,
-          initAngle: 0.8, rotSpeed: -0.0005
-        },
-        // Upper-Margin Distant (subtle soft-depth AI network ridge along top margin)
-        {
-          cx: 0.51, cy: 0.095, rxScale: 0.16, ryScale: 0.075, linkRatio: 0.135,
-          depth: 0.56, parallax: 9, blurred: true, baseNodes: 8,
-          initAngle: 0.4, rotSpeed: 0.00032
+          cx: 0.912, cy: 0.64, rxScale: 0.095, ryScale: 0.105, linkRatio: 0.105,
+          depth: 0.86, parallax: 12, blurred: false, baseNodes: 8,
+          initAngle: 1.2, rotSpeed: -0.00026
         }
       ];
 
@@ -350,47 +326,53 @@
         clusters.push(buildCluster(clusterSpecs[i], cfg.nodeScale, width, height));
       }
 
-      // 5. 3D Holographic Neural Spheres / Data Globes in outer left & right gutters (Desktop)
-      if (width >= 1180) {
-        var leftGlobeR = Math.min(72, Math.max(52, (width - 980) * 0.22));
-        var rightGlobeR = Math.min(68, Math.max(48, (width - 980) * 0.2));
-        wireGlobes.push(buildWireGlobe(0.088, 0.50, leftGlobeR, 34, 0.92, 18));
-        wireGlobes.push(buildWireGlobe(0.912, 0.68, rightGlobeR, 36, 0.96, 22));
+      // 5. Subtle 3D Neural Wireframe Accents integrated inside the Left & Right Networks (Wide Desktop Only)
+      if (width >= 1240) {
+        var globeR = Math.min(44, Math.max(32, (width - 980) * 0.12));
+        wireGlobes.push(buildWireGlobe(0.088, 0.36, globeR, 22, 0.82, 10));
+        wireGlobes.push(buildWireGlobe(0.912, 0.64, globeR, 24, 0.86, 12));
       }
 
-      // 6. Floating Sparse Monospace AI / ML / SQL Code Snippets in outer gutters
-      var snippetCount = width >= 1180 ? 8 : width >= 768 ? 3 : 0;
-      for (i = 0; i < snippetCount; i++) {
-        var leftSide = i % 2 === 0;
-        var zoneX = leftSide
-          ? width * (0.012 + Math.random() * 0.04)
-          : Math.max(width - 240, width * 0.845) + Math.random() * 24;
-        var entry = CODE_POOL[i % CODE_POOL.length];
-        var snDepth = 0.55 + Math.random() * 0.4;
-        bgSnippets.push({
-          text: entry.text,
-          tone: entry.tone,
-          x: zoneX,
-          y: Math.random() * height,
-          vy: (-0.2 - Math.random() * 0.16) * snDepth,
-          vx: (leftSide ? 0.03 : -0.03) * (0.5 + Math.random()),
-          alpha: 0.24 + Math.random() * 0.14,
-          size: width >= 1480 ? 10 : 9,
-          depth: snDepth,
-          phase: Math.random() * Math.PI * 2
-        });
+      // 6. Strictly 3 Sparse Low-Opacity Code Snippets in Outer Margins
+      var sparseSnippets = [
+        { text: "model.fit(X_train, y_train)", left: true, xFrac: 0.015, yFrac: 0.22 },
+        { text: "NEURAL_NETWORK.initialize()", left: false, xFrac: 0.855, yFrac: 0.48 },
+        { text: "SELECT * FROM dataset;", left: true, xFrac: 0.018, yFrac: 0.66 }
+      ];
+      if (width >= 1240) {
+        for (i = 0; i < sparseSnippets.length; i++) {
+          var sp = sparseSnippets[i];
+          var shellHalf = Math.min(980, width * 0.72) * 0.5;
+          var shellRight = width * 0.5 + shellHalf;
+          var gutterLeftMax = Math.max(16, width * 0.5 - shellHalf - 165);
+          var zoneX = sp.left
+            ? Math.min(gutterLeftMax, width * sp.xFrac)
+            : Math.max(shellRight + 14, Math.min(width - 168, width * sp.xFrac));
+          bgSnippets.push({
+            text: sp.text,
+            tone: i === 2 ? "74, 222, 128" : "75, 255, 241",
+            x: zoneX,
+            y: height * sp.yFrac,
+            vy: -0.075 - i * 0.012,
+            vx: (sp.left ? 0.012 : -0.012),
+            alpha: 0.11 + (i % 2) * 0.025,
+            size: 9,
+            depth: 0.6,
+            phase: i * 1.9
+          });
+        }
       }
 
-      // 7. Subtle Moving Teal / Cyan Light Streaks
-      var streakCount = width >= 1180 ? 8 : 4;
+      // 7. 3 Ultra-Soft Slow Teal Light Streaks
+      var streakCount = width >= 1180 ? 3 : 2;
       for (i = 0; i < streakCount; i++) {
         lightStreaks.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          len: 36 + Math.random() * 68,
-          vx: (Math.random() > 0.5 ? 1 : -1) * (0.28 + Math.random() * 0.42),
-          vy: -0.08 - Math.random() * 0.16,
-          alpha: 0.12 + Math.random() * 0.16
+          len: 28 + Math.random() * 34,
+          vx: (i % 2 === 0 ? 1 : -1) * (0.14 + Math.random() * 0.14),
+          vy: -0.04 - Math.random() * 0.06,
+          alpha: 0.055 + Math.random() * 0.04
         });
       }
     }
@@ -419,7 +401,7 @@
         for (i = 0; i < shapes.length; i++) { shapes[i].bx *= sx; shapes[i].by *= sy; }
         for (i = 0; i < bgSnippets.length; i++) { bgSnippets[i].x *= sx; bgSnippets[i].y *= sy; }
         for (i = 0; i < lightStreaks.length; i++) { lightStreaks[i].x *= sx; lightStreaks[i].y *= sy; }
-        if ((width >= 1180 && wireGlobes.length === 0) || (width < 1180 && wireGlobes.length > 0)) {
+        if ((width >= 1240 && wireGlobes.length === 0) || (width < 1240 && wireGlobes.length > 0)) {
           seedScene();
         }
         for (i = 0; i < clusters.length; i++) {
@@ -555,45 +537,39 @@
           });
         }
 
-        // Outer soft halo & orbital equator ring
-        var gHalo = ctx.createRadialGradient(cx, cy, g.radius * 0.1, cx, cy, g.radius * 1.65);
-        gHalo.addColorStop(0, "rgba(0, 229, 212, 0.22)");
-        gHalo.addColorStop(0.55, "rgba(0, 127, 120, 0.1)");
+        // Soft outer halo (~45% reduced intensity for calm minimal luxury)
+        var gHalo = ctx.createRadialGradient(cx, cy, g.radius * 0.1, cx, cy, g.radius * 1.4);
+        gHalo.addColorStop(0, "rgba(0, 229, 212, 0.085)");
+        gHalo.addColorStop(0.55, "rgba(0, 127, 120, 0.035)");
         gHalo.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = gHalo;
         ctx.beginPath();
-        ctx.arc(cx, cy, g.radius * 1.65, 0, Math.PI * 2);
+        ctx.arc(cx, cy, g.radius * 1.4, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = "rgba(75, 255, 241, 0.26)";
-        ctx.lineWidth = 0.9;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, g.radius * 1.22, g.radius * 0.36, -0.22, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Crisp neural wireframe edges
-        ctx.lineWidth = 0.95;
+        // Delicate neural wireframe edges
+        ctx.lineWidth = 0.68;
         for (i = 0; i < g.links.length; i++) {
           var lk = g.links[i];
           var pa = proj[lk[0]];
           var pb = proj[lk[1]];
           var avgFront = (pa.front + pb.front) * 0.5;
-          ctx.strokeStyle = "rgba(75, 255, 241, " + (0.22 + avgFront * 0.44).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(75, 255, 241, " + (0.09 + avgFront * 0.2).toFixed(3) + ")";
           ctx.beginPath();
           ctx.moveTo(pa.x, pa.y);
           ctx.lineTo(pb.x, pb.y);
           ctx.stroke();
         }
 
-        // Glowing surface nodes
+        // Restrained glowing surface nodes
         for (i = 0; i < proj.length; i++) {
           var nd = proj[i];
-          var alpha = 0.38 + nd.front * 0.6;
-          ctx.fillStyle = nd.front > 0.55
+          var alpha = 0.18 + nd.front * 0.34;
+          ctx.fillStyle = nd.front > 0.6
             ? "rgba(234, 246, 255, " + alpha.toFixed(3) + ")"
-            : "rgba(0, 229, 212, " + (alpha * 0.9).toFixed(3) + ")";
+            : "rgba(0, 229, 212, " + (alpha * 0.85).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.arc(nd.x, nd.y, 1.5 + nd.front * 1.6, 0, Math.PI * 2);
+          ctx.arc(nd.x, nd.y, 1.05 + nd.front * 1.05, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -609,17 +585,12 @@
         sn.x += sn.vx * dt;
         if (sn.y < -28) {
           sn.y = height + 24;
-          sn.x = i % 2 === 0
-            ? width * (0.012 + Math.random() * 0.04)
-            : Math.max(width - 240, width * 0.845) + Math.random() * 24;
         }
-        var sx = sn.x + pxNorm * sn.depth * 14;
-        var sy = sn.y + pyNorm * sn.depth * 12;
-        var cursorVisible = Math.sin(now * 0.0055 + sn.phase) > 0;
-        var label = cursorVisible ? sn.text + " _" : sn.text;
+        var sx = sn.x + pxNorm * sn.depth * 10;
+        var sy = sn.y + pyNorm * sn.depth * 8;
         ctx.font = "400 " + sn.size + "px \"IBM Plex Mono\", monospace";
         ctx.fillStyle = "rgba(" + sn.tone + ", " + sn.alpha.toFixed(3) + ")";
-        ctx.fillText(label, sx, sy);
+        ctx.fillText(sn.text, sx, sy);
       }
       ctx.restore();
     }
@@ -700,18 +671,18 @@
             nd.illumination = Math.max(0, nd.illumination - 0.015 * dt);
           }
 
-          // Cursor proximity ignition & subtle magnetic filament draw
+          // Subtle cursor proximity ignition (soft, zero jarring filaments)
           if (pointer.active && !IS_TOUCH) {
             var cdx = lerpPointer.x - nd.x;
             var cdy = lerpPointer.y - nd.y;
             var cd2 = cdx * cdx + cdy * cdy;
-            if (cd2 < 34225) { // ~185px proximity radius
+            if (cd2 < 22500) { // 150px soft cursor radius
               var cDist = Math.sqrt(cd2);
-              var cProx = 1 - cDist / 185;
-              nd.illumination = Math.max(nd.illumination, cProx * 0.92);
-              if (cDist > 16) {
-                ctx.strokeStyle = "rgba(75, 255, 241, " + (cProx * 0.2).toFixed(3) + ")";
-                ctx.lineWidth = 0.7;
+              var cProx = 1 - cDist / 150;
+              nd.illumination = Math.max(nd.illumination, cProx * 0.52);
+              if (cDist > 18) {
+                ctx.strokeStyle = "rgba(75, 255, 241, " + (cProx * 0.09).toFixed(3) + ")";
+                ctx.lineWidth = 0.55;
                 ctx.beginPath();
                 ctx.moveTo(nd.x, nd.y);
                 ctx.lineTo(lerpPointer.x, lerpPointer.y);
@@ -766,17 +737,17 @@
             }
             cl.edgeStates[key] = cur;
 
-            var baseLineAlpha = (cl.blurred ? 0.14 : 0.28) * cur;
-            var illumBoost = Math.max(nodes[i].illumination, nodes[j].illumination) * 0.18;
-            var finalAlpha = Math.min(0.46, baseLineAlpha + illumBoost);
+            var baseLineAlpha = (cl.blurred ? 0.08 : 0.16) * cur;
+            var illumBoost = Math.max(nodes[i].illumination, nodes[j].illumination) * 0.1;
+            var finalAlpha = Math.min(0.26, baseLineAlpha + illumBoost);
 
             edgeList.push({ a: i, b: j, alpha: finalAlpha, isTeal: (i + j) % 2 === 1 });
           }
         }
         cl.activeEdges = edgeList;
 
-        // 3. Draw dynamic graph lines
-        ctx.lineWidth = cl.blurred ? 0.68 : 0.92;
+        // 3. Draw delicate graph lines (~40% softer opacity)
+        ctx.lineWidth = cl.blurred ? 0.58 : 0.72;
         for (var e = 0; e < edgeList.length; e++) {
           var ed = edgeList[e];
           var na = nodes[ed.a];
@@ -836,41 +807,35 @@
           ctx.fill();
         }
 
-        // 5. Draw glowing nodes + tiny hexagonal connection points
+        // 5. Draw subtle glowing nodes (~40% softer brightness)
         for (i = 0; i < nCount; i++) {
           nd = nodes[i];
-          var pulse = 0.72 + 0.28 * Math.sin(now * nd.pulseSpeed + nd.pulsePhase);
-          var nAlpha = Math.min(0.95, nd.baseAlpha * pulse + nd.illumination * 0.38);
-          var glowRadius = nd.r * (cl.blurred ? 4.4 : 3.2) + nd.illumination * 4.5;
+          var pulse = 0.78 + 0.22 * Math.sin(now * nd.pulseSpeed + nd.pulsePhase);
+          var nAlpha = Math.min(0.58, (nd.baseAlpha * 0.62) * pulse + nd.illumination * 0.22);
+          var glowRadius = nd.r * (cl.blurred ? 3.2 : 2.3) + nd.illumination * 2.5;
 
-          // Soft outer cyan/teal glow
           ctx.fillStyle = nd.isTeal
-            ? "rgba(0, 229, 212, " + (nAlpha * (cl.blurred ? 0.16 : 0.26)).toFixed(3) + ")"
-            : "rgba(75, 255, 241, " + (nAlpha * (cl.blurred ? 0.18 : 0.28)).toFixed(3) + ")";
+            ? "rgba(0, 229, 212, " + (nAlpha * 0.15).toFixed(3) + ")"
+            : "rgba(75, 255, 241, " + (nAlpha * 0.16).toFixed(3) + ")";
           ctx.beginPath();
           ctx.arc(nd.x, nd.y, glowRadius, 0, Math.PI * 2);
           ctx.fill();
 
           if (nd.isHex) {
-            // Tiny hexagonal AI connection node
-            ctx.strokeStyle = "rgba(75, 255, 241, " + Math.min(0.88, nAlpha).toFixed(3) + ")";
-            ctx.lineWidth = 1.05;
-            drawHexagon(nd.x, nd.y, nd.r + 1.45);
+            ctx.strokeStyle = "rgba(75, 255, 241, " + Math.min(0.54, nAlpha).toFixed(3) + ")";
+            ctx.lineWidth = 0.85;
+            drawHexagon(nd.x, nd.y, nd.r + 1.1);
             ctx.stroke();
 
-            ctx.fillStyle = nd.illumination > 0.45
-              ? "rgba(245, 255, 255, " + Math.min(0.95, nAlpha).toFixed(3) + ")"
-              : "rgba(0, 229, 212, " + (nAlpha * 0.85).toFixed(3) + ")";
-            drawHexagon(nd.x, nd.y, nd.r * 0.78);
+            ctx.fillStyle = "rgba(0, 229, 212, " + (nAlpha * 0.68).toFixed(3) + ")";
+            drawHexagon(nd.x, nd.y, nd.r * 0.68);
             ctx.fill();
           } else {
-            ctx.fillStyle = nd.illumination > 0.45
-              ? "rgba(245, 255, 255, " + Math.min(0.92, nAlpha).toFixed(3) + ")"
-              : nd.isTeal
-                ? "rgba(0, 229, 212, " + nAlpha.toFixed(3) + ")"
-                : "rgba(75, 255, 241, " + nAlpha.toFixed(3) + ")";
+            ctx.fillStyle = nd.isTeal
+              ? "rgba(0, 229, 212, " + nAlpha.toFixed(3) + ")"
+              : "rgba(75, 255, 241, " + nAlpha.toFixed(3) + ")";
             ctx.beginPath();
-            ctx.arc(nd.x, nd.y, nd.r, 0, Math.PI * 2);
+            ctx.arc(nd.x, nd.y, nd.r * 0.85, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -916,7 +881,7 @@
         }
 
         if (pointer.active) {
-          var auraRadius = 210;
+          var auraRadius = 175;
           var aura = ctx.createRadialGradient(
             lerpPointer.x,
             lerpPointer.y,
@@ -925,8 +890,8 @@
             lerpPointer.y,
             auraRadius
           );
-          aura.addColorStop(0, "rgba(0, 229, 212, 0.05)");
-          aura.addColorStop(0.42, "rgba(56, 189, 248, 0.022)");
+          aura.addColorStop(0, "rgba(0, 229, 212, 0.025)");
+          aura.addColorStop(0.45, "rgba(56, 189, 248, 0.01)");
           aura.addColorStop(1, "rgba(0, 0, 0, 0)");
           ctx.fillStyle = aura;
           ctx.beginPath();
