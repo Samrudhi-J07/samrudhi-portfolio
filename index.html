@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="assets/css/main.css" />
 
     <!-- Ocean Teal / Black / Cyan Portfolio System -->
-    <link rel="stylesheet" href="assets/css/ocean-teal-portfolio.css" />
+    <link rel="stylesheet" href="assets/css/ocean-teal-portfolio.css?v=2" />
     <link rel="stylesheet" href="assets/css/ai-lab-modules.css" />
     <link rel="stylesheet" href="assets/css/transitions-cube.css" />
     <link rel="stylesheet" href="assets/css/samrudhi-os.css?v=2" />
@@ -1714,13 +1714,23 @@
             <!-- Header Row + Holographic AI Orb + Terminal Typing Strip -->
             <div class="ot-lab-top-row ot-lab-reveal">
               <div class="ot-lab-header-copy">
-                <div class="ot-eyebrow">
-                  <span class="ot-eyebrow-dot"></span>
-                  <span>06 // Neural Comm Interface</span>
+                <div class="ot-lab-eyebrow-row">
+                  <div class="ot-eyebrow">
+                    <span class="ot-eyebrow-dot"></span>
+                    <span>06 // Neural Comm Interface</span>
+                  </div>
+
+                  <div class="ot-lab-avail-pill" aria-live="polite">
+                    <span class="ot-lab-avail-dot" aria-hidden="true"></span>
+                    <span class="ot-lab-avail-label">OPEN TO OPPORTUNITIES</span>
+                    <span class="ot-lab-avail-sep" aria-hidden="true">&middot;</span>
+                    <span class="ot-lab-avail-rotator" id="otAvailRotateText">AI/ML Engineering Roles</span>
+                  </div>
                 </div>
 
                 <h2 class="ot-contact-headline">
-                  LET&rsquo;S BUILD <span>INTELLIGENT SYSTEMS.</span>
+                  <em class="ot-contact-head-word" style="--hw: 0;">LET&rsquo;S BUILD</em>
+                  <span class="ot-contact-head-word" style="--hw: 1;">INTELLIGENT SYSTEMS.</span>
                 </h2>
 
                 <!-- Terminal Typing Strip -->
@@ -1751,7 +1761,7 @@
                   Generative AI collaborations.
                 </p>
 
-                <!-- Copy Email Pill -->
+                <!-- Copy Email Pill + Location / Response + Social Connections -->
                 <div class="ot-lab-email-card">
                   <div class="ot-lab-email-meta">
                     <span class="ot-lab-pulse-dot" aria-hidden="true"></span>
@@ -1769,8 +1779,50 @@
                       <span class="ot-lab-email-addr">samrudhi.jadhav071023@gmail.com</span>
                     </button>
                     <span class="ot-lab-copied-badge" id="otEmailCopiedBadge" role="status" aria-live="polite">
-                      <i class="ph-bold ph-check"></i> Email copied!
+                      <i class="ph-bold ph-check"></i> Copied to clipboard!
                     </span>
+                  </div>
+
+                  <div class="ot-lab-telemetry-meta">
+                    <span class="ot-lab-meta-chip">
+                      <i class="ph ph-map-pin" aria-hidden="true"></i>
+                      <span>Pune, India</span>
+                    </span>
+                    <span class="ot-lab-meta-chip">
+                      <i class="ph ph-envelope-open" aria-hidden="true"></i>
+                      <span>Response: Direct Inbox Review (Async)</span>
+                    </span>
+                  </div>
+
+                  <div class="ot-lab-social-row" aria-label="Direct social profiles">
+                    <a
+                      href="https://www.linkedin.com/in/samrudhi-jadhav-87962b3a2"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ot-lab-social-pill ot-lab-mag-btn"
+                      aria-label="Samrudhi Jadhav on LinkedIn"
+                    >
+                      <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
+                      <span>LinkedIn</span>
+                    </a>
+                    <a
+                      href="https://github.com/Samrudhi-J07"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ot-lab-social-pill ot-lab-mag-btn"
+                      aria-label="Samrudhi Jadhav on GitHub"
+                    >
+                      <i class="ph ph-github-logo" aria-hidden="true"></i>
+                      <span>GitHub</span>
+                    </a>
+                    <a
+                      href="mailto:samrudhi.jadhav071023@gmail.com"
+                      class="ot-lab-social-pill ot-lab-mag-btn"
+                      aria-label="Email Samrudhi Jadhav"
+                    >
+                      <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+                      <span>Email</span>
+                    </a>
                   </div>
                 </div>
 
@@ -1886,11 +1938,15 @@
 
               <!-- Right Transmission Console: Interactive Form -->
               <div class="ot-lab-form-card ot-lab-reveal" id="otLabFormCard">
+                <div class="ot-lab-tx-track" aria-hidden="true">
+                  <span class="ot-lab-tx-beam"></span>
+                </div>
+
                 <div class="ot-lab-form-topbar">
                   <span class="ot-lab-panel-title">
                     <i class="ph ph-paper-plane-tilt"></i> Message Transmission Console
                   </span>
-                  <span class="ot-lab-form-hint">Direct Mail Protocol Ready</span>
+                  <span class="ot-lab-form-hint" id="otFormProtocolHint">Direct Mail Protocol Ready</span>
                 </div>
 
                 <!-- Interactive Contact Options -->
@@ -1936,52 +1992,55 @@
                 <form id="otContactForm" novalidate>
                   <div class="row g-3">
                     <div class="col-md-6">
-                      <label for="otContactName" class="ot-lab-field-label">Your Name <span>*</span></label>
-                      <div class="ot-lab-input-wrap">
+                      <div class="ot-lab-input-wrap ot-lab-field--floating">
                         <input
                           id="otContactName"
                           name="name"
                           type="text"
                           class="ot-input ot-lab-input"
-                          placeholder="e.g. Alex Rivera"
+                          placeholder=" "
                           autocomplete="name"
                           required
                         />
+                        <label for="otContactName" class="ot-lab-float-label">Your Name <span>*</span></label>
                         <span class="ot-lab-focus-line" aria-hidden="true"></span>
                       </div>
                       <div class="ot-lab-field-error" id="otNameError" aria-live="polite"></div>
                     </div>
 
                     <div class="col-md-6">
-                      <label for="otContactEmail" class="ot-lab-field-label">Email Address <span>*</span></label>
-                      <div class="ot-lab-input-wrap">
+                      <div class="ot-lab-input-wrap ot-lab-field--floating">
                         <input
                           id="otContactEmail"
                           name="email"
                           type="email"
                           class="ot-input ot-lab-input"
-                          placeholder="name@company.com"
+                          placeholder=" "
                           autocomplete="email"
                           required
                         />
+                        <label for="otContactEmail" class="ot-lab-float-label">Email Address <span>*</span></label>
                         <span class="ot-lab-focus-line" aria-hidden="true"></span>
                       </div>
                       <div class="ot-lab-field-error" id="otEmailError" aria-live="polite"></div>
                     </div>
 
                     <div class="col-12">
-                      <label for="otContactMsg" class="ot-lab-field-label">Message <span>*</span></label>
-                      <div class="ot-lab-input-wrap">
+                      <div class="ot-lab-input-wrap ot-lab-field--floating ot-lab-field--textarea">
                         <textarea
                           id="otContactMsg"
                           name="message"
                           class="ot-textarea ot-lab-input"
-                          placeholder="Tell me about the AI/ML role, research, or product you are building..."
+                          placeholder=" "
                           required
                         ></textarea>
+                        <label for="otContactMsg" class="ot-lab-float-label">Your Message (role, project, or collaboration) <span>*</span></label>
                         <span class="ot-lab-focus-line" aria-hidden="true"></span>
                       </div>
-                      <div class="ot-lab-field-error" id="otMsgError" aria-live="polite"></div>
+                      <div class="ot-lab-msg-meta">
+                        <div class="ot-lab-field-error" id="otMsgError" aria-live="polite"></div>
+                        <span class="ot-lab-msg-counter" id="otMsgCounter">0 / 10+ chars</span>
+                      </div>
                     </div>
 
                     <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
@@ -2537,7 +2596,7 @@
     <script src="assets/js/gsap/gsap-scroll-trigger.js" defer></script>
     <script src="assets/js/ai-universe-bg.js?v=5" defer></script>
     <script src="assets/js/navbar-animate.js" defer></script>
-    <script src="assets/js/ocean-teal-portfolio.js?v=3" defer></script>
+    <script src="assets/js/ocean-teal-portfolio.js?v=4" defer></script>
     <script src="assets/js/curtain-intro.js?v=8" defer></script>
     <script src="assets/js/skills-star-map.js" defer></script>
     <script src="assets/js/ai-lab-modules.js" defer></script>

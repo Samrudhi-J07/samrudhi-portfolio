@@ -3973,6 +3973,77 @@ body.is-tx-active .ot-card-active-shimmer {
   flex: 1 1 auto;
 }
 
+/* Eyebrow + Live Recruiter Availability Strip */
+.ot-lab-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.ot-lab-eyebrow-row .ot-eyebrow {
+  margin-bottom: 0;
+}
+
+.ot-lab-avail-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  font-family: var(--ot-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: #a7f3d0;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.09);
+}
+
+.ot-lab-avail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65), 0 0 10px rgba(52, 211, 153, 0.95);
+  animation: otAvailPulseRing 2.2s ease-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes otAvailPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6), 0 0 10px rgba(52, 211, 153, 0.95);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0), 0 0 12px rgba(52, 211, 153, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0), 0 0 10px rgba(52, 211, 153, 0.95);
+  }
+}
+
+.ot-lab-avail-label {
+  color: #6ee7b7;
+  font-weight: 500;
+}
+
+.ot-lab-avail-sep {
+  color: rgba(167, 243, 208, 0.45);
+}
+
+.ot-lab-avail-rotator {
+  color: rgba(234, 246, 255, 0.88);
+  letter-spacing: 0.05em;
+  transition: opacity 0.34s ease, transform 0.34s ease;
+}
+
+.ot-lab-avail-rotator.is-switching {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
 .ot-contact-headline {
   font-family: var(--ot-sans);
   font-size: clamp(2.1rem, 4.9vw, 4.1rem);
@@ -3982,6 +4053,24 @@ body.is-tx-active .ot-card-active-shimmer {
   line-height: 1.12;
   color: var(--ot-text) !important;
   margin-bottom: 18px;
+}
+
+.ot-contact-head-word {
+  display: inline-block;
+  font-style: normal;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  filter: blur(4px);
+  transition:
+    opacity 0.65s var(--ot-ease) calc(var(--hw, 0) * 0.14s),
+    transform 0.65s var(--ot-ease) calc(var(--hw, 0) * 0.14s),
+    filter 0.65s var(--ot-ease) calc(var(--hw, 0) * 0.14s);
+}
+
+.ot-lab-reveal.is-in .ot-contact-head-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
 }
 
 .ot-contact-headline span {
@@ -4173,12 +4262,20 @@ body.is-tx-active .ot-card-active-shimmer {
   gap: 16px;
 }
 
-/* Copy Email Card */
+/* Copy Email Card + Telemetry Meta + Social Pills */
 .ot-lab-email-card {
   padding: 15px 17px;
   border-radius: 16px;
   background: rgba(5, 14, 13, 0.92);
   border: 1px solid var(--lab-border);
+  box-shadow: inset 0 1px 0 rgba(75, 255, 241, 0.08);
+  transition: transform 0.28s var(--ot-ease), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ot-lab-email-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 229, 212, 0.34);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(75, 255, 241, 0.14);
 }
 
 .ot-lab-email-meta {
@@ -4234,8 +4331,78 @@ body.is-tx-active .ot-card-active-shimmer {
   box-shadow: 0 0 20px rgba(0, 229, 212, 0.22);
 }
 
-.ot-lab-copied-badge {
+.ot-lab-copy-email.is-copied {
+  border-color: rgba(52, 211, 153, 0.72);
+  background: rgba(16, 185, 129, 0.16);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
+}
+
+.ot-lab-copy-email.is-copied i {
+  color: #6ee7b7;
+}
+
+.ot-lab-telemetry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ot-lab-meta-chip {
   display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ot-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: rgba(196, 224, 222, 0.86);
+}
+
+.ot-lab-meta-chip i {
+  color: var(--lab-cyan);
+  font-size: 0.84rem;
+}
+
+.ot-lab-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.ot-lab-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 212, 0.22);
+  background: rgba(2, 10, 9, 0.8);
+  color: var(--ot-text) !important;
+  font-family: var(--ot-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ot-lab-social-pill i {
+  color: var(--lab-bright);
+  font-size: 0.88rem;
+}
+
+.ot-lab-social-pill:hover {
+  border-color: var(--lab-bright);
+  background: rgba(0, 229, 212, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 229, 212, 0.16);
+}
+
+.ot-lab-copied-badge {
+  display: none;
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
@@ -4246,15 +4413,12 @@ body.is-tx-active .ot-card-active-shimmer {
   font-family: var(--ot-mono);
   font-size: 0.62rem;
   letter-spacing: 0.06em;
-  opacity: 0;
-  transform: translateY(4px) scale(0.92);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s var(--ot-ease);
 }
 
 .ot-lab-copied-badge.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+  display: inline-flex;
+  animation: otFeedbackIn 0.25s var(--ot-ease) both;
 }
 
 /* Lab Glass Panels (Live Status & Recruiter Quick Access) */
@@ -4264,6 +4428,13 @@ body.is-tx-active .ot-card-active-shimmer {
   background: rgba(5, 14, 13, 0.92);
   border: 1px solid var(--lab-border);
   box-shadow: inset 0 1px 0 rgba(75, 255, 241, 0.08);
+  transition: transform 0.28s var(--ot-ease), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ot-lab-panel:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 229, 212, 0.34);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(75, 255, 241, 0.14);
 }
 
 .ot-lab-panel-head {
@@ -4335,6 +4506,13 @@ body.is-tx-active .ot-card-active-shimmer {
   border-radius: 11px;
   background: rgba(2, 10, 9, 0.74);
   border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.24s ease;
+}
+
+.ot-lab-status-item:hover {
+  border-color: rgba(0, 229, 212, 0.28);
+  background: rgba(4, 15, 13, 0.9);
+  transform: translateY(-1px);
 }
 
 .ot-lab-status-dot {
@@ -4419,12 +4597,53 @@ body.is-tx-active .ot-card-active-shimmer {
 
 /* Form Card & Transmission Console */
 .ot-lab-form-card {
+  position: relative;
+  overflow: hidden;
   padding: clamp(20px, 2.8vw, 28px);
   border-radius: 20px;
   background: rgba(4, 12, 11, 0.95);
   border: 1px solid var(--lab-border);
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(75, 255, 241, 0.14);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ot-lab-form-card:hover {
+  border-color: rgba(0, 229, 212, 0.32);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.64),
+    0 0 26px rgba(0, 229, 212, 0.08),
+    inset 0 1px 0 rgba(75, 255, 241, 0.18);
+}
+
+/* Signal Transmission Beam */
+.ot-lab-tx-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(0, 229, 212, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ot-lab-tx-beam {
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #00e5d4, #eaf6ff, #4bfff1, transparent);
+  box-shadow: 0 0 14px rgba(75, 255, 241, 0.85);
+  opacity: 0;
+}
+
+.ot-lab-form-card.is-transmitting .ot-lab-tx-beam {
+  opacity: 1;
+  animation: otLabTxSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes otLabTxSweep {
+  0% { left: -40%; }
+  100% { left: 105%; }
 }
 
 .ot-lab-form-topbar {
@@ -4666,7 +4885,90 @@ body.is-tx-active .ot-card-active-shimmer {
   word-break: keep-all;
 }
 
-/* Honest Feedback Banner */
+/* Floating-Label Interactive Inputs */
+.ot-lab-field--floating .ot-input,
+.ot-lab-field--floating .ot-textarea {
+  padding: 20px 16px 9px;
+}
+
+.ot-lab-float-label {
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  font-family: var(--ot-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ot-muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.22s var(--ot-ease), color 0.22s ease, font-size 0.22s ease, top 0.22s ease;
+}
+
+.ot-lab-float-label span {
+  color: var(--lab-cyan);
+}
+
+.ot-lab-field--floating .ot-input:focus + .ot-lab-float-label,
+.ot-lab-field--floating .ot-textarea:focus + .ot-lab-float-label,
+.ot-lab-field--floating .ot-input:not(:placeholder-shown) + .ot-lab-float-label,
+.ot-lab-field--floating .ot-textarea:not(:placeholder-shown) + .ot-lab-float-label,
+.ot-lab-field--floating.has-value .ot-lab-float-label {
+  top: 6px;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  color: var(--lab-bright);
+}
+
+.ot-lab-input.is-valid {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.ot-lab-msg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ot-lab-msg-counter {
+  margin-top: 4px;
+  font-family: var(--ot-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: rgba(154, 174, 173, 0.72);
+  white-space: nowrap;
+}
+
+.ot-lab-msg-counter.is-met {
+  color: #6ee7b7;
+}
+
+.ot-lab-feedback-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ot-lab-copy-payload-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(75, 255, 241, 0.36);
+  background: rgba(0, 229, 212, 0.1);
+  color: var(--lab-bright);
+  font-family: var(--ot-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ot-lab-copy-payload-btn:hover {
+  background: rgba(0, 229, 212, 0.2);
+  border-color: var(--lab-bright);
+}
+
 .ot-lab-feedback {
   margin-top: 16px;
   padding: 12px 15px;
@@ -4678,6 +4980,18 @@ body.is-tx-active .ot-card-active-shimmer {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  animation: otFeedbackIn 0.35s var(--ot-ease) both;
+}
+
+@keyframes otFeedbackIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ot-lab-feedback.is-success {
@@ -5225,9 +5539,11 @@ body.is-tx-active .ot-card-active-shimmer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ot-lab-reveal {
+  .ot-lab-reveal,
+  .ot-contact-head-word {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 
   .ot-lab-scanline {

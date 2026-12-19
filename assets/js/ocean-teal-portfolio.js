@@ -3938,6 +3938,10 @@
           email,
           function () {
             showToast("Copied email: " + email);
+            btn.classList.add("is-copied");
+            setTimeout(function () {
+              btn.classList.remove("is-copied");
+            }, 2200);
             if (badge) {
               badge.classList.add("is-visible");
               clearTimeout(copiedTimer);
@@ -4003,6 +4007,28 @@
       });
       cleanups.push(function () {
         revealObs.disconnect();
+      });
+    }
+
+    // 1B. Smooth Rotating Availability Text
+    var availRotEl = document.getElementById("otAvailRotateText");
+    if (availRotEl && !REDUCED_MOTION) {
+      var availRoles = [
+        "AI/ML Engineering Roles",
+        "Applied Data Science Internships",
+        "Generative AI & RAG Collaborations"
+      ];
+      var availIdx = 0;
+      var availTimer = setInterval(function () {
+        availRotEl.classList.add("is-switching");
+        setTimeout(function () {
+          availIdx = (availIdx + 1) % availRoles.length;
+          availRotEl.textContent = availRoles[availIdx];
+          availRotEl.classList.remove("is-switching");
+        }, 320);
+      }, 3400);
+      cleanups.push(function () {
+        clearInterval(availTimer);
       });
     }
 
@@ -4242,7 +4268,16 @@
             }
           }
 
-          ctx.fillStyle = "rgba(16, 185, 129, 0.65)";
+          var nodePulse = 0.65 + 0.35 * Math.sin(ts * 0.002 + ni.pulsePhase);
+          if (i2 % 6 === 0) {
+            ctx.strokeStyle = "rgba(0, 229, 212, " + (0.22 * nodePulse).toFixed(3) + ")";
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            ctx.arc(ni.x, ni.y, ni.r * 3.4, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = "rgba(16, 185, 129, " + (0.45 + 0.25 * nodePulse).toFixed(3) + ")";
           ctx.beginPath();
           ctx.arc(ni.x, ni.y, ni.r, 0, Math.PI * 2);
           ctx.fill();
@@ -4297,6 +4332,7 @@
 
         if (msgField) {
           msgField.value = chip.getAttribute("data-intent-msg") || "";
+          msgField.dispatchEvent(new Event("input", { bubbles: true }));
           msgField.focus();
           msgField.classList.remove("is-invalid");
           var msgErr = document.getElementById("otMsgError");
@@ -4305,7 +4341,7 @@
       });
     });
 
-    // 7. Form Validation, Loading/Checkmark States & Honest Mailto Handoff
+    // 7. Form Validation, Floating Labels, Signal Beam & Honest Delivery/Mailto Handling
     var contactForm = document.getElementById("otContactForm");
     if (contactForm) {
       var nameInput = document.getElementById("otContactName");
@@ -4316,62 +4352,89 @@
       var nameErrEl = document.getElementById("otNameError");
       var emailErrEl = document.getElementById("otEmailError");
       var msgErrEl = document.getElementById("otMsgError");
+      var msgCounterEl = document.getElementById("otMsgCounter");
+      var protocolHintEl = document.getElementById("otFormProtocolHint");
       var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-      function clearFieldError(input, errEl) {
-        if (input) input.classList.remove("is-invalid");
-        if (errEl) errEl.textContent = "";
+      function syncFieldState(input) {
+        if (!input) return;
+        var wrap = input.closest(".ot-lab-field--floating");
+        if (wrap) {
+          wrap.classList.toggle("has-value", input.value.trim().length > 0);
+        }
       }
 
-      if (nameInput) {
-        nameInput.addEventListener("input", function () {
-          clearFieldError(nameInput, nameErrEl);
-        });
+      function validateSingleField(input, errEl, kind, showErr) {
+        if (!input) return true;
+        var val = input.value.trim();
+        var ok = true;
+        var msg = "";
+        if (kind === "name") {
+          ok = val.length >= 2;
+          msg = "Please enter your name (at least 2 characters).";
+        } else if (kind === "email") {
+          ok = emailRegex.test(val);
+          msg = "Please enter a valid email address.";
+        } else if (kind === "msg") {
+          ok = val.length >= 10;
+          msg = "Please enter a message (at least 10 characters).";
+        }
+        if (ok) {
+          input.classList.remove("is-invalid");
+          if (val.length > 0) input.classList.add("is-valid");
+          if (errEl) errEl.textContent = "";
+        } else {
+          input.classList.remove("is-valid");
+          if (showErr) {
+            input.classList.add("is-invalid");
+            if (errEl) errEl.textContent = msg;
+          }
+        }
+        return ok;
       }
-      if (emailInput) {
-        emailInput.addEventListener("input", function () {
-          clearFieldError(emailInput, emailErrEl);
-        });
+
+      function updateMsgCounter() {
+        if (!msgField || !msgCounterEl) return;
+        var len = msgField.value.trim().length;
+        msgCounterEl.textContent = len + " / 10+ chars";
+        msgCounterEl.classList.toggle("is-met", len >= 10);
       }
-      if (msgField) {
-        msgField.addEventListener("input", function () {
-          clearFieldError(msgField, msgErrEl);
+
+      [
+        { el: nameInput, err: nameErrEl, kind: "name" },
+        { el: emailInput, err: emailErrEl, kind: "email" },
+        { el: msgField, err: msgErrEl, kind: "msg" }
+      ].forEach(function (cfg) {
+        if (!cfg.el) return;
+        syncFieldState(cfg.el);
+        cfg.el.addEventListener("input", function () {
+          syncFieldState(cfg.el);
+          if (cfg.kind === "msg") updateMsgCounter();
+          if (cfg.el.classList.contains("is-invalid") || cfg.el.value.trim().length > 0) {
+            validateSingleField(cfg.el, cfg.err, cfg.kind, cfg.el.classList.contains("is-invalid"));
+          }
         });
-      }
+        cfg.el.addEventListener("blur", function () {
+          syncFieldState(cfg.el);
+          if (cfg.el.value.trim().length > 0) {
+            validateSingleField(cfg.el, cfg.err, cfg.kind, true);
+          }
+        });
+      });
+      updateMsgCounter();
 
       contactForm.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        var nameVal = nameInput ? nameInput.value.trim() : "";
-        var emailVal = emailInput ? emailInput.value.trim() : "";
-        var msgVal = msgField ? msgField.value.trim() : "";
-        var valid = true;
+        var nameOk = validateSingleField(nameInput, nameErrEl, "name", true);
+        var emailOk = validateSingleField(emailInput, emailErrEl, "email", true);
+        var msgOk = validateSingleField(msgField, msgErrEl, "msg", true);
+        var valid = nameOk && emailOk && msgOk;
 
-        clearFieldError(nameInput, nameErrEl);
-        clearFieldError(emailInput, emailErrEl);
-        clearFieldError(msgField, msgErrEl);
         if (feedbackEl) {
           feedbackEl.hidden = true;
           feedbackEl.className = "ot-lab-feedback";
           feedbackEl.innerHTML = "";
-        }
-
-        if (nameVal.length < 2) {
-          valid = false;
-          if (nameInput) nameInput.classList.add("is-invalid");
-          if (nameErrEl) nameErrEl.textContent = "Please enter your name (at least 2 characters).";
-        }
-
-        if (!emailVal || !emailRegex.test(emailVal)) {
-          valid = false;
-          if (emailInput) emailInput.classList.add("is-invalid");
-          if (emailErrEl) emailErrEl.textContent = "Please enter a valid email address.";
-        }
-
-        if (msgVal.length < 10) {
-          valid = false;
-          if (msgField) msgField.classList.add("is-invalid");
-          if (msgErrEl) msgErrEl.textContent = "Please enter a message (at least 10 characters).";
         }
 
         if (!valid) {
@@ -4383,12 +4446,18 @@
           return;
         }
 
+        var nameVal = nameInput.value.trim();
+        var emailVal = emailInput.value.trim();
+        var msgVal = msgField.value.trim();
+
+        if (formCard) formCard.classList.add("is-transmitting");
+        if (protocolHintEl) protocolHintEl.textContent = "Transmitting Signal...";
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.classList.remove("is-success");
           submitBtn.classList.add("is-loading");
         }
-        if (submitLabel) submitLabel.textContent = "Preparing Email...";
+        if (submitLabel) submitLabel.textContent = "Transmitting Signal...";
 
         var subject = "[" + selectedTopic + "] Message from " + nameVal;
         var body =
@@ -4401,6 +4470,55 @@
           encodeURIComponent(subject) +
           "&body=" +
           encodeURIComponent(body);
+        var endpoint = contactForm.getAttribute("data-endpoint");
+
+        function finishError(msgHtml) {
+          if (formCard) formCard.classList.remove("is-transmitting");
+          if (protocolHintEl) protocolHintEl.textContent = "Transmission Requires Retry";
+          if (submitBtn) {
+            submitBtn.classList.remove("is-loading", "is-success");
+            submitBtn.disabled = false;
+          }
+          if (submitLabel) submitLabel.textContent = "Send Message";
+          if (feedbackEl) {
+            feedbackEl.hidden = false;
+            feedbackEl.className = "ot-lab-feedback is-error";
+            feedbackEl.innerHTML = msgHtml;
+          }
+        }
+
+        if (endpoint) {
+          fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name: nameVal, email: emailVal, topic: selectedTopic, message: msgVal })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              if (formCard) formCard.classList.remove("is-transmitting");
+              if (protocolHintEl) protocolHintEl.textContent = "Signal Delivered";
+              if (submitBtn) {
+                submitBtn.classList.remove("is-loading");
+                submitBtn.classList.add("is-success");
+                submitBtn.disabled = false;
+              }
+              if (submitLabel) submitLabel.textContent = "Message Sent";
+              if (feedbackEl) {
+                feedbackEl.hidden = false;
+                feedbackEl.className = "ot-lab-feedback is-success";
+                feedbackEl.innerHTML = "<span>Message delivered to <strong>samrudhi.jadhav071023@gmail.com</strong>.</span>";
+              }
+              showToast("Message delivered!");
+            })
+            .catch(function () {
+              finishError(
+                '<span>Unable to deliver automatically right now. Send via <a href="' +
+                  mailtoHref +
+                  '">your email client</a> or copy <code>samrudhi.jadhav071023@gmail.com</code>.</span>'
+              );
+            });
+          return;
+        }
 
         setTimeout(function () {
           try {
@@ -4411,42 +4529,55 @@
             link.click();
             document.body.removeChild(link);
 
+            if (formCard) formCard.classList.remove("is-transmitting");
+            if (protocolHintEl) protocolHintEl.textContent = "Mail App Handoff Ready";
             if (submitBtn) {
               submitBtn.classList.remove("is-loading");
               submitBtn.classList.add("is-success");
               submitBtn.disabled = false;
             }
-            if (submitLabel) submitLabel.textContent = "Draft Ready";
+            if (submitLabel) submitLabel.textContent = "Mail App Opened";
 
             if (feedbackEl) {
               feedbackEl.hidden = false;
               feedbackEl.className = "ot-lab-feedback is-success";
               feedbackEl.innerHTML =
-                "<span>Draft prepared for <strong>samrudhi.jadhav071023@gmail.com</strong> via your mail app.</span>" +
-                '<a href="' + mailtoHref + '">Open Mail App Again</a>';
+                "<span>Draft opened in your mail client for <strong>samrudhi.jadhav071023@gmail.com</strong> — send it there to complete delivery.</span>" +
+                '<span class="ot-lab-feedback-actions">' +
+                '<button type="button" class="ot-lab-copy-payload-btn" id="otCopyDraftPayloadBtn">Copy Message</button>' +
+                '<a href="' + mailtoHref + '">Open Mail App Again</a>' +
+                "</span>";
+              var copyPayloadBtn = document.getElementById("otCopyDraftPayloadBtn");
+              if (copyPayloadBtn) {
+                copyPayloadBtn.addEventListener("click", function () {
+                  copyToClipboardWithFallback(
+                    "To: samrudhi.jadhav071023@gmail.com\nSubject: " + subject + "\n\n" + body,
+                    function () {
+                      copyPayloadBtn.textContent = "Copied!";
+                      showToast("Message text copied to clipboard");
+                    },
+                    function () {
+                      showToast("Please copy text from the form fields");
+                    }
+                  );
+                });
+              }
             }
             showToast("Email draft opened for samrudhi.jadhav071023@gmail.com");
 
             setTimeout(function () {
               if (submitBtn) submitBtn.classList.remove("is-success");
               if (submitLabel) submitLabel.textContent = "Send Message";
-            }, 3200);
+              if (protocolHintEl) protocolHintEl.textContent = "Direct Mail Protocol Ready";
+            }, 3400);
           } catch (err) {
-            if (submitBtn) {
-              submitBtn.classList.remove("is-loading");
-              submitBtn.disabled = false;
-            }
-            if (submitLabel) submitLabel.textContent = "Send Message";
-            if (feedbackEl) {
-              feedbackEl.hidden = false;
-              feedbackEl.className = "ot-lab-feedback is-error";
-              feedbackEl.innerHTML =
-                '<span>Could not trigger the local mail handler automatically. Use <a href="' +
+            finishError(
+              '<span>Could not open your mail app automatically. Email <a href="' +
                 mailtoHref +
-                '">mailto:samrudhi.jadhav071023@gmail.com</a> directly.</span>';
-            }
+                '">samrudhi.jadhav071023@gmail.com</a> directly.</span>'
+            );
           }
-        }, 420);
+        }, 460);
       });
     }
 
