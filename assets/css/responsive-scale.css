@@ -17,7 +17,7 @@ body.ocean-portfolio {
 
 .ot-frame-shell {
   width: 100%;
-  max-width: min(1080px, 84vw);
+  max-width: min(980px, 72vw);
   margin: 0 auto;
   overflow-x: clip;
   border-radius: clamp(16px, 1.8vw, 22px);
@@ -26,7 +26,7 @@ body.ocean-portfolio {
 
 @media screen and (min-width: 1600px) {
   .ot-frame-shell {
-    max-width: min(1160px, 76vw);
+    max-width: min(1060px, 68vw);
   }
 }
 
@@ -190,13 +190,14 @@ body.ocean-portfolio {
 }
 
 #hero .ot-floating-tags {
-  gap: 6px;
+  gap: 5px;
   margin-bottom: clamp(10px, 1.6vh, 18px);
 }
 
 #hero .ot-tech-chip {
-  padding: 4px 10px;
-  font-size: 0.58rem;
+  padding: 4px 8.5px;
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
 }
 
 #hero .ot-btn-row {
@@ -218,14 +219,14 @@ body.ocean-portfolio {
 
 /* Portrait Column & Perimeter Labels Positioned Mathematically Outside Card Edges */
 #hero .ot-profile-stage {
-  --card-half: clamp(104px, min(9.4vw, 17vh), 126px);
+  --card-half: clamp(102px, min(9.2vw, 16.8vh), 120px);
   gap: 10px;
-  padding: 6px clamp(74px, 6vw, 96px) 10px;
+  padding: 6px clamp(68px, 5.6vw, 88px) 10px;
 }
 
 #hero .ot-profile-radar {
-  width: clamp(220px, min(24vw, 40vh), 316px);
-  height: clamp(220px, min(24vw, 40vh), 316px);
+  width: clamp(210px, min(23vw, 38vh), 296px);
+  height: clamp(210px, min(23vw, 38vh), 296px);
 }
 
 #hero .ot-profile-card-wrap {
@@ -238,7 +239,54 @@ body.ocean-portfolio {
 }
 
 #hero .ot-profile-photo {
-  aspect-ratio: 4 / 4.25;
+  aspect-ratio: 4 / 4.45;
+  margin-bottom: 10px;
+}
+
+/* Complete, unclipped flip-card Back Face layout matching compact front face */
+#hero .ot-profile-face--back {
+  padding: clamp(11px, 1.3vh, 14px);
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+#hero .ot-profile-face--back .ot-profile-meta {
+  margin-bottom: 6px !important;
+  font-size: 0.54rem;
+}
+
+#hero .ot-profile-face--back h3 {
+  font-size: clamp(0.92rem, 1.05vw, 1.06rem);
+  line-height: 1.2;
+  margin-bottom: 6px !important;
+}
+
+#hero .ot-profile-face--back p.small {
+  font-size: clamp(0.67rem, 0.76vw, 0.74rem);
+  line-height: 1.44 !important;
+  margin-bottom: 8px !important;
+}
+
+#hero .ot-profile-face--back .d-flex {
+  gap: 5px !important;
+  margin-bottom: 8px !important;
+}
+
+#hero .ot-profile-face--back .ot-tech-pill {
+  font-size: 0.54rem;
+  padding: 3px 7px;
+  line-height: 1.25;
+}
+
+#hero .ot-profile-face--back > div:last-child .small {
+  font-size: 0.58rem !important;
+  overflow-wrap: anywhere;
+  margin-bottom: 4px !important;
+}
+
+#hero .ot-profile-face--back .ot-profile-hint {
+  margin-top: 2px;
+  font-size: 0.54rem;
 }
 
 #hero .ot-profile-meta {
