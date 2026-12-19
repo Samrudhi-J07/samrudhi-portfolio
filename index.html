@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="assets/css/cert-holo-frames.css" />
     <link rel="stylesheet" href="assets/css/curtain-intro.css?v=9" />
     <link rel="stylesheet" href="assets/css/skills-star-map.css" />
-    <link rel="stylesheet" href="assets/css/ai-universe-bg.css" />
+    <link rel="stylesheet" href="assets/css/ai-universe-bg.css?v=2" />
     <link rel="stylesheet" href="assets/css/navbar-animate.css" />
     <link rel="stylesheet" href="assets/css/responsive-scale.css?v=8" />
   </head>
@@ -58,6 +58,133 @@
     <canvas id="waterRippleCanvas" class="water-ripple-canvas" aria-hidden="true"></canvas>
     <div class="ot-cursor-glow" id="otCursorGlow" aria-hidden="true"></div>
     <div class="ot-atmosphere-vignette" aria-hidden="true"></div>
+
+    <!-- Outer-Margin Futuristic AI Engineering Environment (Layer 2: Outside Main Container) -->
+    <div class="ai-outer-env" id="aiOuterEnv" aria-hidden="true">
+      <!-- LEFT OUTER GUTTER: Floating Python/ML Code + Neural Accuracy Ring -->
+      <div class="ai-outer-col ai-outer-col--left">
+        <div class="ai-outer-float ai-outer-float--py">
+          <div class="ai-holo-card ai-holo-code ai-holo-code--py">
+            <div class="ai-holo-chrome">
+              <span class="ai-holo-dots"><i></i><i></i><i></i></span>
+              <span class="ai-holo-tag">train_pipeline.py</span>
+            </div>
+            <pre class="ai-code-block"><code><span class="ai-ln">1</span> <span class="ai-kw">import</span> <span class="ai-id">tensorflow</span> <span class="ai-kw">as</span> <span class="ai-id">tf</span>
+<span class="ai-ln">2</span> <span class="ai-id">model</span> = tf.keras.Sequential([
+<span class="ai-ln">3</span>   tf.keras.layers.Dense(<span class="ai-num">128</span>),
+<span class="ai-ln">4</span>   tf.keras.layers.Dense(<span class="ai-num">10</span>)
+<span class="ai-ln">5</span> ])
+<span class="ai-ln">6</span> <span class="ai-fn">model.fit</span>(<span class="ai-id">X_train</span>, <span class="ai-id">y_train</span>)<span class="ai-cursor">_</span></code></pre>
+            <div class="ai-code-meta">
+              <span>NEURAL_NETWORK.initialize()</span>
+              <span class="ai-code-epoch">EPOCH 150</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-outer-float ai-outer-float--acc">
+          <div class="ai-holo-card ai-holo-accuracy">
+            <div class="ai-holo-head">
+              <span>Model Accuracy</span>
+              <span class="ai-live-pill">LIVE</span>
+            </div>
+            <div class="ai-acc-body">
+              <div class="ai-donut-wrap">
+                <svg class="ai-donut-svg" viewBox="0 0 84 84">
+                  <circle class="ai-donut-track" cx="42" cy="42" r="33" />
+                  <circle class="ai-donut-arc" cx="42" cy="42" r="33" />
+                </svg>
+                <div class="ai-donut-val">97.8<span>%</span></div>
+              </div>
+              <div class="ai-mini-bars" role="presentation">
+                <span style="--bh: 36%; --bd: 0s;"></span>
+                <span style="--bh: 54%; --bd: 0.25s;"></span>
+                <span style="--bh: 46%; --bd: 0.5s;"></span>
+                <span style="--bh: 72%; --bd: 0.75s;"></span>
+                <span style="--bh: 64%; --bd: 1s;"></span>
+                <span style="--bh: 88%; --bd: 1.25s;"></span>
+                <span style="--bh: 96%; --bd: 1.5s;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT OUTER GUTTER: Data Trends SVG Chart + SQL Snippet + Live Signal Wave -->
+      <div class="ai-outer-col ai-outer-col--right">
+        <div class="ai-outer-float ai-outer-float--trends">
+          <div class="ai-holo-card ai-holo-trends">
+            <div class="ai-holo-head">
+              <span>Data Trends</span>
+              <span class="ai-trend-delta">+18.4%</span>
+            </div>
+            <svg class="ai-trends-svg" viewBox="0 0 210 74" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="aiTrendAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00e5d4" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#00e5d4" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="ai-svg-grid">
+                <line x1="0" y1="18" x2="210" y2="18" />
+                <line x1="0" y1="38" x2="210" y2="38" />
+                <line x1="0" y1="58" x2="210" y2="58" />
+                <line x1="52" y1="0" x2="52" y2="74" />
+                <line x1="105" y1="0" x2="105" y2="74" />
+                <line x1="158" y1="0" x2="158" y2="74" />
+              </g>
+              <path
+                class="ai-trend-area"
+                d="M4,62 L36,48 L68,53 L104,31 L142,37 L176,17 L206,10 L206,74 L4,74 Z"
+              />
+              <path
+                id="aiTrendPath"
+                class="ai-trend-line"
+                d="M4,62 L36,48 L68,53 L104,31 L142,37 L176,17 L206,10"
+              />
+              <circle class="ai-trend-node" cx="36" cy="48" r="2.2" />
+              <circle class="ai-trend-node" cx="104" cy="31" r="2.4" />
+              <circle class="ai-trend-node" cx="176" cy="17" r="2.4" />
+              <circle class="ai-trend-tracer" r="3.4">
+                <animateMotion dur="5.5s" repeatCount="indefinite" path="M4,62 L36,48 L68,53 L104,31 L142,37 L176,17 L206,10" />
+              </circle>
+            </svg>
+            <div class="ai-trends-bars">
+              <span style="--bh: 40%; --bd: 0.1s;"></span>
+              <span style="--bh: 58%; --bd: 0.3s;"></span>
+              <span style="--bh: 44%; --bd: 0.5s;"></span>
+              <span style="--bh: 68%; --bd: 0.7s;"></span>
+              <span style="--bh: 84%; --bd: 0.9s;"></span>
+              <span style="--bh: 62%; --bd: 1.1s;"></span>
+              <span style="--bh: 92%; --bd: 1.3s;"></span>
+              <span style="--bh: 76%; --bd: 1.5s;"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-outer-float ai-outer-float--sql">
+          <div class="ai-holo-card ai-holo-code ai-holo-code--sql">
+            <pre class="ai-code-block"><code><span class="ai-kw">SELECT</span> * <span class="ai-kw">FROM</span> <span class="ai-id">dataset</span>
+<span class="ai-kw">WHERE</span> <span class="ai-id">accuracy</span> &gt; <span class="ai-num">0.95</span>
+<span class="ai-kw">ORDER BY</span> <span class="ai-id">score</span> <span class="ai-kw">DESC</span>;
+<span class="ai-cm"># df.groupby('category').mean()</span><span class="ai-cursor">_</span></code></pre>
+          </div>
+        </div>
+
+        <div class="ai-outer-float ai-outer-float--wave">
+          <div class="ai-holo-card ai-holo-wave">
+            <div class="ai-holo-head">
+              <span>Signal Wave</span>
+              <span class="ai-code-epoch">data.visualize()</span>
+            </div>
+            <svg class="ai-wave-svg" viewBox="0 0 200 40" preserveAspectRatio="none">
+              <path class="ai-wave-path ai-wave-path--1" d="M0,20 Q25,4 50,20 T100,20 T150,20 T200,20" />
+              <path class="ai-wave-path ai-wave-path--2" d="M0,22 Q25,36 50,22 T100,22 T150,22 T200,22" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Cinematic Digital Editorial Stage Curtain Intro -->
     <div class="intro-curtain-overlay" id="introCurtain" role="dialog" aria-modal="true" aria-label="Samrudhi Jadhav Engineering Philosophy Introduction">
@@ -2464,9 +2591,9 @@
     <script src="assets/js/phosphor-icon.js" defer></script>
     <script src="assets/js/gsap/gsap.js" defer></script>
     <script src="assets/js/gsap/gsap-scroll-trigger.js" defer></script>
-    <script src="assets/js/ai-universe-bg.js?v=3" defer></script>
+    <script src="assets/js/ai-universe-bg.js?v=4" defer></script>
     <script src="assets/js/navbar-animate.js" defer></script>
-    <script src="assets/js/ocean-teal-portfolio.js?v=2" defer></script>
+    <script src="assets/js/ocean-teal-portfolio.js?v=3" defer></script>
     <script src="assets/js/curtain-intro.js?v=8" defer></script>
     <script src="assets/js/skills-star-map.js" defer></script>
     <script src="assets/js/ai-lab-modules.js" defer></script>

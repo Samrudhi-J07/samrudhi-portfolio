@@ -24,6 +24,12 @@
 
 /* Persistent global canvas layer — non-blocking, strictly above background,
    strictly behind foreground content */
+html[data-perf-tier="low"] #otAmbientParticlesCanvas.ai-universe-canvas,
+html[data-perf-tier="low"] #otAmbientParticlesCanvas,
+html[data-perf-tier="low"] .ot-cursor-glow {
+  display: block !important;
+}
+
 #otAmbientParticlesCanvas.ai-universe-canvas,
 .ai-universe-canvas {
   position: fixed;
@@ -68,12 +74,447 @@
   z-index: 2;
 }
 
-/* Disable animated canvas cleanly when user prefers reduced motion
+/* Disable animated canvas and outer holographic widgets when user prefers reduced motion
    so original background appears identical with zero visual change */
 @media (prefers-reduced-motion: reduce) {
   #otAmbientParticlesCanvas.ai-universe-canvas,
   .ai-universe-canvas,
-  #otCursorGlow {
+  #otCursorGlow,
+  .ai-outer-env {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   OUTER AI ENGINEERING DIGITAL ENVIRONMENT (LAYER 2 — OUTSIDE MAIN SHELL)
+   Strictly bounded inside the left & right gutters outside .ot-frame-shell
+   ========================================================================== */
+.ai-outer-env {
+  --ai-px: 0px;
+  --ai-py: 0px;
+  --gutter-w: max(0px, calc((100vw - min(980px, 72vw)) / 2 - 22px));
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.9s ease 0.25s;
+}
+
+body:not(.is-intro-locked) .ai-outer-env {
+  opacity: 1;
+}
+
+@media screen and (min-width: 1600px) {
+  .ai-outer-env {
+    --gutter-w: max(0px, calc((100vw - min(1060px, 68vw)) / 2 - 26px));
+  }
+}
+
+.ai-outer-col {
+  position: absolute;
+  top: clamp(68px, 10vh, 96px);
+  bottom: clamp(72px, 10.5vh, 102px);
+  width: min(var(--gutter-w), 246px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  perspective: 920px;
+}
+
+.ai-outer-col--left {
+  left: 12px;
+  align-items: flex-start;
+  transform: translate3d(calc(var(--ai-px) * -0.7), calc(var(--ai-py) * -0.7), 0);
+}
+
+.ai-outer-col--right {
+  right: 12px;
+  align-items: flex-end;
+  transform: translate3d(calc(var(--ai-px) * 0.7), calc(var(--ai-py) * 0.7), 0);
+}
+
+.ai-outer-float {
+  width: 100%;
+  will-change: transform;
+}
+
+.ai-outer-float--py {
+  animation: aiHoloFloatLeft 9.2s ease-in-out infinite alternate;
+}
+
+.ai-outer-float--acc {
+  animation: aiHoloFloatLeft 8.4s ease-in-out 1.4s infinite alternate-reverse;
+}
+
+.ai-outer-float--trends {
+  animation: aiHoloFloatRight 8.8s ease-in-out 0.6s infinite alternate;
+}
+
+.ai-outer-float--sql {
+  animation: aiHoloFloatRight 9.6s ease-in-out 1.8s infinite alternate-reverse;
+}
+
+.ai-outer-float--wave {
+  animation: aiHoloFloatRight 7.8s ease-in-out 0.9s infinite alternate;
+}
+
+@keyframes aiHoloFloatLeft {
+  0% {
+    transform: translate3d(0, -6px, 0) rotateY(9deg) rotateX(2deg);
+  }
+  100% {
+    transform: translate3d(4px, 7px, 12px) rotateY(5deg) rotateX(-1.5deg);
+  }
+}
+
+@keyframes aiHoloFloatRight {
+  0% {
+    transform: translate3d(0, 6px, 0) rotateY(-9deg) rotateX(-2deg);
+  }
+  100% {
+    transform: translate3d(-4px, -7px, 12px) rotateY(-5deg) rotateX(1.5deg);
+  }
+}
+
+.ai-holo-card {
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 229, 212, 0.24);
+  background: linear-gradient(
+    145deg,
+    rgba(4, 16, 19, 0.64) 0%,
+    rgba(2, 8, 10, 0.44) 100%
+  );
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.45),
+    inset 0 0 18px rgba(0, 229, 212, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: rgba(234, 246, 255, 0.86);
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+}
+
+.ai-holo-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(0, 229, 212, 0.14);
+}
+
+.ai-holo-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.ai-holo-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(75, 255, 241, 0.5);
+}
+
+.ai-holo-tag,
+.ai-holo-head {
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(188, 228, 226, 0.82);
+}
+
+.ai-holo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+  white-space: nowrap;
+}
+
+.ai-live-pill,
+.ai-trend-delta,
+.ai-code-epoch {
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #4ade80;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.ai-code-epoch {
+  color: #4bfff1;
+  border-color: rgba(75, 255, 241, 0.25);
+  background: rgba(0, 229, 212, 0.08);
+}
+
+.ai-code-block {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+  font-size: clamp(0.5rem, 0.62vw, 0.6rem);
+  line-height: 1.48;
+  color: rgba(212, 240, 240, 0.78);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+}
+
+.ai-ln {
+  color: rgba(0, 229, 212, 0.38);
+  user-select: none;
+}
+
+.ai-kw {
+  color: #4bfff1;
+}
+
+.ai-id {
+  color: #cde9e8;
+}
+
+.ai-fn {
+  color: #5eead4;
+}
+
+.ai-num {
+  color: #4ade80;
+}
+
+.ai-cm {
+  color: rgba(134, 239, 172, 0.64);
+}
+
+.ai-cursor {
+  display: inline-block;
+  color: #4bfff1;
+  font-weight: 600;
+  animation: aiBlinkCursor 1.1s steps(2, start) infinite;
+}
+
+@keyframes aiBlinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.1; }
+}
+
+.ai-code-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 229, 212, 0.12);
+  font-size: 0.48rem;
+  color: rgba(154, 174, 173, 0.84);
+}
+
+.ai-code-meta > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Model Accuracy Ring + Equalizer Mini Bars */
+.ai-acc-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ai-donut-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.ai-donut-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ai-donut-track {
+  fill: none;
+  stroke: rgba(0, 229, 212, 0.14);
+  stroke-width: 5.5;
+}
+
+.ai-donut-arc {
+  fill: none;
+  stroke: #4bfff1;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 207.3;
+  stroke-dashoffset: 18;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 212, 0.55));
+  animation: aiDonutBreath 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes aiDonutBreath {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 6; }
+}
+
+.ai-donut-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #f5ffff;
+}
+
+.ai-donut-val span {
+  font-size: 0.52rem;
+  color: #4bfff1;
+  margin-left: 1px;
+}
+
+.ai-mini-bars,
+.ai-trends-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex: 1;
+  height: 48px;
+}
+
+.ai-trends-bars {
+  height: 28px;
+  margin-top: 6px;
+}
+
+.ai-mini-bars span,
+.ai-trends-bars span {
+  flex: 1;
+  height: var(--bh, 50%);
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(to top, rgba(0, 127, 120, 0.52), rgba(75, 255, 241, 0.82));
+  transform-origin: bottom;
+  animation: aiBarPulse 2.6s ease-in-out var(--bd, 0s) infinite alternate;
+}
+
+.ai-mini-bars span:nth-child(even) {
+  background: linear-gradient(to top, rgba(16, 185, 129, 0.35), rgba(74, 222, 128, 0.75));
+}
+
+@keyframes aiBarPulse {
+  0% { transform: scaleY(0.76); opacity: 0.72; }
+  100% { transform: scaleY(1.06); opacity: 1; }
+}
+
+/* Data Trends SVG Chart */
+.ai-trends-svg {
+  width: 100%;
+  height: 62px;
+  display: block;
+}
+
+.ai-svg-grid line {
+  stroke: rgba(0, 229, 212, 0.12);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 3;
+}
+
+.ai-trend-area {
+  fill: url(#aiTrendAreaGrad);
+}
+
+.ai-trend-line {
+  fill: none;
+  stroke: #4bfff1;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 212, 0.5));
+}
+
+.ai-trend-node {
+  fill: #020608;
+  stroke: #4bfff1;
+  stroke-width: 1.4;
+}
+
+.ai-trend-tracer {
+  fill: #f5ffff;
+  filter: drop-shadow(0 0 6px #4bfff1);
+}
+
+/* Telemetry Signal Wave */
+.ai-wave-svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.ai-wave-path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 240;
+  animation: aiWaveShift 5.2s linear infinite;
+}
+
+.ai-wave-path--1 {
+  stroke: rgba(75, 255, 241, 0.72);
+}
+
+.ai-wave-path--2 {
+  stroke: rgba(74, 222, 128, 0.45);
+  animation-duration: 7.4s;
+  animation-direction: reverse;
+}
+
+@keyframes aiWaveShift {
+  0% { stroke-dashoffset: 240; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Hide side HUD cards cleanly on narrower/short viewports where no outer gutter exists */
+@media (max-width: 1239px) {
+  .ai-outer-env {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1460px) and (min-width: 1240px) {
+  .ai-holo-card {
+    padding: 8px 9px;
+  }
+  .ai-holo-head,
+  .ai-holo-tag {
+    font-size: 0.5rem;
+  }
+  .ai-donut-wrap {
+    width: 52px;
+    height: 52px;
+  }
+  .ai-donut-val {
+    font-size: 0.64rem;
+  }
+  .ai-mini-bars {
+    height: 40px;
+    gap: 3px;
+  }
+}
+
+@media (max-height: 700px) {
+  .ai-outer-float--sql {
+    display: none;
   }
 }

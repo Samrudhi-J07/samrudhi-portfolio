@@ -13,10 +13,10 @@
     if (REDUCED_MOTION) return "low";
     var cores = navigator.hardwareConcurrency || 8;
     var mem = navigator.deviceMemory || 8;
-    if ((IS_TOUCH && window.innerWidth <= 767) || cores <= 4 || mem <= 4) {
+    if ((IS_TOUCH && window.innerWidth <= 767) || cores <= 2 || mem <= 2) {
       return "low";
     }
-    if (window.innerWidth <= 1024 || cores <= 6 || IS_TOUCH) {
+    if (window.innerWidth <= 1024 || cores <= 6 || mem <= 4 || IS_TOUCH) {
       return "mid";
     }
     return "high";

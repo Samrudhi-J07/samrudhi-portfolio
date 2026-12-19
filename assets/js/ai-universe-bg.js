@@ -32,6 +32,7 @@
 
     var canvas = document.getElementById("otAmbientParticlesCanvas");
     var domCursorGlow = document.getElementById("otCursorGlow");
+    var domOuterEnv = document.getElementById("aiOuterEnv");
     if (!canvas) return;
 
     var ctx = canvas.getContext("2d", { alpha: true });
@@ -52,6 +53,9 @@
     var particles = [];
     var shapes = [];
     var clusters = [];
+    var wireGlobes = [];
+    var bgSnippets = [];
+    var lightStreaks = [];
 
     var pointer = {
       x: window.innerWidth * 0.5,
@@ -86,7 +90,7 @@
     function getConfig() {
       var tier = getPerfTier();
       var isMobile = window.innerWidth <= 767;
-      if (REDUCED_MOTION || tier === "low") {
+      if (REDUCED_MOTION) {
         return {
           disabled: true,
           stars: 0,
@@ -97,16 +101,16 @@
           fpsMs: 40
         };
       }
-      if (isMobile || tier === "mid") {
+      if (isMobile || tier === "mid" || tier === "low") {
         return {
           disabled: false,
-          stars: 52,
-          particles: 16,
-          shapes: 3,
-          clusterCount: 3,
-          nodeScale: 0.65,
+          stars: tier === "low" ? 36 : 72,
+          particles: tier === "low" ? 12 : 22,
+          shapes: tier === "low" ? 2 : 4,
+          clusterCount: tier === "low" ? 3 : 4,
+          nodeScale: tier === "low" ? 0.65 : 0.85,
           auroras: 1,
-          fpsMs: 36
+          fpsMs: tier === "low" ? 38 : 30
         };
       }
       return {
@@ -117,7 +121,7 @@
         clusterCount: 5,
         nodeScale: 1,
         auroras: 2,
-        fpsMs: 30
+        fpsMs: 28
       };
     }
 
@@ -189,11 +193,64 @@
       };
     }
 
+    var CODE_POOL = [
+      { text: "model.fit(X_train, y_train)", tone: "75, 255, 241" },
+      { text: "prediction = model.predict(X_test)", tone: "94, 234, 212" },
+      { text: "NEURAL_NETWORK.initialize()", tone: "0, 229, 212" },
+      { text: "MODEL_ACCURACY = 97.8%", tone: "74, 222, 128" },
+      { text: "TRAINING_EPOCH = 150", tone: "96, 165, 250" },
+      { text: "df.groupby('category').mean()", tone: "75, 255, 241" },
+      { text: "SELECT * FROM dataset;", tone: "74, 222, 128" },
+      { text: "data.visualize()", tone: "0, 229, 212" },
+      { text: "from sklearn.ensemble import RandomForestClassifier", tone: "94, 234, 212" }
+    ];
+
+    function buildWireGlobe(cxNorm, cyNorm, radius, ptCount, depth, parallax) {
+      var pts = [];
+      var goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (var i = 0; i < ptCount; i++) {
+        var y = 1 - (i / Math.max(1, ptCount - 1)) * 2;
+        var rSlice = Math.sqrt(Math.max(0, 1 - y * y));
+        var theta = goldenAngle * i;
+        pts.push({
+          ox: Math.cos(theta) * rSlice * radius,
+          oy: y * radius,
+          oz: Math.sin(theta) * rSlice * radius
+        });
+      }
+      var links = [];
+      for (var a = 0; a < ptCount; a++) {
+        for (var b = a + 1; b < ptCount; b++) {
+          var dx = pts[a].ox - pts[b].ox;
+          var dy = pts[a].oy - pts[b].oy;
+          var dz = pts[a].oz - pts[b].oz;
+          if (dx * dx + dy * dy + dz * dz < radius * radius * 0.72) {
+            links.push([a, b]);
+          }
+        }
+      }
+      return {
+        cxNorm: cxNorm,
+        cyNorm: cyNorm,
+        radius: radius,
+        pts: pts,
+        links: links,
+        rotY: Math.random() * Math.PI * 2,
+        rotX: 0.28 + Math.random() * 0.22,
+        speedY: (cxNorm < 0.5 ? 1 : -1) * 0.0042,
+        depth: depth,
+        parallax: parallax
+      };
+    }
+
     function seedScene() {
       stars = [];
       particles = [];
       shapes = [];
       clusters = [];
+      wireGlobes = [];
+      bgSnippets = [];
+      lightStreaks = [];
       cfg = getConfig();
       if (cfg.disabled || width <= 0 || height <= 0) return;
 
@@ -292,6 +349,50 @@
       for (i = 0; i < cfg.clusterCount; i++) {
         clusters.push(buildCluster(clusterSpecs[i], cfg.nodeScale, width, height));
       }
+
+      // 5. 3D Holographic Neural Spheres / Data Globes in outer left & right gutters (Desktop)
+      if (width >= 1180) {
+        var leftGlobeR = Math.min(72, Math.max(52, (width - 980) * 0.22));
+        var rightGlobeR = Math.min(68, Math.max(48, (width - 980) * 0.2));
+        wireGlobes.push(buildWireGlobe(0.088, 0.50, leftGlobeR, 34, 0.92, 18));
+        wireGlobes.push(buildWireGlobe(0.912, 0.68, rightGlobeR, 36, 0.96, 22));
+      }
+
+      // 6. Floating Sparse Monospace AI / ML / SQL Code Snippets in outer gutters
+      var snippetCount = width >= 1180 ? 8 : width >= 768 ? 3 : 0;
+      for (i = 0; i < snippetCount; i++) {
+        var leftSide = i % 2 === 0;
+        var zoneX = leftSide
+          ? width * (0.012 + Math.random() * 0.04)
+          : Math.max(width - 240, width * 0.845) + Math.random() * 24;
+        var entry = CODE_POOL[i % CODE_POOL.length];
+        var snDepth = 0.55 + Math.random() * 0.4;
+        bgSnippets.push({
+          text: entry.text,
+          tone: entry.tone,
+          x: zoneX,
+          y: Math.random() * height,
+          vy: (-0.2 - Math.random() * 0.16) * snDepth,
+          vx: (leftSide ? 0.03 : -0.03) * (0.5 + Math.random()),
+          alpha: 0.24 + Math.random() * 0.14,
+          size: width >= 1480 ? 10 : 9,
+          depth: snDepth,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // 7. Subtle Moving Teal / Cyan Light Streaks
+      var streakCount = width >= 1180 ? 8 : 4;
+      for (i = 0; i < streakCount; i++) {
+        lightStreaks.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          len: 36 + Math.random() * 68,
+          vx: (Math.random() > 0.5 ? 1 : -1) * (0.28 + Math.random() * 0.42),
+          vy: -0.08 - Math.random() * 0.16,
+          alpha: 0.12 + Math.random() * 0.16
+        });
+      }
     }
 
     function resize() {
@@ -316,6 +417,11 @@
         for (i = 0; i < stars.length; i++) { stars[i].x *= sx; stars[i].y *= sy; }
         for (i = 0; i < particles.length; i++) { particles[i].x *= sx; particles[i].y *= sy; }
         for (i = 0; i < shapes.length; i++) { shapes[i].bx *= sx; shapes[i].by *= sy; }
+        for (i = 0; i < bgSnippets.length; i++) { bgSnippets[i].x *= sx; bgSnippets[i].y *= sy; }
+        for (i = 0; i < lightStreaks.length; i++) { lightStreaks[i].x *= sx; lightStreaks[i].y *= sy; }
+        if ((width >= 1180 && wireGlobes.length === 0) || (width < 1180 && wireGlobes.length > 0)) {
+          seedScene();
+        }
         for (i = 0; i < clusters.length; i++) {
           var cl = clusters[i];
           cl.cx = cl.cxNorm * width;
@@ -419,6 +525,130 @@
       }
     }
 
+    function drawWireGlobes(now, dt, pxNorm, pyNorm) {
+      if (!wireGlobes.length) return;
+      for (var gIdx = 0; gIdx < wireGlobes.length; gIdx++) {
+        var g = wireGlobes[gIdx];
+        g.rotY += g.speedY * dt;
+        var cx = g.cxNorm * width + pxNorm * g.parallax;
+        var cy = g.cyNorm * height + pyNorm * g.parallax + Math.sin(now * 0.0007 + gIdx * 2) * 7;
+
+        var cosY = Math.cos(g.rotY);
+        var sinY = Math.sin(g.rotY);
+        var cosX = Math.cos(g.rotX);
+        var sinX = Math.sin(g.rotX);
+
+        var proj = [];
+        var i;
+        for (i = 0; i < g.pts.length; i++) {
+          var p = g.pts[i];
+          var x1 = p.ox * cosY - p.oz * sinY;
+          var z1 = p.ox * sinY + p.oz * cosY;
+          var y2 = p.oy * cosX - z1 * sinX;
+          var z2 = p.oy * sinX + z1 * cosX;
+          var fov = 260 / Math.max(80, 260 - z2);
+          proj.push({
+            x: cx + x1 * fov,
+            y: cy + y2 * fov,
+            z: z2,
+            front: (z2 + g.radius) / (g.radius * 2)
+          });
+        }
+
+        // Outer soft halo & orbital equator ring
+        var gHalo = ctx.createRadialGradient(cx, cy, g.radius * 0.1, cx, cy, g.radius * 1.65);
+        gHalo.addColorStop(0, "rgba(0, 229, 212, 0.22)");
+        gHalo.addColorStop(0.55, "rgba(0, 127, 120, 0.1)");
+        gHalo.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = gHalo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, g.radius * 1.65, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(75, 255, 241, 0.26)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, g.radius * 1.22, g.radius * 0.36, -0.22, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crisp neural wireframe edges
+        ctx.lineWidth = 0.95;
+        for (i = 0; i < g.links.length; i++) {
+          var lk = g.links[i];
+          var pa = proj[lk[0]];
+          var pb = proj[lk[1]];
+          var avgFront = (pa.front + pb.front) * 0.5;
+          ctx.strokeStyle = "rgba(75, 255, 241, " + (0.22 + avgFront * 0.44).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.moveTo(pa.x, pa.y);
+          ctx.lineTo(pb.x, pb.y);
+          ctx.stroke();
+        }
+
+        // Glowing surface nodes
+        for (i = 0; i < proj.length; i++) {
+          var nd = proj[i];
+          var alpha = 0.38 + nd.front * 0.6;
+          ctx.fillStyle = nd.front > 0.55
+            ? "rgba(234, 246, 255, " + alpha.toFixed(3) + ")"
+            : "rgba(0, 229, 212, " + (alpha * 0.9).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(nd.x, nd.y, 1.5 + nd.front * 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawBackgroundSnippets(now, dt, pxNorm, pyNorm) {
+      if (!bgSnippets.length) return;
+      ctx.save();
+      ctx.textBaseline = "middle";
+      for (var i = 0; i < bgSnippets.length; i++) {
+        var sn = bgSnippets[i];
+        sn.y += sn.vy * dt;
+        sn.x += sn.vx * dt;
+        if (sn.y < -28) {
+          sn.y = height + 24;
+          sn.x = i % 2 === 0
+            ? width * (0.012 + Math.random() * 0.04)
+            : Math.max(width - 240, width * 0.845) + Math.random() * 24;
+        }
+        var sx = sn.x + pxNorm * sn.depth * 14;
+        var sy = sn.y + pyNorm * sn.depth * 12;
+        var cursorVisible = Math.sin(now * 0.0055 + sn.phase) > 0;
+        var label = cursorVisible ? sn.text + " _" : sn.text;
+        ctx.font = "400 " + sn.size + "px \"IBM Plex Mono\", monospace";
+        ctx.fillStyle = "rgba(" + sn.tone + ", " + sn.alpha.toFixed(3) + ")";
+        ctx.fillText(label, sx, sy);
+      }
+      ctx.restore();
+    }
+
+    function drawLightStreaks(dt) {
+      if (!lightStreaks.length) return;
+      ctx.save();
+      ctx.lineCap = "round";
+      for (var i = 0; i < lightStreaks.length; i++) {
+        var st = lightStreaks[i];
+        st.x += st.vx * dt;
+        st.y += st.vy * dt;
+        if (st.x < -90) st.x = width + 70;
+        else if (st.x > width + 90) st.x = -70;
+        if (st.y < -90) st.y = height + 70;
+
+        var grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * st.len, st.y - st.vy * st.len);
+        grad.addColorStop(0, "rgba(75, 255, 241, " + st.alpha.toFixed(3) + ")");
+        grad.addColorStop(1, "rgba(0, 229, 212, 0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x - st.vx * st.len, st.y - st.vy * st.len);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     function launchPulse(cl) {
       if (!cl.activeEdges.length || cl.pulses.length >= 3) return;
       var pick = cl.activeEdges[Math.floor(Math.random() * cl.activeEdges.length)];
@@ -468,6 +698,26 @@
 
           if (nd.illumination > 0) {
             nd.illumination = Math.max(0, nd.illumination - 0.015 * dt);
+          }
+
+          // Cursor proximity ignition & subtle magnetic filament draw
+          if (pointer.active && !IS_TOUCH) {
+            var cdx = lerpPointer.x - nd.x;
+            var cdy = lerpPointer.y - nd.y;
+            var cd2 = cdx * cdx + cdy * cdy;
+            if (cd2 < 34225) { // ~185px proximity radius
+              var cDist = Math.sqrt(cd2);
+              var cProx = 1 - cDist / 185;
+              nd.illumination = Math.max(nd.illumination, cProx * 0.92);
+              if (cDist > 16) {
+                ctx.strokeStyle = "rgba(75, 255, 241, " + (cProx * 0.2).toFixed(3) + ")";
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(nd.x, nd.y);
+                ctx.lineTo(lerpPointer.x, lerpPointer.y);
+                ctx.stroke();
+              }
+            }
           }
         }
 
@@ -660,6 +910,11 @@
             "translate3d(" + lerpPointer.x.toFixed(1) + "px, " + lerpPointer.y.toFixed(1) + "px, 0)";
         }
 
+        if (domOuterEnv) {
+          domOuterEnv.style.setProperty("--ai-px", (lerpPointer.nx * 14).toFixed(1) + "px");
+          domOuterEnv.style.setProperty("--ai-py", (lerpPointer.ny * 10).toFixed(1) + "px");
+        }
+
         if (pointer.active) {
           var auraRadius = 210;
           var aura = ctx.createRadialGradient(
@@ -680,11 +935,13 @@
         }
       }
 
-      // Layer 1: Slowly moving aurora light waves
+      // Layer 1: Slowly moving aurora light waves & drifting light streaks
       drawAuroraWaves(now);
+      drawLightStreaks(dt);
 
-      // Layer 2: Distant twinkling stars with subtle parallax
+      // Layer 2: Distant twinkling stars + floating sparse outer-margin AI code snippets
       var i;
+      drawBackgroundSnippets(now, dt, lerpPointer.nx, lerpPointer.ny);
       for (i = 0; i < stars.length; i++) {
         var s = stars[i];
         s.x += s.vx * dt;
@@ -708,12 +965,24 @@
       // Layer 3: Sparse geometric rings & wireframe cubes
       drawGeometricShapes(now, dt, lerpPointer.nx, lerpPointer.ny);
 
-      // Layer 4: 3–5 Floating Rotating Graph Networks, Hex Connection Nodes & Pulses
+      // Layer 4: 3D Holographic Neural Spheres + Floating Rotating Graph Networks & Pulses
+      drawWireGlobes(now, dt, lerpPointer.nx, lerpPointer.ny);
       drawFloatingGraphClusters(now, dt, lerpPointer.nx, lerpPointer.ny);
 
-      // Layer 5: Floating cyan & teal depth particles
+      // Layer 5: Floating cyan & teal depth particles (subtle pointer reaction)
       for (i = 0; i < particles.length; i++) {
         var pt = particles[i];
+        if (pointer.active && !IS_TOUCH) {
+          var pdx = pt.x - lerpPointer.x;
+          var pdy = pt.y - lerpPointer.y;
+          var pd2 = pdx * pdx + pdy * pdy;
+          if (pd2 < 14400 && pd2 > 4) { // 120px cursor halo push
+            var pd = Math.sqrt(pd2);
+            var deflect = (1 - pd / 120) * 0.16 * pt.depth * dt;
+            pt.vx += (pdx / pd) * deflect;
+            pt.vy += (pdy / pd) * deflect;
+          }
+        }
         pt.vx *= Math.pow(0.985, dt);
         pt.vy = pt.vy * Math.pow(0.985, dt) - 0.0018 * pt.depth * dt;
 
