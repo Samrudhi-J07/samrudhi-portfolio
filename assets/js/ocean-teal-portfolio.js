@@ -83,23 +83,44 @@
     var openBtns = document.querySelectorAll(".tw-offcanvas-open-btn");
     var closeBtns = document.querySelectorAll(".tw-offcanvas-2-close-btn");
     if (offcanvas) {
-      openBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          offcanvas.classList.add("opened");
-          var words = offcanvas.querySelectorAll(".tw-text-hover-effect-word");
-          words.forEach(function (w) {
-            w.classList.add("animated-text");
-          });
+      function openMobileMenu() {
+        offcanvas.classList.add("opened");
+        document.documentElement.classList.add("is-menu-open");
+        document.body.classList.add("is-menu-open");
+        var words = offcanvas.querySelectorAll(".tw-text-hover-effect-word");
+        words.forEach(function (w) {
+          w.classList.add("animated-text");
         });
+      }
+
+      function closeMobileMenu() {
+        offcanvas.classList.remove("opened");
+        document.documentElement.classList.remove("is-menu-open");
+        document.body.classList.remove("is-menu-open");
+        var words = offcanvas.querySelectorAll(".tw-text-hover-effect-word");
+        words.forEach(function (w) {
+          w.classList.remove("animated-text");
+        });
+      }
+
+      openBtns.forEach(function (btn) {
+        btn.addEventListener("click", openMobileMenu);
       });
       closeBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          offcanvas.classList.remove("opened");
-          var words = offcanvas.querySelectorAll(".tw-text-hover-effect-word");
-          words.forEach(function (w) {
-            w.classList.remove("animated-text");
-          });
+        btn.addEventListener("click", closeMobileMenu);
+      });
+      offcanvas.querySelectorAll(".tw-main-menu-mobile a, .tw-main-menu-mobile [data-open-cv]").forEach(function (item) {
+        item.addEventListener("click", function () {
+          closeMobileMenu();
         });
+      });
+      offcanvas.addEventListener("click", function (e) {
+        if (e.target === offcanvas) closeMobileMenu();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && offcanvas.classList.contains("opened")) {
+          closeMobileMenu();
+        }
       });
     }
   }
@@ -1642,21 +1663,21 @@
           var opacity = 1;
 
           if (mode === "coverflow") {
-            var stepX = isMobile ? w * 0.44 : Math.min(275, w * 0.25);
+            var stepX = isMobile ? w * 0.41 : Math.min(275, w * 0.25);
             var curveSign = offset === 0 ? 0 : offset > 0 ? 1 : -1;
             var clampOff = Math.min(absOff, 3.2);
 
             if (absOff < 1.2) {
               x = offset * stepX;
             } else {
-              x = curveSign * (stepX + (absOff - 1) * (stepX * 0.58));
+              x = curveSign * (stepX + (absOff - 1) * (stepX * 0.56));
             }
 
-            z = 135 - Math.pow(clampOff, 0.92) * 195;
-            y = clampOff * 14 - (absOff < 0.5 ? 6 : 0);
-            rotY = Math.max(-50, Math.min(50, -offset * 29));
+            z = (isMobile ? 95 : 135) - Math.pow(clampOff, 0.92) * (isMobile ? 165 : 195);
+            y = clampOff * (isMobile ? 10 : 14) - (absOff < 0.5 ? 6 : 0);
+            rotY = Math.max(-50, Math.min(50, -offset * (isMobile ? 25 : 29)));
             rotZ = Math.max(-4, Math.min(4, offset * 1.3));
-            scale = Math.max(0.56, 1.05 - clampOff * 0.18);
+            scale = Math.max(0.56, (isMobile ? 1.0 : 1.05) - clampOff * 0.18);
             opacity = Math.max(0, 1 - Math.max(0, absOff - 1.35) * 0.46);
           } else {
             var theta = offset * 0.54;

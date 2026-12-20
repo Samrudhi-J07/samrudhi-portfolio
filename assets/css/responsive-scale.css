@@ -421,8 +421,212 @@ body.ocean-portfolio {
   }
 }
 
-/* 8. Mobile Breakpoint (320px–767px) — Strict Zero Horizontal Overflow */
+/* Global Pill / Badge Wrap Guards & Architecture Diagram Container */
+.ot-card-num,
+.ot-ed-featured-badge,
+.ot-ed-spot-index {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ot-arch-svg-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 212, 0.3) rgba(2, 8, 7, 0.8);
+}
+
+/* ==========================================================================
+   SLEEK MOBILE & TABLET OFFCANVAS NAVIGATION DRAWER (<= 991px)
+   Overrides broken main.css 1.2s delay & oversized white menu typography
+   ========================================================================== */
+html.is-menu-open,
+body.is-menu-open {
+  overflow: hidden !important;
+  height: 100dvh;
+}
+
+@media screen and (max-width: 991px) {
+  .tw-offcanvas-2-area {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999995 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    background: rgba(2, 8, 10, 0.96) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -10px, 0);
+    transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.26s !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  .tw-offcanvas-2-area.opened {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+  }
+
+  .tw-offcanvas-2-area .tw-offcanvas-2-bg {
+    display: none !important;
+  }
+
+  .tw-offcanvas-2-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    min-height: 100% !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition-delay: 0s !important;
+  }
+
+  .tw-offcanvas-2-wrapper .left-box,
+  .tw-offcanvas-2-left {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh;
+    padding: 18px 20px 36px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+    overflow: visible !important;
+    background: radial-gradient(circle at 85% 15%, rgba(0, 229, 212, 0.1), transparent 52%);
+  }
+
+  .tw-offcanvas-2-area .tw-offcanvas-2-left-wrap {
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 229, 212, 0.18);
+  }
+
+  .tw-offcanvas-2-area .twoffcanvas__logo {
+    padding: 0 !important;
+    font-size: 0.85rem;
+  }
+
+  .tw-offcanvas-2-area .tw-offcanvas-2-close {
+    padding: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tw-offcanvas-2-area .tw-offcanvas-2-close-btn {
+    border: 1px solid rgba(0, 229, 212, 0.42);
+    background: rgba(0, 229, 212, 0.1);
+    color: #4bfff1 !important;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: var(--ot-mono, "IBM Plex Mono", monospace);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .tw-offcanvas-2-area .ot-close-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tw-offcanvas-2-area .tw-main-menu-mobile {
+    padding: 6px 0 0 !important;
+  }
+
+  .tw-offcanvas-2-area .tw-main-menu-mobile > nav > ul {
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+    list-style: none;
+  }
+
+  .tw-offcanvas-2-area .tw-main-menu-mobile > nav > ul > li {
+    border-bottom: 1px solid rgba(245, 255, 255, 0.08) !important;
+  }
+
+  .tw-offcanvas-2-area .tw-main-menu-mobile > nav > ul > li > a {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 6px !important;
+    padding-left: 4px !important;
+    font-family: var(--ot-sans, "Syne", sans-serif) !important;
+    font-size: clamp(1.18rem, 4.8vw, 1.55rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase;
+    color: #f5ffff !important;
+    border-top: none !important;
+    transition: color 0.2s ease, transform 0.2s ease !important;
+  }
+
+  .tw-offcanvas-2-area .tw-main-menu-mobile > nav > ul > li > a:hover,
+  .tw-offcanvas-2-area .tw-main-menu-mobile > nav > ul > li > a:active {
+    color: #4bfff1 !important;
+    transform: translateX(4px);
+  }
+
+  .tw-offcanvas-2-area .tw-main-menu-mobile > nav > ul > li > a::after {
+    display: none !important;
+  }
+
+  .tw-offcanvas-2-area .ot-mobile-tx-box {
+    margin-top: 8px;
+  }
+
+  .tw-offcanvas-2-area #otMobileCubeBtn {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 16px;
+    font-size: 0.72rem;
+    border-radius: 12px;
+    background: rgba(0, 229, 212, 0.12);
+    border: 1px solid rgba(75, 255, 241, 0.42);
+    color: #4bfff1;
+  }
+
+  .tw-offcanvas-2-area #otMobileCubeBtn span {
+    display: inline !important;
+  }
+}
+
+/* 8. Tablet Breakpoint Tuning (601px–1024px) */
+@media screen and (max-width: 1024px) {
+  .ot-stage-wrapper {
+    padding: 12px 12px 30px;
+  }
+
+  .ot-frame-shell {
+    max-width: 96vw;
+  }
+
+  .ot-ed-lr-body {
+    max-height: 76dvh;
+  }
+}
+
+/* 9. Large Phone & Mobile Breakpoint (320px–767px) — Strict Zero Horizontal Overflow */
 @media screen and (max-width: 767px) {
+  .intro-curtain-overlay {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
   .ot-stage-wrapper {
     padding: 8px 8px 24px;
   }
@@ -438,8 +642,8 @@ body.ocean-portfolio {
   }
 
   .ot-brand {
-    font-size: 0.7rem;
-    letter-spacing: 0.13em;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
   }
 
   .ot-mobile-toggle {
@@ -449,19 +653,20 @@ body.ocean-portfolio {
 
   .ot-section,
   .ot-projects-section {
-    padding: 24px 12px;
+    padding: 26px 12px;
   }
 
   #hero.ot-section {
-    padding: 18px 12px 26px;
+    padding: 18px 12px 32px;
   }
 
   #hero .ot-eyebrow {
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
+    font-size: 0.54rem;
   }
 
   #hero .ot-hero-headline {
-    font-size: clamp(1.28rem, 5.8vw, 1.9rem);
+    font-size: clamp(1.26rem, 5.8vw, 1.9rem);
     letter-spacing: 0.06em;
   }
 
@@ -481,21 +686,39 @@ body.ocean-portfolio {
     height: 30px;
   }
 
+  #hero .ot-role-meta-line {
+    flex-wrap: nowrap;
+    gap: 6px;
+    font-size: 0.54rem;
+    letter-spacing: 0.09em;
+  }
+
+  #hero .ot-role-state {
+    font-size: 0.5rem;
+    padding: 2px 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   #hero .ot-role-title {
     white-space: normal;
     word-break: break-word;
+    font-size: clamp(0.86rem, 4.2vw, 1.05rem);
   }
 
-  .ot-lab-email-addr,
-  .ot-lab-direct-note code,
-  .ot-lab-status-v {
-    white-space: normal;
-    overflow-wrap: anywhere;
+  #hero .ot-btn-row {
+    gap: 8px;
   }
 
-  .ot-role-meta-line {
-    flex-wrap: wrap;
-    gap: 6px;
+  #hero .ot-cyan-btn,
+  #hero .ot-ghost-btn {
+    padding: 9px 14px;
+    min-height: 38px;
+    font-size: 0.64rem;
+  }
+
+  #hero .ot-voice-row {
+    gap: 8px;
   }
 
   #hero .ot-voice-wave-canvas {
@@ -516,14 +739,369 @@ body.ocean-portfolio {
     width: min(276px, 84vw);
   }
 
+  #hero .ot-profile-face--back {
+    padding: 11px;
+  }
+
+  #hero .ot-profile-face--back h3 {
+    font-size: 0.92rem;
+  }
+
+  #hero .ot-profile-face--back p.small {
+    font-size: 0.68rem;
+    line-height: 1.42 !important;
+  }
+
+  /* Coverflow & Spotlight Project Panel */
   .ot-gallery-viewport {
-    height: 280px;
+    height: 290px;
   }
 
   .ot-3d-card {
-    width: clamp(202px, 58vw, 244px);
-    height: clamp(250px, 68vw, 294px);
-    margin-left: calc(clamp(202px, 58vw, 244px) * -0.5);
-    margin-top: calc(clamp(250px, 68vw, 294px) * -0.5);
+    width: clamp(210px, 60vw, 248px);
+    height: clamp(256px, 72vw, 296px);
+    margin-left: calc(clamp(210px, 60vw, 248px) * -0.5);
+    margin-top: calc(clamp(256px, 72vw, 296px) * -0.5);
+  }
+
+  .ot-card-top-bar {
+    padding: 12px 12px 0;
+  }
+
+  .ot-card-num {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    padding: 3px 9px;
+  }
+
+  .ot-card-cat-pill {
+    max-width: 132px;
+    font-size: 0.54rem;
+    padding: 3px 8px;
+  }
+
+  .ot-card-body {
+    padding: 13px;
+  }
+
+  .ot-card-title {
+    font-size: 0.94rem;
+  }
+
+  .ot-card-snippet {
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+  }
+
+  .ot-card-chip {
+    font-size: 0.54rem;
+    padding: 2px 7px;
+  }
+
+  .ot-spotlight-panel {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .ot-spotlight-actions {
+    width: 100%;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  /* Timeline Rail & Experience Cards */
+  .ot-timeline-rail {
+    left: 12px;
+  }
+
+  .ot-timeline-item {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ot-exp-card {
+    padding: 16px 14px;
+  }
+
+  /* Skills & Constellation */
+  .ssm-widget {
+    padding: 10px 12px;
+  }
+
+  .ssm-tooltip {
+    font-size: 0.68rem;
+  }
+
+  .ot-skill-evidence-bar {
+    padding: 11px 12px;
+  }
+
+  /* Certifications & Recognition Mobile Polish */
+  #credentials .ot-ed-filters {
+    gap: 12px 18px;
+  }
+
+  #credentials .ot-ed-filter-tab {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ot-ed-spotlight {
+    padding: 14px;
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+
+  .ot-ed-spot-frame {
+    min-height: 210px;
+    padding: 14px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ot-ed-spot-plate-tag {
+    position: static;
+    align-self: flex-start;
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+  }
+
+  .ot-ed-spot-nav {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .ot-ed-featured-badge {
+    font-size: 0.54rem;
+    padding: 3px 9px;
+  }
+
+  .ot-ed-spot-index {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+
+  .ot-ed-spot-actions .ot-ed-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.62rem;
+  }
+
+  /* AI Systems Sandbox (#ai-lab) Mobile Scrollable Architecture & Code Lab */
+  .ot-lab-module {
+    padding: 15px 12px;
+    border-radius: 16px;
+  }
+
+  .ot-arch-stage {
+    padding: 12px;
+  }
+
+  .ot-arch-svg {
+    min-width: 560px;
+  }
+
+  .ot-arch-inspector {
+    padding: 14px 12px;
+  }
+
+  .ot-lab-module .ot-skill-filters {
+    gap: 6px;
+  }
+
+  .ot-lab-module .ot-filter-btn {
+    font-size: 0.58rem;
+    padding: 6px 10px;
+  }
+
+  .ot-pg-codebox {
+    font-size: 0.64rem;
+    padding: 10px 11px;
+  }
+
+  .ot-pg-canvas {
+    height: 126px;
+  }
+
+  .ot-pg-control-group {
+    flex: 1 1 100%;
+  }
+
+  /* SAMRUDHI.OS Mobile Layout */
+  .sos-section {
+    padding: 44px 0 56px !important;
+  }
+
+  .sos-container {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .sos-kicker {
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+    padding: 5px 11px;
+    line-height: 1.4;
+  }
+
+  .sos-terminal-shell {
+    min-height: 410px !important;
+  }
+
+  .sos-shortcuts {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  .sos-chip-cmd {
+    font-size: 0.64rem;
+    padding: 4px 8px;
+  }
+
+  .sos-identity-card {
+    padding: 16px 14px;
+  }
+
+  .sos-id-stat span {
+    font-size: 0.5rem;
+    white-space: normal;
+  }
+
+  /* Contact Email & Long Links */
+  .ot-lab-email-addr,
+  .ot-lab-direct-note code,
+  .ot-lab-status-v {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ot-lab-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* AI Assistant & Modals */
+  .ot-ai-launcher {
+    padding: 7px 11px;
+    font-size: 0.56rem;
+  }
+
+  .ot-ai-drawer {
+    width: calc(100vw - 20px);
+    max-height: min(500px, calc(100dvh - 82px));
+    bottom: 50px;
+  }
+
+  .ot-modal-backdrop {
+    padding: 10px;
+  }
+
+  .ot-modal-dialog {
+    width: 100%;
+    max-height: 92dvh;
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .ot-ed-lightroom-dialog {
+    max-height: 94dvh;
+  }
+
+  .ot-ed-lr-topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .ot-ed-lr-stage {
+    padding: 12px;
+  }
+
+  .ot-ed-lr-mat {
+    padding: 8px;
+  }
+
+  .ot-ed-lr-mat img {
+    max-height: 42dvh;
+  }
+
+  .ot-ed-lr-sidebar {
+    padding: 16px 14px;
+  }
+
+  .ot-cube-modal {
+    width: 100% !important;
+    max-height: 92dvh;
+    overflow-y: auto;
+    padding: 14px !important;
+  }
+
+  .ot-cube-stage {
+    --explorer-size: min(232px, 64vw);
+    --explorer-half: calc(min(232px, 64vw) / 2);
+    height: 274px;
+  }
+
+  .ot-cube-controls-bar .ot-ed-lr-iconbtn,
+  .ot-cube-controls-bar .ot-cyan-btn {
+    font-size: 0.6rem;
+    padding: 6px 10px;
+  }
+}
+
+/* 10. Small Phones (320px–375px — iPhone SE & 360px Android) */
+@media screen and (max-width: 375px) {
+  .ot-brand {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ot-tx-pill,
+  .ot-tx-cube-btn {
+    padding: 4px 7px;
+    font-size: 0.54rem;
+  }
+
+  .ot-mobile-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  #hero .ot-profile-card-wrap {
+    width: min(262px, 86vw);
+  }
+
+  .ot-3d-card {
+    width: min(204px, 62vw);
+    height: min(248px, 74vw);
+    margin-left: calc(min(204px, 62vw) * -0.5);
+    margin-top: calc(min(248px, 74vw) * -0.5);
+  }
+
+  .ot-arch-metrics-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ot-arch-metric-box {
+    padding: 7px 6px;
+  }
+}
+
+@media screen and (max-width: 767px) and (max-height: 700px) {
+  .intro-visual-frame {
+    width: 114px !important;
+  }
+  .intro-kicker {
+    margin-bottom: 6px;
+  }
+  .intro-headline {
+    margin-bottom: 10px;
+  }
+  .intro-statement {
+    font-size: 0.78rem;
+    margin-bottom: 10px;
   }
 }
